@@ -10,6 +10,7 @@ Test: Daniel
 ### 
 
 GET http://localhost:3000/empresas
+Content-Type: application/json
 
 ###
 
