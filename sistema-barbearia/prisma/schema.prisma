@@ -1,0 +1,161 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum TurnoProfissional {
+  PRIMEIRO_TURNO
+  SEGUNDO_TURNO
+  INTEGRAL
+}
+
+model Empresa {
+  id                Int                    @id @default(autoincrement())
+  nome              String
+  apelidoUnidade    String?
+  cnpj              String                 @unique
+  telefone          String?
+  endereco          String?
+  horarioAbertura   String                 @default("08:00")
+  horarioFechamento String                 @default("20:00")
+  intervaloMinutos  Int                    @default(60)
+  diasFuncionamento String                 @default("1,2,3,4,5,6")
+  ativa             Boolean                @default(true)
+  criadoEm          DateTime               @default(now())
+  matrizId          Int?
+  matriz            Empresa?               @relation("MatrizFiliais", fields: [matrizId], references: [id], onDelete: SetNull)
+  filiais           Empresa[]              @relation("MatrizFiliais")
+  clientes          Cliente[]
+  profissionais     Profissional[]
+  servicos          Servico[]
+  agendamentos      Agendamento[]
+  bloqueios         BloqueioProfissional[]
+
+  @@index([matrizId])
+  @@map("empresas")
+}
+
+model Cliente {
+  id           Int           @id @default(autoincrement())
+  nome         String
+  sobrenome    String        @default("")
+  telefone     String
+  observacoes  String?
+  criadoEm     DateTime      @default(now())
+  empresa      Empresa       @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  empresaId    Int
+  agendamentos Agendamento[]
+
+  @@unique([empresaId, telefone])
+  @@index([empresaId, nome, sobrenome])
+  @@map("clientes")
+}
+
+model Profissional {
+  id            Int                    @id @default(autoincrement())
+  nome          String
+  especialidade String?
+  telefone      String?
+  turno         TurnoProfissional      @default(PRIMEIRO_TURNO)
+  ativo         Boolean                @default(true)
+  criadoEm      DateTime               @default(now())
+  empresa       Empresa                @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  empresaId     Int
+  agendamentos  Agendamento[]
+  bloqueios     BloqueioProfissional[]
+
+  @@index([empresaId, ativo])
+  @@map("profissionais")
+}
+
+model BloqueioProfissional {
+  id             Int          @id @default(autoincrement())
+  inicio         DateTime
+  fim            DateTime
+  motivo         String
+  criadoEm       DateTime     @default(now())
+  empresa        Empresa      @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  empresaId      Int
+  profissional   Profissional @relation(fields: [profissionalId], references: [id], onDelete: Cascade)
+  profissionalId Int
+
+  @@index([empresaId, profissionalId, inicio, fim])
+  @@map("bloqueios_profissionais")
+}
+
+model Servico {
+  id              Int                     @id @default(autoincrement())
+  nome            String
+  descricao       String?
+  preco           Decimal                 @db.Decimal(10, 2)
+  duracaoMinutos  Int
+  ativo           Boolean                 @default(true)
+  criadoEm        DateTime                @default(now())
+  empresa         Empresa                 @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  empresaId       Int
+  agendamentos    AgendamentoServico[]
+  historicoPrecos HistoricoPrecoServico[]
+
+  @@index([empresaId, ativo])
+  @@map("servicos")
+}
+
+model HistoricoPrecoServico {
+  id            Int      @id @default(autoincrement())
+  precoAnterior Decimal? @db.Decimal(10, 2)
+  precoNovo     Decimal  @db.Decimal(10, 2)
+  motivo        String?
+  alteradoEm    DateTime @default(now())
+  servico       Servico  @relation(fields: [servicoId], references: [id], onDelete: Cascade)
+  servicoId     Int
+
+  @@index([servicoId, alteradoEm])
+  @@map("historico_precos_servicos")
+}
+
+enum StatusAgendamento {
+  AGENDADO
+  CONCLUIDO
+  CANCELADO
+  FALTOU
+}
+
+model Agendamento {
+  id             Int                  @id @default(autoincrement())
+  inicio         DateTime
+  fim            DateTime
+  status         StatusAgendamento    @default(AGENDADO)
+  observacoes    String?
+  criadoEm       DateTime             @default(now())
+  atualizadoEm   DateTime             @updatedAt
+  empresa        Empresa              @relation(fields: [empresaId], references: [id], onDelete: Restrict)
+  empresaId      Int
+  cliente        Cliente              @relation(fields: [clienteId], references: [id], onDelete: Restrict)
+  clienteId      Int
+  profissional   Profissional         @relation(fields: [profissionalId], references: [id], onDelete: Restrict)
+  profissionalId Int
+  servicos       AgendamentoServico[]
+
+  @@index([empresaId, inicio])
+  @@index([empresaId, status, inicio])
+  @@index([empresaId, profissionalId, inicio])
+  @@map("agendamentos")
+}
+
+model AgendamentoServico {
+  precoCobrado  Decimal     @db.Decimal(10, 2)
+  servico       Servico     @relation(fields: [servicoId], references: [id], onDelete: Restrict)
+  servicoId     Int
+  agendamento   Agendamento @relation(fields: [agendamentoId], references: [id], onDelete: Cascade)
+  agendamentoId Int
+
+  @@id([agendamentoId, servicoId])
+  @@map("agendamento_servicos")
+}

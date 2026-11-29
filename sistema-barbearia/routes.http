@@ -1,0 +1,123 @@
+@baseUrl = http://localhost:3000
+@adminPin = 1234
+@empresaId = 1
+
+### Health check
+GET {{baseUrl}}/health
+
+### Validar PIN de Administrador
+POST {{baseUrl}}/admin/verificar-pin
+Content-Type: application/json
+
+{
+  "pin": "{{adminPin}}"
+}
+
+### Criar Matriz (ADM)
+POST {{baseUrl}}/empresas
+Content-Type: application/json
+x-admin-pin: {{adminPin}}
+
+{
+  "nome": "Barbearia Dom Bigode",
+  "apelidoUnidade": "Matriz Savassi",
+  "cnpj": "12.345.678/0001-01",
+  "telefone": "(31) 3222-1100",
+  "endereco": "Rua Pernambuco, 1040",
+  "horarioAbertura": "09:00",
+  "horarioFechamento": "20:00",
+  "intervaloMinutos": 30
+}
+
+### Criar Filial vinculada à Matriz (ADM)
+POST {{baseUrl}}/empresas
+Content-Type: application/json
+x-admin-pin: {{adminPin}}
+
+{
+  "nome": "Barbearia Dom Bigode",
+  "apelidoUnidade": "Filial Centro",
+  "cnpj": "12.345.678/0002-84",
+  "telefone": "3132221102",
+  "matrizId": 1
+}
+
+### Listar Empresas (com filiais)
+GET {{baseUrl}}/empresas?apenasAtivas=true
+
+### Cadastrar Profissional (ADM)
+POST {{baseUrl}}/profissionais
+Content-Type: application/json
+x-empresa-id: {{empresaId}}
+x-admin-pin: {{adminPin}}
+
+{
+  "nome": "Henrique Monteiro",
+  "especialidade": "Tesoura & Visagismo",
+  "telefone": "31991011001"
+}
+
+### Listar Profissionais ativos
+GET {{baseUrl}}/profissionais?apenasAtivos=true
+x-empresa-id: {{empresaId}}
+
+### Cadastrar Serviço (ADM)
+POST {{baseUrl}}/servicos
+Content-Type: application/json
+x-empresa-id: {{empresaId}}
+x-admin-pin: {{adminPin}}
+
+{
+  "nome": "Corte Clássico",
+  "descricao": "Corte completo com finalização",
+  "preco": 65.00,
+  "duracaoMinutos": 40
+}
+
+### Listar Serviços ativos
+GET {{baseUrl}}/servicos?apenasAtivos=true
+x-empresa-id: {{empresaId}}
+
+### Cadastrar Cliente (Atendente)
+POST {{baseUrl}}/clientes
+Content-Type: application/json
+x-empresa-id: {{empresaId}}
+
+{
+  "nome": "Carlos Eduardo",
+  "telefone": "(31) 99842-1122"
+}
+
+### Buscar Clientes por parte do nome ou telefone
+GET {{baseUrl}}/clientes?busca=9842
+x-empresa-id: {{empresaId}}
+
+### Consultar Disponibilidade
+GET {{baseUrl}}/agendamentos/disponibilidade?data=2026-12-01&servicoIds=1
+x-empresa-id: {{empresaId}}
+
+### Criar Agendamento
+POST {{baseUrl}}/agendamentos
+Content-Type: application/json
+x-empresa-id: {{empresaId}}
+
+{
+  "clienteId": 1,
+  "profissionalId": 1,
+  "servicoIds": [1],
+  "inicio": "2026-12-01T17:00:00.000Z",
+  "observacoes": "Cliente prefere máquina 2 nas laterais"
+}
+
+### Dashboard Operacional (Pendências + Agenda do Dia)
+GET {{baseUrl}}/agendamentos/dashboard?data=2026-12-01
+x-empresa-id: {{empresaId}}
+
+### Finalizar Agendamento
+PATCH {{baseUrl}}/agendamentos/1/status
+Content-Type: application/json
+x-empresa-id: {{empresaId}}
+
+{
+  "status": "CONCLUIDO"
+}

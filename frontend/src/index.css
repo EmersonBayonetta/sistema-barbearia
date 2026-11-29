@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8f5e3;
+    background-image:
+      radial-gradient(rgba(96, 92, 78, 0.06) 1px, transparent 0),
+      radial-gradient(rgba(241, 176, 20, 0.045) 1px, transparent 0);
+    background-size: 24px 24px, 37px 37px;
+    background-position: 0 0, 12px 12px;
+    color: #211c0d;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.atelier-card {
+  box-shadow:
+    0 1px 2px rgba(33, 28, 13, 0.05),
+    0 10px 26px -16px rgba(33, 28, 13, 0.16);
+}
+
+/* Hachura diagonal sutil em Walnut sobre Cosmic Latte para horários passados */
+.bg-past-slot {
+  background-color: #f3efd8;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(96, 92, 78, 0.08),
+    rgba(96, 92, 78, 0.08) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+}
+
+/* Linha guia pontilhada clássica da carta de serviços */
+.menu-leader {
+  flex: 1 1 auto;
+  border-bottom: 1.5px dotted #c8c0a2;
+  margin: 0 10px 4px;
+  min-width: 18px;
+}
+
+/* Scrollbar em Walnut Brown */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cdc5a8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #605c4e;
+}
