@@ -127,7 +127,7 @@ export function SelectEmpresaPage() {
   }, [empresas, busca, mostrarInativas]);
 
   const entrarNaUnidade = (empresa: Empresa) => {
-    navigate(`/empresa/${empresa.id}/agendamentos`);
+    navigate(`/empresa/${empresa.id}/dashboard`);
   };
 
   return (
@@ -165,7 +165,7 @@ export function SelectEmpresaPage() {
               </div>
 
               <p className="text-xs text-[#D6D0BA] sm:text-sm">
-                Selecione a unidade ou filial para abrir os agendamentos · Expediente 08:00 às 20:00
+                Selecione a empresa/unidade para abrir o dashboard · Expediente 08:00 às 20:00
               </p>
             </div>
           </div>

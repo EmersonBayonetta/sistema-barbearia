@@ -8,9 +8,7 @@ import {
   Patch,
   Post,
   Query,
-  UseGuards,
 } from '@nestjs/common';
-import { AdminGuard } from '../common/admin.guard.js';
 import { EmpresaId } from '../common/empresa-id.decorator.js';
 import { CreateServicoDto } from './dto/create-servico.dto.js';
 import { UpdateServicoDto } from './dto/update-servico.dto.js';
@@ -21,7 +19,6 @@ export class ServicosController {
   constructor(private readonly servicosService: ServicosService) {}
 
   @Post()
-  @UseGuards(AdminGuard)
   create(@EmpresaId() empresaId: number, @Body() dto: CreateServicoDto) {
     return this.servicosService.create(empresaId, dto);
   }
@@ -42,7 +39,6 @@ export class ServicosController {
   }
 
   @Patch(':id')
-  @UseGuards(AdminGuard)
   update(
     @EmpresaId() empresaId: number,
     @Param('id', ParseIntPipe) id: number,
@@ -52,7 +48,6 @@ export class ServicosController {
   }
 
   @Delete(':id')
-  @UseGuards(AdminGuard)
   remove(@EmpresaId() empresaId: number, @Param('id', ParseIntPipe) id: number) {
     return this.servicosService.remove(empresaId, id);
   }

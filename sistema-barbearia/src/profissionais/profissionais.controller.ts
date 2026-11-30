@@ -11,9 +11,7 @@ import {
   Patch,
   Post,
   Query,
-  UseGuards,
 } from '@nestjs/common';
-import { AdminGuard } from '../common/admin.guard.js';
 import { EmpresaId } from '../common/empresa-id.decorator.js';
 import { CreateBloqueioProfissionalDto } from './dto/create-bloqueio-profissional.dto.js';
 import { CreateProfissionalDto } from './dto/create-profissional.dto.js';
@@ -26,7 +24,6 @@ export class ProfissionaisController {
   constructor(private readonly profissionaisService: ProfissionaisService) {}
 
   @Post()
-  @UseGuards(AdminGuard)
   create(@EmpresaId() empresaId: number, @Body() dto: CreateProfissionalDto) {
     return this.profissionaisService.create(empresaId, dto);
   }
@@ -71,14 +68,12 @@ export class ProfissionaisController {
   }
 
   @Get(':id/pre-inativacao')
-  @UseGuards(AdminGuard)
   obterPreInativacao(@EmpresaId() empresaId: number, @Param('id', ParseIntPipe) id: number) {
     return this.profissionaisService.obterPreInativacao(empresaId, id);
   }
 
   @Post(':id/inativar')
   @HttpCode(HttpStatus.OK)
-  @UseGuards(AdminGuard)
   inativarComRealocacao(
     @EmpresaId() empresaId: number,
     @Param('id', ParseIntPipe) id: number,
@@ -93,7 +88,6 @@ export class ProfissionaisController {
   }
 
   @Patch(':id')
-  @UseGuards(AdminGuard)
   update(
     @EmpresaId() empresaId: number,
     @Param('id', ParseIntPipe) id: number,
@@ -103,7 +97,6 @@ export class ProfissionaisController {
   }
 
   @Delete(':id')
-  @UseGuards(AdminGuard)
   remove(@EmpresaId() empresaId: number, @Param('id', ParseIntPipe) id: number) {
     return this.profissionaisService.remove(empresaId, id);
   }

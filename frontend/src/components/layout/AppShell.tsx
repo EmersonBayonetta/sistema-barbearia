@@ -6,6 +6,8 @@ import {
   Building2,
   CalendarDays,
   Menu,
+  Sparkles,
+  UserCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -75,25 +77,38 @@ export function AppShell() {
     };
   }, []);
 
-  // Menus estritamente voltados às responsabilidades do Atendente (sem Admin, Serviços ou Profissionais)
+  // Menu lateral seguindo integralmente o Ponto Fixo 3 do PDF:
+  // Dashboard inicial + Agendamento, Cliente, Profissional e Serviço
   const itensMenu = [
     {
+      to: `/empresa/${idNum}/dashboard`,
+      label: 'Dashboard',
+      sublabel: 'Não finalizados & gráfico',
+      icon: BarChart3,
+    },
+    {
       to: `/empresa/${idNum}/agendamentos`,
-      label: 'Agendamentos',
-      sublabel: 'Visão geral & calendário',
+      label: 'Agendamento',
+      sublabel: 'Calendário & visão geral',
       icon: CalendarDays,
     },
     {
       to: `/empresa/${idNum}/clientes`,
-      label: 'Clientes',
+      label: 'Cliente',
       sublabel: 'Busca & histórico',
       icon: Users,
     },
     {
-      to: `/empresa/${idNum}/dashboard`,
-      label: 'Dashboard',
-      sublabel: 'Métricas & horários',
-      icon: BarChart3,
+      to: `/empresa/${idNum}/profissionais`,
+      label: 'Profissional',
+      sublabel: 'Equipe, turnos & imprevistos',
+      icon: UserCheck,
+    },
+    {
+      to: `/empresa/${idNum}/servicos`,
+      label: 'Serviço',
+      sublabel: 'Preços & histórico',
+      icon: Sparkles,
     },
   ];
 
@@ -188,7 +203,7 @@ export function AppShell() {
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F1B014] px-3 py-2.5 text-sm font-bold text-[#211C0D] transition hover:bg-[#F5BE38]"
         >
           <ArrowLeftRight className="h-4 w-4" />
-          Alterar unidade
+          Alterar empresa
         </button>
       </div>
     </div>

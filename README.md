@@ -1,23 +1,65 @@
-# Corte & Prumo — Sistema de Gestão de Barbearias
+# RPV Barbearia Shop — Sistema de Gestão de Barbearias
 
-Produto completo de recepção, agenda estilo Outlook e administração multi-barbearias (Matriz e Filiais), composto por:
-- **Back-end (`sistema-barbearia/`):** API REST em NestJS 12, TypeScript, Prisma 7 e MySQL.
-- **Front-end (`frontend/`):** Painel operacional em React 19, Vite, TypeScript e Tailwind CSS.
+Produto completo de recepção, agenda estilo calendário + visão geral por turnos e gestão multi-unidades (**Matriz & Filiais**) construído a partir do desafio *Desafio de Produto — Sistema de Barbearia*:
+- **Back-end ([`sistema-barbearia/`](./sistema-barbearia)):** API REST em NestJS 12, TypeScript, Prisma 7 e MySQL (com suporte opcional a modo em memória pré-populado via `USE_MEMORY_DB=true`).
+- **Front-end ([`frontend/`](./frontend)):** Painel operacional em React 19, Vite, TypeScript e Tailwind CSS com identidade visual própria (**RPV Barbearia Shop — Since 2026**).
 
 ---
 
 ## Como rodar o projeto do zero
 
-### Opção Rápida (Sem Banco de Dados / Dados Fictícios em Memória)
-Ideal para validar todas as telas e regras no front-end sem precisar subir MySQL ou Docker:
+### Opção Rápida (Modo em Memória — Sem Banco de Dados Externo)
+Ideal para validar imediatamente todas as telas, 8+4+4 barbeiros por turno, histórico de preços, imprevistos e pendências sem precisar subir MySQL:
 
 ```bash
-# Terminal 1 — Back-end em memória já pré-populado
+# Terminal 1 — Back-end em memória pré-populado (porta 3000)
 cd sistema-barbearia
 cp .env.example .env
+# No .env, defina USE_MEMORY_DB="true"
 pnpm install
 pnpm prisma:generate
 pnpm run start:dev:memory
+
+# Terminal 2 — Front-end (porta 5173)
+cd frontend
+cp .env.example .env
+pnpm install
+pnpm dev
+```
+
+Acesse **http://localhost:5173**.
+
+---
+
+### Opção Completa (Com MySQL via Docker ou MariaDB local)
+
+#### Pré-requisitos
+- **Node.js** `>= 20` (testado com Node 24)
+- **pnpm**
+- **Docker + Docker Compose** (ou MySQL 8 / MariaDB local na porta `3306`)
+
+#### 1. Subir o banco de dados (MySQL)
+```bash
+cd sistema-barbearia
+cp .env.example .env
+docker compose up -d
+```
+> Se estiver usando um MySQL/MariaDB local fora do Docker, ajuste apenas `DATABASE_URL` e defina `USE_MEMORY_DB="false"` em `sistema-barbearia/.env`.
+
+#### 2. Instalar dependências, sincronizar schema e popular dados (`Seed`)
+```bash
+cd sistema-barbearia
+pnpm install
+pnpm exec prisma generate --config prisma7.config.ts
+pnpm exec prisma db push --config prisma7.config.ts
+pnpm db:seed
+```
+
+#### 3. Iniciar a API (porta `3000`) e Front-end (porta `5173`)
+```bash
+# Terminal 1 — Back-end
+cd sistema-barbearia
+pnpm run start:dev
 
 # Terminal 2 — Front-end
 cd frontend
@@ -26,90 +68,36 @@ pnpm install
 pnpm dev
 ```
 
-Acesse **http://localhost:5173** (PIN do Painel ADM: `1234`).
+Acesse no navegador: **http://localhost:5173**.
 
 ---
 
-### Opção Completa (Com MySQL via Docker)
+## Aderência aos 4 Pontos Fixos do PDF
 
-### Pré-requisitos
-- **Node.js** `>= 20` (testado com Node 24)
-- **pnpm** (`corepack enable` ou `corepack pnpm`)
-- **Docker + Docker Compose** (ou um servidor MySQL 8 / MariaDB acessível)
-
-### 1. Subir o banco de dados (MySQL)
-```bash
-cd sistema-barbearia
-cp .env.example .env
-docker compose up -d
-```
-> Se estiver usando um MySQL já existente fora do Docker, ajuste apenas a variável `DATABASE_URL` no arquivo `sistema-barbearia/.env`.
-
-### 2. Instalar dependências, aplicar migrations e popular dados de exemplo (Seed)
-```bash
-cd sistema-barbearia
-pnpm install
-pnpm prisma:generate
-pnpm exec prisma migrate deploy
-pnpm db:seed
-```
-
-### 3. Iniciar a API (porta `3000`)
-```bash
-cd sistema-barbearia
-pnpm run start:dev
-```
-A API estará disponível em `http://localhost:3000` (health check em `GET /health`).
-
-### 4. Iniciar o Front-end (porta `5173`)
-Em outro terminal:
-```bash
-cd frontend
-cp .env.example .env
-pnpm install
-pnpm dev
-```
-Acesse no navegador: **http://localhost:5173**
+1. **Escolha inicial da empresa:** O sistema abre direto em `/` (`SelectEmpresaPage`), exibindo a **RPV Barbearia Shop** dividida em **Matriz Savassi** e **Filiais (Centro e Lourdes)** sem tela de login bloqueante.
+2. **Dashboard inicial com agendamentos não finalizados:** Ao selecionar uma unidade, o sistema navega para `/empresa/:empresaId/dashboard` exibindo imediatamente todos os **agendamentos ainda não finalizados (`AGENDADO`)** — destacando atrasados urgentes com total pendente e botões de baixa (`Concluir`, `Faltou`, `Cancelar` protegidos por modal de confirmação) —, além dos 3 KPIs do dia e do **Gráfico Metrificado de Horários Disponíveis por Funcionário**.
+3. **Menu lateral completo:** Dá acesso direto a **Dashboard**, **Agendamento**, **Cliente**, **Profissional** e **Serviço** dentro da unidade operada. *(A rota `/admin` segue disponível separadamente para criação estrutural de novas Matrizes/Filiais com PIN `1234`.)*
+4. **Alterar empresa no final do menu:** No rodapé do menu lateral existe o botão **`Alterar empresa`**, retornando imediatamente à tela de escolha (`/`).
 
 ---
 
-## Dados de Exemplo (Seed) e Acesso ADM
+## Decisões de Produto e O Que Foi Descartado
 
-Ao executar `pnpm db:seed`, o banco já inicia pronto para testes com:
-- **Barbearia Dom Bigode** (Matriz Savassi + Filial Centro + Filial Lourdes)
-- **Navalha & Brasa Atelier** (Unidade independente)
-- Barbeiros ativos e **1 barbeiro inativo com histórico** (para testar preservação de atendimentos passados)
-- Serviços com preço e duração em minutos
-- **Agendamentos de ontem ainda em aberto (`AGENDADO`)** para aparecerem imediatamente como **Pendências urgentes** no topo do Dashboard, além de atendimentos de hoje (concluídos, pendentes, faltas e cancelados), agendamentos futuros e um atendimento passado com `precoCobrado` antigo diferente do preço atual do catálogo.
-
-### Modo Recepção vs. Modo Administrador (ADM)
-- **Recepção / Atendente:** entra diretamente na unidade escolhida, **sem login**, para atender ligações e WhatsApp sem fricção.
-- **Painel ADM:** protege cadastros estruturais (Barbearias/Matrizes/Filiais, Barbeiros, Serviços e reabertura de atendimentos finalizados) tanto no front quanto na API (`AdminGuard`).
-  - **PIN padrão de demonstração:** `1234` (configurável em `ADMIN_PIN` no `.env` do back-end).
-
----
-
-## Decisões de Produto (Respostas ao Desafio + O que foi descartado)
-
-1. **Primeira tela sem login bloqueante para o atendente:**
-   - **Decisão:** O sistema abre direto na seleção de **Matriz / Filiais**, permitindo começar a operar em 1 clique. O **Painel ADM** fica acessível via PIN opcional na tela inicial e no menu lateral.
-   - **O que foi descartado:** Tela inicial de Login obrigatório com usuário/senha para o atendente, pois contrariaria a premissa do desafio (*"o atendente não faz login"*) e atrasaria o início do turno na recepção.
-
-2. **Dashboard estilo Agenda do Outlook + Pendências no topo:**
-   - **Decisão:** Logo após escolher a unidade, o atendente vê os **agendamentos atrasados aguardando finalização** no topo com botões rápidos (`Concluir`, `Faltou`, `Cancelar` — protegidos por modal de confirmação) e a **grade horária por barbeiro** filtrada por padrão nos atendimentos ainda **não finalizados** (com alternância de 1 clique para ver todo o dia ou a semana).
-   - **O que foi descartado:** Lista tabular simples sem noção de tempo entre barbeiros, porque com o cliente na linha o atendente precisa bater o olho e enxergar espaços vazios imediatamente.
-
-3. **Cadastro inline do cliente durante o agendamento:**
-   - **Decisão:** Clicar em qualquer horário vazio da grade abre o drawer de agendamento já com barbeiro, data e hora preenchidos. O campo de cliente faz busca parcial em tempo real (nome ou dígitos do telefone) e, se não encontrar, permite cadastrar em 2 campos sem perder os serviços ou o horário selecionados. Se o telefone já existir (`409`), o sistema oferece selecionar o cliente já cadastrado.
-   - **O que foi descartado:** Obrigar o atendente a sair da agenda, ir para a aba Clientes, cadastrar e depois voltar para agendar.
-
-4. **Submenu `Agendamento` como Histórico e Gestão Completa:**
-   - **Decisão:** Como o agendamento rápido já acontece direto na grade do Dashboard, o submenu `Agendamento` no menu lateral concentra a busca histórica (todos os status, intervalo de datas, barbeiro, cliente) + criação rápida.
-   - **O que foi descartado:** Uma tela separada redundante contendo apenas um formulário isolado de agendamento.
-
-5. **Isolamento multi-unidade e preservação histórica:**
-   - **Decisão:** Toda operação na API exige `x-empresa-id` e valida vínculo na mesma empresa (`Matriz` e `Filiais` são unidades operacionais independentes agrupadas visualmente na seleção). Barbeiros e serviços usam **soft delete** (`ativo = false`), agendamentos não permitem exclusão física e `AgendamentoServico.precoCobrado` congela o preço vigente no momento da marcação.
-   - **O que foi descartado:** Compartilhamento automático de clientes entre filiais e exclusão física (`DELETE`) no banco, que comprometeriam isolamento e auditoria financeira.
+1. **Sem login bloqueante para o atendente:**
+   - **Decisão:** Entrada em 1 clique após selecionar a unidade.
+   - **Descartado:** Tela inicial de login com usuário/senha, que contrariaria a premissa do PDF (*"o atendente não faz login"*) e atrasaria ligações.
+2. **Visão Geral por Turnos (`08h–14h` / `14h–20h`) + Calendário em `Agendamento`:**
+   - **Decisão:** Na tela `Agendamento`, o **Calendário Mensal** (com abas `Semana`, `Histórico` e `Pendências`) fica no topo e a **Visão Geral de horários disponíveis por barbeiro e turno** fica logo abaixo, permitindo clicar diretamente num horário verde livre sem precisar trocar de profissional em um `<select>`.
+   - **Descartado:** Controle separado de **"Cadeiras"** (redundante, já que cada barbeiro ativo no turno representa 1 posto simultâneo de atendimento) e lista separada apenas com formulário isolado.
+3. **Busca por autocomplete & cadastro inline em `Cliente` + Pop-up de histórico:**
+   - **Decisão:** Input de busca parcial por `nome`, `sobrenome` e dígitos normalizados de `telefone` (sem exibir lista gigante fixa no modal de agendamento) e mini-cadastro obrigatório (`Nome`, `Sobrenome`, `Telefone`) sem sair do fluxo; na aba `Cliente`, clicar na linha abre um **pop-up** com dados e histórico completo.
+   - **Descartado:** Card fixo de instruções ocupando espaço na tela de Clientes e fluxos que obrigassem sair da agenda para cadastrar um cliente novo.
+4. **Catálogo de serviços de 1 hora com combos fechados, preço congelado e histórico:**
+   - **Decisão:** Valores únicos (`Corte` R$ 40, `Barba` R$ 25, `Sobrancelha` R$ 15, `Combo Corte + Sobrancelha` R$ 45, `Combo Corte + Barba` R$ 55, `Combo Corte + Barba + Sobrancelha` R$ 70) com duração fixa de 60 minutos, congelamento de `precoCobrado` no servidor e registro automático na tabela `HistoricoPrecoServico`.
+   - **Descartado:** Soma livre sem combos na recepção, evitando cobrar R$ 65 (Corte + Barba avulsos) quando há preço único de combo (R$ 55).
+5. **Turnos, Imprevistos (`BloqueioProfissional`) e Inativação com Realocação:**
+   - **Decisão:** Expediente `08:00–20:00` dividido em 2 turnos (`08h–14h` e `14h–20h`), bloqueio rápido de imprevistos/saídas na agenda, soft delete de profissionais (`ativo = false`) e transferência transacional de agendamentos futuros para substitutos elegíveis ao inativar um barbeiro.
+   - **Descartado:** Exclusão física (`DELETE`) no banco para agendamentos, barbeiros, serviços ou clientes com histórico, além da remoção do antigo card redundante de *Capacidade da equipe* no Dashboard.
 
 ---
 
@@ -117,7 +105,6 @@ Ao executar `pnpm db:seed`, o banco já inicia pronto para testes com:
 
 ```bash
 cd sistema-barbearia
-pnpm run lint
 pnpm test
 pnpm run test:e2e
 pnpm run build
