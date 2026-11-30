@@ -302,10 +302,10 @@ export function AgendamentosPage() {
       {/* Cabeçalho Principal */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-4xl uppercase text-[#211C0D] leading-none">
+          <h1 className="font-editorial text-2xl font-semibold sm:text-3xl text-[#111827] leading-none">
             Agendamentos &amp; Calendário
           </h1>
-          <p className="mt-1.5 text-sm text-[#605C4E]">
+          <p className="mt-1.5 text-sm text-[#6B7280]">
             Acompanhe o calendário da unidade e confira abaixo a visão geral de horários livres
             por profissional e turno.
           </p>
@@ -315,9 +315,9 @@ export function AgendamentosPage() {
           <button
             type="button"
             onClick={() => navigate(`/empresa/${empresa.id}/dashboard?data=${dataSelecionada}`)}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#C8C0A2] bg-white px-3.5 py-2.5 text-xs font-bold text-[#211C0D] transition hover:border-[#F1B014] hover:bg-[#FEF6DC]"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-xs font-bold text-[#111827] transition hover:border-[#F1B014] hover:bg-[#F3F4F6]"
           >
-            <BarChart3 className="h-4 w-4 text-[#B47D00]" />
+            <BarChart3 className="h-4 w-4 text-[#6B7280]" />
             Gráfico no Dashboard
           </button>
 
@@ -325,7 +325,7 @@ export function AgendamentosPage() {
             type="button"
             disabled={!empresa.ativa}
             onClick={() => abrirNovoAgendamento()}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#211C0D] px-4 py-2.5 text-sm font-semibold text-[#F8F5E3] transition hover:bg-[#332C15] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1F2937] disabled:opacity-50"
           >
             <Plus className="h-4 w-4 text-[#F1B014]" />
             Novo Agendamento
@@ -336,8 +336,8 @@ export function AgendamentosPage() {
       {erro ? <ApiErrorBanner message={erro} onRetry={carregarDados} retrying={carregando} /> : null}
 
       {/* Barra Unificada de Visualização (Calendário | Semana | Histórico | Pendências) */}
-      <section className="atelier-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4CCB0] bg-[#FAF8EC] px-4 py-3">
-        <div className="inline-flex flex-wrap rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] p-0.5 text-xs">
+      <section className="atelier-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3">
+        <div className="inline-flex flex-wrap rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-0.5 text-xs">
           {MODOS_VISAO.map((modo) => {
             const Icone = modo.icone;
             const ativo = modoAgenda === modo.id;
@@ -348,8 +348,8 @@ export function AgendamentosPage() {
                 onClick={() => setModoAgenda(modo.id)}
                 className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-semibold transition ${
                   ativo
-                    ? 'bg-[#211C0D] text-[#F1B014] shadow-2xs'
-                    : 'text-[#605C4E] hover:text-[#211C0D]'
+                    ? 'bg-[#111827] text-[#F1B014] shadow-2xs'
+                    : 'text-[#6B7280] hover:text-[#111827]'
                 }`}
               >
                 <Icone className="h-3.5 w-3.5" />
@@ -358,7 +358,7 @@ export function AgendamentosPage() {
                   <span
                     className={`tabular-nums-mono rounded-full px-1.5 py-0.5 text-[10px] font-extrabold leading-none ${
                       ativo
-                        ? 'bg-[#F1B014] text-[#211C0D]'
+                        ? 'bg-[#F1B014] text-[#111827]'
                         : 'bg-[#D97706] text-white'
                     }`}
                   >
@@ -373,11 +373,11 @@ export function AgendamentosPage() {
         <div className="flex flex-wrap items-center gap-2">
           {modoAgenda === 'semana' ? (
             <>
-              <div className="inline-flex items-center rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] p-0.5">
+              <div className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-0.5">
                 <button
                   type="button"
                   onClick={() => irParaData(somarDiasStr(dataSelecionada, -7))}
-                  className="rounded-md p-1.5 text-[#211C0D] hover:bg-white"
+                  className="rounded-md p-1.5 text-[#111827] hover:bg-white"
                   aria-label="Semana anterior"
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -387,8 +387,8 @@ export function AgendamentosPage() {
                   onClick={() => irParaData(hojeStr)}
                   className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                     dataSelecionada === hojeStr
-                      ? 'bg-[#211C0D] text-[#F1B014]'
-                      : 'text-[#605C4E] hover:bg-white'
+                      ? 'bg-[#111827] text-[#F1B014]'
+                      : 'text-[#6B7280] hover:bg-white'
                   }`}
                 >
                   Hoje
@@ -396,7 +396,7 @@ export function AgendamentosPage() {
                 <button
                   type="button"
                   onClick={() => irParaData(somarDiasStr(dataSelecionada, 7))}
-                  className="rounded-md p-1.5 text-[#211C0D] hover:bg-white"
+                  className="rounded-md p-1.5 text-[#111827] hover:bg-white"
                   aria-label="Próxima semana"
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -406,7 +406,7 @@ export function AgendamentosPage() {
                 type="date"
                 value={dataSelecionada}
                 onChange={(e) => e.target.value && irParaData(e.target.value)}
-                className="tabular-nums-mono rounded-lg border border-[#C8C0A2] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#211C0D] outline-none focus:border-[#F1B014]"
+                className="tabular-nums-mono rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#111827] outline-none focus:border-[#F1B014]"
               />
             </>
           ) : null}
@@ -416,7 +416,7 @@ export function AgendamentosPage() {
               <select
                 value={profissionalCalendarioId}
                 onChange={(e) => setProfissionalCalendarioId(e.target.value)}
-                className="rounded-lg border border-[#C8C0A2] bg-white px-2.5 py-1.5 text-xs font-medium text-[#211C0D] outline-none focus:border-[#F1B014]"
+                className="rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#111827] outline-none focus:border-[#F1B014]"
                 aria-label="Filtrar por barbeiro no calendário"
               >
                 <option value="todos">Todos os barbeiros</option>
@@ -429,14 +429,14 @@ export function AgendamentosPage() {
                 )}
               </select>
 
-              <div className="inline-flex rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] p-0.5 text-xs">
+              <div className="inline-flex rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-0.5 text-xs">
                 <button
                   type="button"
                   onClick={() => setSomenteNaoFinalizados(false)}
                   className={`rounded-md px-2.5 py-1 font-semibold transition ${
                     !somenteNaoFinalizados
-                      ? 'bg-white text-[#211C0D] shadow-2xs'
-                      : 'text-[#605C4E] hover:text-[#211C0D]'
+                      ? 'bg-white text-[#111827] shadow-2xs'
+                      : 'text-[#6B7280] hover:text-[#111827]'
                   }`}
                 >
                   Todos
@@ -446,8 +446,8 @@ export function AgendamentosPage() {
                   onClick={() => setSomenteNaoFinalizados(true)}
                   className={`rounded-md px-2.5 py-1 font-semibold transition ${
                     somenteNaoFinalizados
-                      ? 'bg-[#211C0D] text-[#F1B014] shadow-2xs'
-                      : 'text-[#605C4E] hover:text-[#211C0D]'
+                      ? 'bg-[#111827] text-[#F1B014] shadow-2xs'
+                      : 'text-[#6B7280] hover:text-[#111827]'
                   }`}
                 >
                   Em aberto
@@ -459,7 +459,7 @@ export function AgendamentosPage() {
           <button
             type="button"
             onClick={() => void carregarDados()}
-            className="rounded-lg border border-[#C8C0A2] bg-white p-2 text-[#605C4E] transition hover:bg-[#F8F5E3] hover:text-[#211C0D]"
+            className="rounded-lg border border-[#E5E7EB] bg-white p-2 text-[#6B7280] transition hover:bg-[#F8FAFC] hover:text-[#111827]"
             title="Atualizar agendamentos"
           >
             <RefreshCw className={`h-4 w-4 ${carregando ? 'animate-spin' : ''}`} />
@@ -495,12 +495,12 @@ export function AgendamentosPage() {
 
       {modoAgenda === 'semana' && dashboard ? (
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDD6BC] bg-white px-4 py-2.5">
-            <span className="flex items-center gap-2 text-xs font-semibold text-[#605C4E]">
-              <CalendarRange className="h-4 w-4 text-[#B47D00]" />
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5">
+            <span className="flex items-center gap-2 text-xs font-semibold text-[#6B7280]">
+              <CalendarRange className="h-4 w-4 text-[#6B7280]" />
               Visão Semanal (Seg a Sáb) — clique em um dia para atualizar a Visão Geral abaixo
             </span>
-            <span className="tabular-nums-mono text-xs text-[#605C4E]">
+            <span className="tabular-nums-mono text-xs text-[#6B7280]">
               {diasSemana[0].split('-').reverse().join('/')} a{' '}
               {diasSemana[diasSemana.length - 1].split('-').reverse().join('/')}
             </span>
@@ -517,30 +517,30 @@ export function AgendamentosPage() {
                 <div
                   key={diaStr}
                   className={`flex flex-col rounded-xl border bg-white ${
-                    ehHoje ? 'border-[#F1B014] ring-1 ring-[#F1B014]/30' : 'border-[#DDD6BC]'
+                    ehHoje ? 'border-[#F1B014] ring-1 ring-[#F1B014]/30' : 'border-[#E5E7EB]'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => irParaData(diaStr)}
-                    className="flex items-center justify-between rounded-t-xl border-b border-[#ECE6CE] bg-[#F8F5E3] px-3.5 py-2.5 text-left hover:bg-[#FEF6DC]"
+                    className="flex items-center justify-between rounded-t-xl border-b border-[#ECE6CE] bg-[#F8FAFC] px-3.5 py-2.5 text-left hover:bg-[#F3F4F6]"
                   >
                     <div>
-                      <p className="text-xs font-bold capitalize text-[#211C0D]">
+                      <p className="text-xs font-bold capitalize text-[#111827]">
                         {formatarDataExtenso(diaStr).split(',')[0]}
                       </p>
-                      <p className="tabular-nums-mono text-[11px] text-[#605C4E]">
+                      <p className="tabular-nums-mono text-[11px] text-[#6B7280]">
                         {diaStr.split('-').reverse().join('/')}
                       </p>
                     </div>
-                    <span className="tabular-nums-mono rounded-full border border-[#DDD6BC] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#3E3929]">
+                    <span className="tabular-nums-mono rounded-full border border-[#E5E7EB] bg-white px-2 py-0.5 text-[11px] font-semibold text-[#3E3929]">
                       {itens.length}
                     </span>
                   </button>
 
                   <div className="min-h-[240px] flex-1 space-y-2 p-2.5">
                     {itens.length === 0 ? (
-                      <p className="py-8 text-center text-xs text-[#605C4E]">
+                      <p className="py-8 text-center text-xs text-[#6B7280]">
                         Sem horários {somenteNaoFinalizados ? 'em aberto' : ''}
                       </p>
                     ) : (
@@ -549,19 +549,19 @@ export function AgendamentosPage() {
                           key={ag.id}
                           type="button"
                           onClick={() => setAgendamentoDetalhe(ag)}
-                          className="w-full rounded-lg border border-[#DDD6BC] bg-[#FCFBF8] p-2 text-left transition hover:border-[#F1B014] hover:bg-[#FEF6DC]"
+                          className="w-full rounded-lg border border-[#E5E7EB] bg-[#FCFBF8] p-2 text-left transition hover:border-[#F1B014] hover:bg-[#F3F4F6]"
                         >
                           <div className="flex items-center justify-between gap-1">
-                            <span className="tabular-nums-mono inline-flex items-center gap-1 text-[11px] font-bold text-[#8A5E00]">
+                            <span className="tabular-nums-mono inline-flex items-center gap-1 text-[11px] font-bold text-[#374151]">
                               <Clock className="h-3 w-3" />
                               {obterPartesBrasil(ag.inicio).horaStr}
                             </span>
                             <StatusBadge status={ag.status} atrasado={ag.atrasado} />
                           </div>
-                          <p className="mt-1 truncate text-xs font-semibold text-[#211C0D]">
+                          <p className="mt-1 truncate text-xs font-semibold text-[#111827]">
                             {formatarNomeCliente(ag.cliente)}
                           </p>
-                          <p className="truncate text-[11px] text-[#605C4E]">
+                          <p className="truncate text-[11px] text-[#6B7280]">
                             {ag.profissional.nome}
                           </p>
                         </button>
@@ -577,22 +577,22 @@ export function AgendamentosPage() {
 
       {modoAgenda === 'lista' ? (
         <div className="space-y-4">
-          <div className="grid gap-3 rounded-xl border border-[#DDD6BC] bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid gap-3 rounded-xl border border-[#E5E7EB] bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
             <div className="relative lg:col-span-2">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#605C4E]" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
               <input
                 type="text"
                 value={buscaLista}
                 onChange={(e) => setBuscaLista(e.target.value)}
                 placeholder="Buscar cliente, sobrenome, telefone ou barbeiro..."
-                className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] py-2 pl-9 pr-3 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] py-2 pl-9 pr-3 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
 
             <select
               value={statusFiltroLista}
               onChange={(e) => setStatusFiltroLista(e.target.value as StatusAgendamento | '')}
-              className="rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+              className="rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
             >
               <option value="">Todos os status</option>
               <option value="AGENDADO">Agendado (Pendentes)</option>
@@ -604,7 +604,7 @@ export function AgendamentosPage() {
             <select
               value={profissionalListaId}
               onChange={(e) => setProfissionalListaId(e.target.value)}
-              className="rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+              className="rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
             >
               <option value="">Todos os barbeiros</option>
               {profissionaisTodos.map((p) => (
@@ -621,14 +621,14 @@ export function AgendamentosPage() {
                 value={dataInicioLista}
                 onChange={(e) => setDataInicioLista(e.target.value)}
                 title="Data inicial"
-                className="tabular-nums-mono w-1/2 rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-2 py-2 text-xs outline-none focus:border-[#B47D00]"
+                className="tabular-nums-mono w-1/2 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-2 text-xs outline-none focus:border-[#6B7280]"
               />
               <input
                 type="date"
                 value={dataFimLista}
                 onChange={(e) => setDataFimLista(e.target.value)}
                 title="Data final"
-                className="tabular-nums-mono w-1/2 rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-2 py-2 text-xs outline-none focus:border-[#B47D00]"
+                className="tabular-nums-mono w-1/2 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-2 text-xs outline-none focus:border-[#6B7280]"
               />
             </div>
           </div>
@@ -636,7 +636,7 @@ export function AgendamentosPage() {
           <div className="atelier-card overflow-hidden rounded-2xl border border-[#D8CFC0] bg-white">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#DDD6BC] bg-[#F8F5E3] text-[11px] font-bold uppercase tracking-wider text-[#605C4E]">
+                <thead className="border-b border-[#E5E7EB] bg-[#F8FAFC] text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
                   <tr>
                     <th className="px-4 py-3">Data / Horário</th>
                     <th className="px-4 py-3">Cliente</th>
@@ -649,7 +649,7 @@ export function AgendamentosPage() {
                 <tbody className="divide-y divide-[#ECE6CE]">
                   {carregando ? (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#605C4E]">
+                      <td colSpan={6} className="px-4 py-10 text-center text-sm text-[#6B7280]">
                         Carregando agendamentos...
                       </td>
                     </tr>
@@ -670,34 +670,34 @@ export function AgendamentosPage() {
                         <tr
                           key={ag.id}
                           onClick={() => setAgendamentoDetalhe(ag)}
-                          className="cursor-pointer transition hover:bg-[#FEF6DC]/70"
+                          className="cursor-pointer transition hover:bg-[#F3F4F6]/70"
                         >
                           <td className="whitespace-nowrap px-4 py-3">
-                            <p className="tabular-nums-mono font-semibold text-[#211C0D]">
+                            <p className="tabular-nums-mono font-semibold text-[#111827]">
                               {formatarDataCurta(ag.inicio)}
                             </p>
-                            <p className="tabular-nums-mono text-xs text-[#605C4E]">
+                            <p className="tabular-nums-mono text-xs text-[#6B7280]">
                               {pIni.horaStr}–{pFim.horaStr} ({ag.duracaoTotalMinutos} min)
                             </p>
                           </td>
                           <td className="px-4 py-3">
-                            <p className="font-semibold text-[#211C0D]">
+                            <p className="font-semibold text-[#111827]">
                               {formatarNomeCliente(ag.cliente)}
                             </p>
-                            <p className="tabular-nums-mono text-xs text-[#605C4E]">
+                            <p className="tabular-nums-mono text-xs text-[#6B7280]">
                               {formatarTelefone(ag.cliente.telefone)}
                             </p>
                           </td>
                           <td className="px-4 py-3 text-[#3B342E]">
                             {ag.profissional.nome}
                             {!ag.profissional.ativo ? (
-                              <span className="ml-1.5 text-[11px] text-[#605C4E]">(Inativo)</span>
+                              <span className="ml-1.5 text-[11px] text-[#6B7280]">(Inativo)</span>
                             ) : null}
                           </td>
                           <td className="px-4 py-3 text-xs text-[#3E3929]">
                             {ag.servicos.map((s) => s.servico.nome).join(' + ')}
                           </td>
-                          <td className="tabular-nums-mono px-4 py-3 text-right font-semibold text-[#211C0D]">
+                          <td className="tabular-nums-mono px-4 py-3 text-right font-semibold text-[#111827]">
                             {formatarMoeda(ag.valorTotal)}
                           </td>
                           <td className="whitespace-nowrap px-4 py-3">
@@ -717,19 +717,19 @@ export function AgendamentosPage() {
       {/* ABA SEPARADA DE PENDÊNCIAS URGENTES */}
       {modoAgenda === 'pendencias' ? (
         dashboard && dashboard.atrasados.length > 0 ? (
-          <section className="atelier-card rounded-2xl border border-[#E5B84B] border-l-4 border-l-[#F1B014] bg-gradient-to-r from-[#FEF6DC] to-[#FDF0C4] p-5">
+          <section className="atelier-card rounded-2xl border border-[#FCD34D] border-l-4 border-l-[#F1B014] bg-gradient-to-r from-[#F3F4F6] to-[#FDF0C4] p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E0AD37] bg-[#211C0D] text-[#F1B014]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E0AD37] bg-[#111827] text-[#F1B014]">
                   <AlertTriangle className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#211C0D]">
+                  <h2 className="text-base font-bold text-[#111827]">
                     Pendências urgentes aguardando finalização ({dashboard.atrasados.length})
                   </h2>
-                  <p className="text-xs text-[#605C4E]">
+                  <p className="text-xs text-[#6B7280]">
                     Atendimentos com horário já encerrado ainda em aberto ·{' '}
-                    <strong className="tabular-nums-mono text-[#211C0D]">
+                    <strong className="tabular-nums-mono text-[#111827]">
                       {formatarMoeda(
                         dashboard.atrasados.reduce((acc, item) => acc + item.valorTotal, 0),
                       )}
@@ -755,19 +755,19 @@ export function AgendamentosPage() {
                       className="min-w-0 flex-1 text-left"
                     >
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-[#211C0D]">
+                        <span className="text-sm font-bold text-[#111827]">
                           {formatarNomeCliente(ag.cliente)}
                         </span>
-                        <span className="tabular-nums-mono text-xs text-[#605C4E]">
+                        <span className="tabular-nums-mono text-xs text-[#6B7280]">
                           {formatarTelefone(ag.cliente.telefone)}
                         </span>
                       </div>
-                      <p className="mt-1 text-xs text-[#605C4E]">
+                      <p className="mt-1 text-xs text-[#6B7280]">
                         <span className="tabular-nums-mono font-semibold text-[#9A4208]">
                           {formatarDataCurta(ag.inicio)} · {pIni.horaStr}–{pFim.horaStr}
                         </span>{' '}
                         · {ag.profissional.nome} ·{' '}
-                        <span className="tabular-nums-mono font-semibold text-[#211C0D]">
+                        <span className="tabular-nums-mono font-semibold text-[#111827]">
                           {formatarMoeda(ag.valorTotal)}
                         </span>
                       </p>
@@ -779,7 +779,7 @@ export function AgendamentosPage() {
                         onClick={() =>
                           setPendenciaEmAcao({ agendamento: ag, novoStatus: 'CONCLUIDO' })
                         }
-                        className="inline-flex items-center gap-1 rounded-md bg-[#1E5B3A] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#16462B]"
+                        className="inline-flex items-center gap-1 rounded-md bg-[#047857] px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-[#16462B]"
                       >
                         <CheckCircle2 className="h-3.5 w-3.5" />
                         Concluir
@@ -789,7 +789,7 @@ export function AgendamentosPage() {
                         onClick={() =>
                           setPendenciaEmAcao({ agendamento: ag, novoStatus: 'FALTOU' })
                         }
-                        className="inline-flex items-center gap-1 rounded-md border border-[#EAB8B0] bg-[#FDF0EE] px-2.5 py-1.5 text-xs font-semibold text-[#9B2C2C] hover:bg-[#FAE2E2]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#FECDD3] bg-[#FFF1F2] px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] hover:bg-[#FAE2E2]"
                       >
                         <UserX className="h-3.5 w-3.5" />
                         Faltou
@@ -799,7 +799,7 @@ export function AgendamentosPage() {
                         onClick={() =>
                           setPendenciaEmAcao({ agendamento: ag, novoStatus: 'CANCELADO' })
                         }
-                        className="inline-flex items-center gap-1 rounded-md border border-[#C8C0A2] bg-white px-2.5 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F4F0DC]"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F3F4F6]"
                         title="Cancelar agendamento"
                       >
                         <XCircle className="h-3.5 w-3.5" />
@@ -812,7 +812,7 @@ export function AgendamentosPage() {
           </section>
         ) : (
           <div className="atelier-card rounded-2xl border border-dashed border-[#B6DAC6] bg-[#F2FAF5] px-6 py-12 text-center">
-            <CheckCircle2 className="mx-auto h-9 w-9 text-[#1E5B3A]" />
+            <CheckCircle2 className="mx-auto h-9 w-9 text-[#047857]" />
             <h2 className="mt-3 text-base font-bold text-[#16462B]">
               Nenhuma pendência em atraso no momento
             </h2>

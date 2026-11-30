@@ -135,7 +135,7 @@ export function AgendamentoDetalhesDrawer({
                 <button
                   type="button"
                   onClick={() => setAcaoConfirmacao('CONCLUIDO')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1E5B3A] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#16462B]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#047857] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#16462B]"
                 >
                   <CheckCircle2 className="h-4 w-4" />
                   Concluir
@@ -143,7 +143,7 @@ export function AgendamentoDetalhesDrawer({
                 <button
                   type="button"
                   onClick={() => setAcaoConfirmacao('FALTOU')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3 py-2 text-xs font-semibold text-[#9B2C2C] transition hover:bg-[#FAE2E2]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-semibold text-[#BE123C] transition hover:bg-[#FAE2E2]"
                 >
                   <UserX className="h-4 w-4" />
                   Faltou
@@ -151,7 +151,7 @@ export function AgendamentoDetalhesDrawer({
                 <button
                   type="button"
                   onClick={() => setAcaoConfirmacao('CANCELADO')}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#C8C0A2] bg-white px-3 py-2 text-xs font-semibold text-[#3E3929] transition hover:bg-[#F4F0DC]"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-[#3E3929] transition hover:bg-[#F3F4F6]"
                 >
                   <XCircle className="h-4 w-4" />
                   Cancelar
@@ -163,47 +163,47 @@ export function AgendamentoDetalhesDrawer({
                   onClose();
                   onReagendar(agendamento);
                 }}
-                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-4 py-2 text-xs font-semibold text-[#211C0D] hover:bg-[#ECE6CE]"
+                className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-4 py-2 text-xs font-semibold text-[#111827] hover:bg-[#ECE6CE]"
               >
                 <Edit3 className="h-3.5 w-3.5" />
                 Reagendar horário / editar serviço
               </button>
             </div>
           ) : (
-            <p className="text-xs text-[#605C4E]">
+            <p className="text-xs text-[#6B7280]">
               Atendimento finalizado — histórico preservado contra alterações acidentais.
             </p>
           )
         }
       >
         <div className="space-y-4">
-          <div className="flex items-center justify-between rounded-xl border border-[#DDD6BC] bg-white px-4 py-3">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#605C4E]">
+          <div className="flex items-center justify-between rounded-xl border border-[#E5E7EB] bg-white px-4 py-3">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
               Situação atual
             </span>
             <StatusBadge status={agendamento.status} atrasado={agendamento.atrasado} />
           </div>
 
-          <div className="space-y-3 rounded-xl border border-[#DDD6BC] bg-white p-4">
+          <div className="space-y-3 rounded-xl border border-[#E5E7EB] bg-white p-4">
             <div className="flex items-center gap-2.5 text-sm">
-              <Phone className="h-4 w-4 text-[#B47D00]" />
+              <Phone className="h-4 w-4 text-[#6B7280]" />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#605C4E]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                   Telefone do cliente
                 </p>
-                <p className="tabular-nums-mono font-medium text-[#211C0D]">
+                <p className="tabular-nums-mono font-medium text-[#111827]">
                   {formatarTelefone(agendamento.cliente.telefone)}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2.5 border-t border-[#F1ECE3] pt-3 text-sm">
-              <Scissors className="h-4 w-4 text-[#B47D00]" />
+              <Scissors className="h-4 w-4 text-[#6B7280]" />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#605C4E]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                   Profissional
                 </p>
-                <p className="font-medium text-[#211C0D]">
+                <p className="font-medium text-[#111827]">
                   {agendamento.profissional.nome}
                   {!agendamento.profissional.ativo ? ' (Inativo)' : ''}
                 </p>
@@ -211,12 +211,12 @@ export function AgendamentoDetalhesDrawer({
             </div>
 
             <div className="flex items-center gap-2.5 border-t border-[#F1ECE3] pt-3 text-sm">
-              <CalendarClock className="h-4 w-4 text-[#B47D00]" />
+              <CalendarClock className="h-4 w-4 text-[#6B7280]" />
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#605C4E]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
                   Data e Horário
                 </p>
-                <p className="tabular-nums-mono font-medium text-[#211C0D]">
+                <p className="tabular-nums-mono font-medium text-[#111827]">
                   {formatarDataCurta(agendamento.inicio)} · {pIni.horaStr} às {pFim.horaStr} (
                   {agendamento.duracaoTotalMinutos} min)
                 </p>
@@ -225,12 +225,12 @@ export function AgendamentoDetalhesDrawer({
           </div>
 
           {/* Serviços e Preços Congelados */}
-          <div className="rounded-xl border border-[#DDD6BC] bg-white p-4">
+          <div className="rounded-xl border border-[#E5E7EB] bg-white p-4">
             <div className="mb-3 flex items-center justify-between">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#605C4E]">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
                 Serviço contratado
               </h4>
-              <span className="text-[11px] text-[#605C4E]">Valor registrado no ato</span>
+              <span className="text-[11px] text-[#6B7280]">Valor registrado no ato</span>
             </div>
 
             <div className="divide-y divide-[#F1ECE3]">
@@ -240,29 +240,29 @@ export function AgendamentoDetalhesDrawer({
                   className="flex items-center justify-between py-2 text-sm"
                 >
                   <div>
-                    <p className="font-medium text-[#211C0D]">{item.servico.nome}</p>
-                    <p className="tabular-nums-mono text-xs text-[#605C4E]">
+                    <p className="font-medium text-[#111827]">{item.servico.nome}</p>
+                    <p className="tabular-nums-mono text-xs text-[#6B7280]">
                       {item.servico.duracaoMinutos} min
                     </p>
                   </div>
-                  <span className="tabular-nums-mono font-semibold text-[#211C0D]">
+                  <span className="tabular-nums-mono font-semibold text-[#111827]">
                     {formatarMoeda(item.precoCobrado)}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-[#DDD6BC] pt-3">
+            <div className="mt-3 flex items-center justify-between border-t border-[#E5E7EB] pt-3">
               <span className="text-sm font-semibold text-[#3E3929]">Total</span>
-              <span className="tabular-nums-mono text-base font-bold text-[#1E5B3A]">
+              <span className="tabular-nums-mono text-base font-bold text-[#047857]">
                 {formatarMoeda(agendamento.valorTotal)}
               </span>
             </div>
           </div>
 
           {agendamento.observacoes ? (
-            <div className="rounded-xl border border-[#DDD6BC] bg-white p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#605C4E]">
+            <div className="rounded-xl border border-[#E5E7EB] bg-white p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
                 Observações
               </p>
               <p className="mt-1.5 text-sm leading-relaxed text-[#3E3929]">

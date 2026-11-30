@@ -163,14 +163,14 @@ export function VisaoGeralDisponibilidade({
   }, [disponibilidade, agendamentosDia, empresa, dataStr]);
 
   return (
-    <section className="atelier-card overflow-hidden rounded-2xl border border-[#D4CCB0] bg-[#FFFDF7]">
+    <section className="atelier-card overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF]">
       {/* Cabeçalho Escuro com Controles de Data Rápidos */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#383018] bg-[#211C0D] px-5 py-4 text-[#F8F5E3]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#383018] bg-[#111827] px-5 py-4 text-white">
         <div>
-          <span className="rounded bg-[#F1B014] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#211C0D]">
+          <span className="rounded bg-[#F1B014] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#111827]">
             Visão Geral · {empresa.apelidoUnidade || empresa.nome}
           </span>
-          <h2 className="font-editorial mt-1.5 text-2xl uppercase tracking-wide text-[#F8F5E3] leading-none">
+          <h2 className="font-editorial mt-1.5 text-2xl uppercase tracking-wide text-white leading-none">
             Horários Disponíveis por Profissional
           </h2>
           <p className="mt-1 text-xs text-[#C8C1AA]">
@@ -196,7 +196,7 @@ export function VisaoGeralDisponibilidade({
               onClick={() => onChangeData(hojeStr)}
               className={`rounded-md px-2.5 py-1 font-semibold transition ${
                 dataStr === hojeStr
-                  ? 'bg-[#F1B014] text-[#211C0D]'
+                  ? 'bg-[#F1B014] text-[#111827]'
                   : 'text-[#D6D0BA] hover:text-white'
               }`}
             >
@@ -207,7 +207,7 @@ export function VisaoGeralDisponibilidade({
               onClick={() => onChangeData(amanhaStr)}
               className={`rounded-md px-2.5 py-1 font-semibold transition ${
                 dataStr === amanhaStr
-                  ? 'bg-[#F1B014] text-[#211C0D]'
+                  ? 'bg-[#F1B014] text-[#111827]'
                   : 'text-[#D6D0BA] hover:text-white'
               }`}
             >
@@ -227,14 +227,14 @@ export function VisaoGeralDisponibilidade({
             type="date"
             value={dataStr}
             onChange={(e) => e.target.value && onChangeData(e.target.value)}
-            className="tabular-nums-mono rounded-lg border border-[#493F20] bg-[#181409] px-2.5 py-1.5 text-xs font-semibold text-[#F8F5E3] outline-none focus:border-[#F1B014]"
+            className="tabular-nums-mono rounded-lg border border-[#493F20] bg-[#181409] px-2.5 py-1.5 text-xs font-semibold text-white outline-none focus:border-[#F1B014]"
           />
 
           <button
             type="button"
             disabled={!empresa.ativa}
             onClick={() => onAbrirImprevisto()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E6C775]/50 bg-[#2C240E] px-3 py-1.5 text-xs font-semibold text-[#F5C85B] transition hover:bg-[#3A3013] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB]/50 bg-[#2C240E] px-3 py-1.5 text-xs font-semibold text-[#F5C85B] transition hover:bg-[#3A3013] disabled:opacity-50"
           >
             <AlertTriangle className="h-3.5 w-3.5 text-[#F1B014]" />
             Imprevisto / Saída
@@ -245,37 +245,37 @@ export function VisaoGeralDisponibilidade({
       {/* Corpo da Visão Geral */}
       {carregando && !disponibilidade ? (
         <div className="p-5">
-          <div className="h-44 animate-pulse rounded-xl bg-[#F4F0DC]" />
+          <div className="h-44 animate-pulse rounded-xl bg-[#F3F4F6]" />
         </div>
       ) : disponibilidade?.fechado ? (
-        <div className="m-5 rounded-xl border border-dashed border-[#D4CCB0] bg-[#FEF6DC]/75 p-6 text-center">
-          <Clock className="mx-auto h-7 w-7 text-[#B47D00]" />
-          <p className="mt-2 text-sm font-bold text-[#211C0D]">
+        <div className="m-5 rounded-xl border border-dashed border-[#E5E7EB] bg-[#F3F4F6]/75 p-6 text-center">
+          <Clock className="mx-auto h-7 w-7 text-[#6B7280]" />
+          <p className="mt-2 text-sm font-bold text-[#111827]">
             {disponibilidade.mensagem || 'Unidade fechada nesta data.'}
           </p>
-          <p className="mt-0.5 text-xs text-[#605C4E]">
+          <p className="mt-0.5 text-xs text-[#6B7280]">
             Escolha outra data acima ou selecione uma filial aberta neste dia.
           </p>
         </div>
       ) : !blocosPorTurno || blocosPorTurno.length === 0 ? (
-        <div className="p-6 text-center text-xs text-[#605C4E]">
+        <div className="p-6 text-center text-xs text-[#6B7280]">
           Nenhum profissional ativo nesta unidade.
         </div>
       ) : (
         <div className="space-y-5 p-4 sm:p-5">
           {/* Legenda rápida */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#605C4E]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#6B7280]">
             <div className="flex flex-wrap items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#1E5B3A]" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#047857]" />
                 Horário disponível (clique para agendar)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#211C0D]" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#111827]" />
                 Ocupado (clique para ver detalhes)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#9B2C2C]" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#BE123C]" />
                 Imprevisto / Ausência
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -290,16 +290,16 @@ export function VisaoGeralDisponibilidade({
 
           {blocosPorTurno.map((grupo) => (
             <div key={grupo.turno} className="space-y-2.5">
-              <div className="flex items-center justify-between border-b border-[#E7E1C9] pb-1.5">
-                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#211C0D]">
+              <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-1.5">
+                <h3 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-[#111827]">
                   {grupo.turno === 'PRIMEIRO_TURNO' ? (
                     <Sun className="h-3.5 w-3.5 text-[#D97706]" />
                   ) : (
-                    <Sunset className="h-3.5 w-3.5 text-[#8A5E00]" />
+                    <Sunset className="h-3.5 w-3.5 text-[#374151]" />
                   )}
                   {grupo.titulo}
                 </h3>
-                <span className="tabular-nums-mono text-xs font-semibold text-[#605C4E]">
+                <span className="tabular-nums-mono text-xs font-semibold text-[#6B7280]">
                   {grupo.horario} · {grupo.itens.length} barbeiro(s)
                 </span>
               </div>
@@ -314,25 +314,25 @@ export function VisaoGeralDisponibilidade({
                       key={prof.profissionalId}
                       className={`rounded-xl border p-3.5 transition ${
                         temBloqueio
-                          ? 'border-[#EAB8B0] bg-[#FFF9F8]'
-                          : 'border-[#DDD6BC] bg-white'
+                          ? 'border-[#FECDD3] bg-[#FFF9F8]'
+                          : 'border-[#E5E7EB] bg-white'
                       }`}
                     >
                       <div className="flex flex-wrap items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <p className="truncate text-sm font-bold text-[#211C0D]">{prof.nome}</p>
+                            <p className="truncate text-sm font-bold text-[#111827]">{prof.nome}</p>
                             <span
                               className={`tabular-nums-mono rounded-full px-2 py-0.5 text-[10px] font-bold ${
                                 totalLivres > 0
-                                  ? 'bg-[#EFF7F1] text-[#1E5B3A]'
-                                  : 'bg-[#F4F0DC] text-[#605C4E]'
+                                  ? 'bg-[#EFF7F1] text-[#047857]'
+                                  : 'bg-[#F3F4F6] text-[#6B7280]'
                               }`}
                             >
                               {totalLivres} livre{totalLivres === 1 ? '' : 's'}
                             </span>
                           </div>
-                          <p className="truncate text-[11px] text-[#605C4E]">
+                          <p className="truncate text-[11px] text-[#6B7280]">
                             {prof.especialidade || 'Barbeiro'}
                           </p>
                         </div>
@@ -341,7 +341,7 @@ export function VisaoGeralDisponibilidade({
                           type="button"
                           disabled={!empresa.ativa}
                           onClick={() => onAbrirImprevisto(prof.profissionalId)}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#DDD6BC] bg-[#F8F5E3] px-2 py-1 text-[10px] font-semibold text-[#605C4E] transition hover:border-[#EAB8B0] hover:bg-[#FDF0EE] hover:text-[#9B2C2C] disabled:opacity-50"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-1 text-[10px] font-semibold text-[#6B7280] transition hover:border-[#FECDD3] hover:bg-[#FFF1F2] hover:text-[#BE123C] disabled:opacity-50"
                           title={`Registrar imprevisto para ${prof.nome}`}
                         >
                           <AlertTriangle className="h-3 w-3" />
@@ -355,7 +355,7 @@ export function VisaoGeralDisponibilidade({
                           {prof.bloqueios.map((bl) => (
                             <div
                               key={bl.id}
-                              className="flex items-center justify-between gap-2 rounded-md border border-[#EAB8B0] bg-[#FDF0EE] px-2.5 py-1 text-[11px] text-[#7F2222]"
+                              className="flex items-center justify-between gap-2 rounded-md border border-[#FECDD3] bg-[#FFF1F2] px-2.5 py-1 text-[11px] text-[#9F1239]"
                             >
                               <span className="truncate">
                                 <strong className="tabular-nums-mono">
@@ -367,7 +367,7 @@ export function VisaoGeralDisponibilidade({
                               <button
                                 type="button"
                                 onClick={() => onRemoverImprevisto(bl.id)}
-                                className="inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 font-semibold text-[#7F2222] hover:bg-white"
+                                className="inline-flex shrink-0 items-center gap-0.5 rounded px-1.5 py-0.5 font-semibold text-[#9F1239] hover:bg-white"
                                 title="Liberar este imprevisto"
                               >
                                 <Trash2 className="h-3 w-3" />
@@ -389,7 +389,7 @@ export function VisaoGeralDisponibilidade({
                                 disabled={!empresa.ativa}
                                 onClick={() => onAgendarSlot(prof.profissionalId, slot.inicioIso)}
                                 title={`Disponível: agendar com ${prof.nome} às ${slot.horario}`}
-                                className="tabular-nums-mono rounded-md border border-[#96C7A8] bg-[#1E5B3A] px-2.5 py-1.5 text-xs font-bold text-white transition hover:border-[#211C0D] hover:bg-[#F1B014] hover:text-[#211C0D] disabled:opacity-50"
+                                className="tabular-nums-mono rounded-md border border-[#96C7A8] bg-[#047857] px-2.5 py-1.5 text-xs font-bold text-white transition hover:border-[#111827] hover:bg-[#F1B014] hover:text-[#111827] disabled:opacity-50"
                               >
                                 {slot.horario}
                               </button>
@@ -401,7 +401,7 @@ export function VisaoGeralDisponibilidade({
                               <span
                                 key={slot.horario}
                                 title={`Indisponível às ${slot.horario}: ${slot.motivoImprevisto}`}
-                                className="tabular-nums-mono cursor-not-allowed rounded-md border border-[#EAB8B0] bg-[#FDF0EE] px-2.5 py-1.5 text-xs font-semibold text-[#9B2C2C] line-through"
+                                className="tabular-nums-mono cursor-not-allowed rounded-md border border-[#FECDD3] bg-[#FFF1F2] px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] line-through"
                               >
                                 {slot.horario}
                               </span>
@@ -416,10 +416,10 @@ export function VisaoGeralDisponibilidade({
                                 type="button"
                                 onClick={() => onSelectAgendamento(slot.agendamento!)}
                                 title={`Ocupado (${slot.horario}): ${primeiroNome} — clique para abrir detalhes`}
-                                className="tabular-nums-mono inline-flex items-center gap-1 rounded-md border border-[#211C0D] bg-[#211C0D] px-2 py-1.5 text-xs font-semibold text-[#F1B014] transition hover:bg-[#383016]"
+                                className="tabular-nums-mono inline-flex items-center gap-1 rounded-md border border-[#111827] bg-[#111827] px-2 py-1.5 text-xs font-semibold text-[#F1B014] transition hover:bg-[#383016]"
                               >
                                 <span>{slot.horario}</span>
-                                <span className="max-w-[74px] truncate font-sans text-[10px] font-normal text-[#F8F5E3]">
+                                <span className="max-w-[74px] truncate font-sans text-[10px] font-normal text-white">
                                   {slot.agendamento.cliente.nome}
                                 </span>
                               </button>

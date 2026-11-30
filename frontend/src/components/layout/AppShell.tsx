@@ -13,7 +13,7 @@ import { ApiError, empresasApi, healthApi, subscribeApiHealth } from '../../lib/
 import { formatarNomeUnidade } from '../../lib/formatters';
 import type { Empresa } from '../../types/api';
 import { ApiErrorBanner } from '../ui/ApiErrorBanner';
-import { AtelierRule, BrandDivider, BrandLogo } from '../ui/BrandMark';
+import { BrandDivider, BrandLogo } from '../ui/BrandMark';
 
 export function AppShell() {
   const { empresaId } = useParams();
@@ -98,41 +98,37 @@ export function AppShell() {
   ];
 
   const conteudoSidebar = (
-    <div className="flex h-full flex-col bg-[#211C0D] text-[#F8F5E3]">
-      <AtelierRule />
-
-      <div className="border-b border-[#383018] px-5 py-4">
+    <div className="flex h-full flex-col border-r border-[#1E242C] bg-[#0F1318] text-[#F9FAFB]">
+      <div className="border-b border-[#1E242C] px-5 py-5">
         <div className="flex flex-col items-center text-center">
-          <BrandLogo className="h-24 w-24 drop-shadow-[0_2px_10px_rgba(241,176,20,0.18)]" />
-          <div className="mt-2 w-full">
+          <BrandLogo className="h-18 w-22" />
+          <div className="mt-3 w-full">
             <BrandDivider label="RECEPÇÃO & AGENDA" tone="dark" />
           </div>
         </div>
       </div>
 
-      <div className="border-b border-[#383018] bg-[#1A160A] px-4 py-3.5">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B7B099]">
+      <div className="border-b border-[#1E242C] px-4 py-3.5">
+        <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B7280]">
           Unidade em operação
         </p>
         {carregandoEmpresa ? (
-          <div className="mt-1.5 h-5 w-40 animate-pulse rounded bg-[#322B14]" />
+          <div className="mt-2 h-9 animate-pulse rounded-lg bg-[#1A2028]" />
         ) : empresa ? (
-          <div className="mt-2 flex items-start gap-2.5 border-l-2 border-[#F1B014] pl-2.5">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#F8F5E3]">
-                {empresa.apelidoUnidade || empresa.nome}
-              </p>
-              <p className="truncate text-[11px] text-[#C5BEA6]">
-                {empresa.matriz
-                  ? `${empresa.matriz.nome} · Filial`
-                  : empresa.apelidoUnidade
-                    ? empresa.nome
-                    : 'Unidade principal'}
-              </p>
-            </div>
+          <div className="mt-2 rounded-lg border border-[#1E252E] bg-[#161B22] px-3 py-2">
+            <p className="truncate text-sm font-medium text-white">
+              {empresa.apelidoUnidade || empresa.nome}
+            </p>
+            <p className="truncate text-[11px] text-[#8B95A5]">
+              {empresa.matriz
+                ? `${empresa.matriz.nome} · Filial`
+                : empresa.apelidoUnidade
+                  ? empresa.nome
+                  : 'Unidade principal'}
+            </p>
           </div>
         ) : (
-          <p className="mt-1 text-xs text-[#F4A69E]">Unidade não carregada</p>
+          <p className="mt-1 text-xs text-rose-400">Unidade não carregada</p>
         )}
       </div>
 
@@ -145,32 +141,24 @@ export function AppShell() {
               to={item.to}
               onClick={() => setMenuMobileAberto(false)}
               className={({ isActive }) =>
-                `group relative flex items-center gap-3 rounded-lg border px-3 py-2.5 transition ${
+                `group flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${
                   isActive
-                    ? 'border-[#F1B014]/45 bg-[#2E2712] text-[#F8F5E3] shadow-inner'
-                    : 'border-transparent text-[#D6D0BA] hover:bg-[#2A2310] hover:text-[#F8F5E3]'
+                    ? 'bg-[#1E252E] text-white'
+                    : 'text-[#8B95A5] hover:bg-[#161B22] hover:text-[#E5E7EB]'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive ? (
-                    <span
-                      className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r bg-[#F1B014]"
-                      aria-hidden="true"
-                    />
-                  ) : null}
                   <Icone
-                    className={`h-4.5 w-4.5 shrink-0 ${
-                      isActive
-                        ? 'text-[#F1B014]'
-                        : 'text-[#A39B83] group-hover:text-[#F1B014]'
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? 'text-white' : 'text-[#6B7280] group-hover:text-[#D1D5DB]'
                     }`}
-                    strokeWidth={1.7}
+                    strokeWidth={1.75}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium leading-tight">{item.label}</p>
-                    <p className="mt-0.5 text-[11px] leading-tight text-[#A39B83]">
+                    <p className="text-[13px] font-medium leading-tight">{item.label}</p>
+                    <p className="mt-0.5 text-[11px] leading-tight text-[#6B7280]">
                       {item.sublabel}
                     </p>
                   </div>
@@ -181,13 +169,13 @@ export function AppShell() {
         })}
       </nav>
 
-      <div className="border-t border-[#383018] p-3">
+      <div className="border-t border-[#1E242C] p-3">
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#F1B014] px-3 py-2.5 text-sm font-bold text-[#211C0D] transition hover:bg-[#F5BE38]"
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#28303B] bg-[#161B22] px-3 py-2 text-xs font-medium text-[#E5E7EB] transition hover:bg-[#1E252E] hover:text-white"
         >
-          <ArrowLeftRight className="h-4 w-4" />
+          <ArrowLeftRight className="h-3.5 w-3.5 text-[#8B95A5]" />
           Alterar unidade
         </button>
       </div>
@@ -195,7 +183,7 @@ export function AppShell() {
   );
 
   return (
-    <div className="flex min-h-screen text-[#211C0D]">
+    <div className="flex min-h-screen bg-[#F8FAFC] text-[#111827]">
       <aside className="hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
         {conteudoSidebar}
       </aside>
@@ -203,14 +191,14 @@ export function AppShell() {
       {menuMobileAberto ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/55"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setMenuMobileAberto(false)}
           />
           <div className="relative z-10 w-72 max-w-[85vw] shadow-2xl">
             <button
               type="button"
               onClick={() => setMenuMobileAberto(false)}
-              className="absolute right-3 top-4 rounded-md p-1.5 text-[#D6D0BA] hover:bg-[#322B14]"
+              className="absolute right-3 top-4 rounded-md p-1.5 text-[#8B95A5] hover:bg-[#1E252E] hover:text-white"
               aria-label="Fechar menu"
             >
               <X className="h-4 w-4" />
@@ -221,32 +209,32 @@ export function AppShell() {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD6BC] bg-[#F8F5E3]/95 px-4 py-3 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMenuMobileAberto(true)}
-              className="rounded-lg border border-[#C8C0A2] bg-[#FFFDF5] p-2 text-[#211C0D] lg:hidden"
+              className="rounded-lg border border-[#E5E7EB] bg-white p-2 text-[#111827] hover:bg-[#F9FAFB] lg:hidden"
               aria-label="Abrir menu lateral"
             >
-              <Menu className="h-4.5 w-4.5" />
+              <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E6C775] bg-[#FEF6DC] px-2.5 py-0.5 text-xs font-bold text-[#6E4A00]">
-                  <Building2 className="h-3.5 w-3.5 text-[#9C6B00]" />
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 py-0.5 text-xs font-medium text-[#111827]">
+                  <Building2 className="h-3.5 w-3.5 text-[#6B7280]" />
                   {empresa ? formatarNomeUnidade(empresa) : 'Carregando unidade...'}
                 </span>
                 {empresa && !empresa.ativa ? (
-                  <span className="rounded-md border border-[#EAB8B0] bg-[#FDF0EE] px-2 py-0.5 text-[11px] font-semibold text-[#9B2C2C]">
+                  <span className="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-[11px] font-medium text-rose-700">
                     Unidade inativa (somente leitura)
                   </span>
                 ) : null}
               </div>
               {empresa ? (
-                <p className="mt-0.5 truncate text-[11px] text-[#605C4E]">
+                <p className="mt-1 truncate text-[11px] text-[#6B7280]">
                   Expediente:{' '}
-                  <span className="tabular-nums-mono font-semibold text-[#211C0D]">
+                  <span className="tabular-nums-mono font-medium text-[#111827]">
                     {empresa.horarioAbertura}–{empresa.horarioFechamento}
                   </span>{' '}
                   · 1º Turno 08h–14h · 2º Turno 14h–20h
@@ -257,13 +245,13 @@ export function AppShell() {
 
           <div className="flex items-center gap-2.5">
             {!apiOnline ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAB8B0] bg-[#FDF0EE] px-2.5 py-1 text-[11px] font-semibold text-[#9B2C2C]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#9B2C2C]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
                 Sem conexão com o servidor
               </span>
             ) : null}
 
-            <span className="hidden items-center rounded-full border border-[#D4CCB0] bg-[#FFFDF5] px-2.5 py-1 text-[11px] font-medium text-[#605C4E] sm:inline-flex">
+            <span className="hidden items-center rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-1 text-[11px] font-medium text-[#6B7280] sm:inline-flex">
               Atendimento / Recepção
             </span>
           </div>
@@ -284,8 +272,8 @@ export function AppShell() {
             <Outlet context={{ empresa, recarregarEmpresa: carregarEmpresa }} />
           ) : carregandoEmpresa ? (
             <div className="space-y-4">
-              <div className="h-24 animate-pulse rounded-xl border border-[#DDD6BC] bg-white" />
-              <div className="h-96 animate-pulse rounded-xl border border-[#DDD6BC] bg-white" />
+              <div className="h-24 animate-pulse rounded-xl border border-[#E5E7EB] bg-white" />
+              <div className="h-96 animate-pulse rounded-xl border border-[#E5E7EB] bg-white" />
             </div>
           ) : null}
         </main>

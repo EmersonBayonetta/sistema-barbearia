@@ -263,10 +263,10 @@ export function ProfissionaisPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-4xl uppercase text-[#211C0D] leading-none">
+          <h1 className="font-editorial text-2xl font-semibold sm:text-3xl text-[#111827] leading-none">
             Profissionais &amp; Turnos
           </h1>
-          <p className="mt-1.5 text-sm text-[#605C4E]">
+          <p className="mt-1.5 text-sm text-[#6B7280]">
             Gerencie os barbeiros da unidade, divisão entre 1º e 2º turnos e bloqueios por
             imprevisto. Ao inativar, atendimentos futuros podem ser realocados para outros barbeiros.
           </p>
@@ -280,9 +280,9 @@ export function ProfissionaisPage() {
               setProfImprevistoId(undefined);
               setImprevistoAberto(true);
             }}
-            className="inline-flex items-center gap-2 rounded-lg border border-[#C8C0A2] bg-white px-3.5 py-2.5 text-xs font-bold text-[#211C0D] hover:border-[#F1B014] hover:bg-[#FEF6DC] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2.5 text-xs font-bold text-[#111827] hover:border-[#F1B014] hover:bg-[#F3F4F6] disabled:opacity-50"
           >
-            <AlertTriangle className="h-4 w-4 text-[#B47D00]" />
+            <AlertTriangle className="h-4 w-4 text-[#6B7280]" />
             Registrar Imprevisto
           </button>
 
@@ -290,7 +290,7 @@ export function ProfissionaisPage() {
             type="button"
             disabled={!empresa.ativa}
             onClick={() => abrirModal(null)}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#211C0D] px-4 py-2.5 text-sm font-semibold text-[#F8F5E3] hover:bg-[#332C15] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1F2937] disabled:opacity-50"
           >
             <Plus className="h-4 w-4 text-[#F1B014]" />
             Cadastrar Barbeiro
@@ -300,9 +300,9 @@ export function ProfissionaisPage() {
 
       {erro ? <ApiErrorBanner message={erro} onRetry={carregar} retrying={carregando} /> : null}
 
-      <div className="atelier-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#DDD6BC] bg-[#FAF8EC] px-4 py-3 text-xs">
+      <div className="atelier-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] p-0.5">
+          <div className="inline-flex rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-0.5">
             {[
               { id: 'TODOS' as const, label: `Todos (${profissionais.filter((p) => p.ativo).length})` },
               { id: 'PRIMEIRO_TURNO' as const, label: `1º Turno 08h–14h (${totalT1})` },
@@ -314,8 +314,8 @@ export function ProfissionaisPage() {
                 onClick={() => setFiltroTurno(op.id)}
                 className={`rounded-md px-2.5 py-1 font-semibold transition ${
                   filtroTurno === op.id
-                    ? 'bg-[#211C0D] text-[#F1B014]'
-                    : 'text-[#605C4E] hover:text-[#211C0D]'
+                    ? 'bg-[#111827] text-[#F1B014]'
+                    : 'text-[#6B7280] hover:text-[#111827]'
                 }`}
               >
                 {op.label}
@@ -324,12 +324,12 @@ export function ProfissionaisPage() {
           </div>
         </div>
 
-        <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-[#211C0D]">
+        <label className="inline-flex cursor-pointer items-center gap-2 font-medium text-[#111827]">
           <input
             type="checkbox"
             checked={mostrarInativos}
             onChange={(e) => setMostrarInativos(e.target.checked)}
-            className="h-4 w-4 rounded accent-[#211C0D]"
+            className="h-4 w-4 rounded accent-[#111827]"
           />
           Exibir profissionais inativos
         </label>
@@ -338,13 +338,13 @@ export function ProfissionaisPage() {
       {carregando ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-40 animate-pulse rounded-xl border border-[#DDD6BC] bg-white" />
+            <div key={i} className="h-40 animate-pulse rounded-xl border border-[#E5E7EB] bg-white" />
           ))}
         </div>
       ) : profissionaisFiltrados.length === 0 ? (
-        <div className="atelier-card rounded-xl border border-dashed border-[#C8C0A2] bg-white p-12 text-center">
-          <UserCheck className="mx-auto h-9 w-9 text-[#605C4E]" />
-          <p className="mt-2 text-sm font-medium text-[#211C0D]">
+        <div className="atelier-card rounded-xl border border-dashed border-[#E5E7EB] bg-white p-12 text-center">
+          <UserCheck className="mx-auto h-9 w-9 text-[#6B7280]" />
+          <p className="mt-2 text-sm font-medium text-[#111827]">
             Nenhum profissional encontrado neste filtro.
           </p>
         </div>
@@ -358,8 +358,8 @@ export function ProfissionaisPage() {
                 key={prof.id}
                 className={`atelier-card flex flex-col justify-between rounded-2xl border p-5 transition ${
                   prof.ativo
-                    ? 'border-[#D4CCB0] border-t-[3px] border-t-[#F1B014] bg-white'
-                    : 'border-[#DDD6BC] bg-[#F8F5E3] opacity-80'
+                    ? 'border-[#E5E7EB] border-t-[3px] border-t-[#F1B014] bg-white'
+                    : 'border-[#E5E7EB] bg-[#F8FAFC] opacity-80'
                 }`}
               >
                 <div>
@@ -368,8 +368,8 @@ export function ProfissionaisPage() {
                       <div
                         className={`flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] text-sm font-bold ${
                           prof.ativo
-                            ? 'border-[#F1B014] bg-[#211C0D] text-[#F8F5E3]'
-                            : 'border-[#C8C0A2] bg-[#DFD7BF] text-[#605C4E]'
+                            ? 'border-[#F1B014] bg-[#111827] text-white'
+                            : 'border-[#E5E7EB] bg-[#DFD7BF] text-[#6B7280]'
                         }`}
                       >
                         {prof.nome
@@ -380,7 +380,7 @@ export function ProfissionaisPage() {
                           .toUpperCase()}
                       </div>
                       <div>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#8A5E00]">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#374151]">
                           {prof.turno === 'PRIMEIRO_TURNO' ? (
                             <Sun className="h-3 w-3" />
                           ) : (
@@ -388,8 +388,8 @@ export function ProfissionaisPage() {
                           )}
                           {formatarRotuloTurno(prof.turno)}
                         </span>
-                        <h2 className="text-base font-bold text-[#211C0D]">{prof.nome}</h2>
-                        <p className="text-xs text-[#605C4E]">
+                        <h2 className="text-base font-bold text-[#111827]">{prof.nome}</h2>
+                        <p className="text-xs text-[#6B7280]">
                           {prof.especialidade || 'Barbeiro geral'}
                         </p>
                       </div>
@@ -398,25 +398,25 @@ export function ProfissionaisPage() {
                       className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
                         prof.ativo
                           ? 'border-[#B6DAC6] bg-[#ECF5F0] text-[#16462B]'
-                          : 'border-[#DDD6CC] bg-[#ECE6CE] text-[#605C4E]'
+                          : 'border-[#DDD6CC] bg-[#ECE6CE] text-[#6B7280]'
                       }`}
                     >
                       {prof.ativo ? 'Ativo' : 'Inativo'}
                     </span>
                   </div>
 
-                  <div className="mt-4 space-y-1 text-xs text-[#605C4E]">
+                  <div className="mt-4 space-y-1 text-xs text-[#6B7280]">
                     <p className="tabular-nums-mono flex items-center gap-1.5">
-                      <Phone className="h-3.5 w-3.5 text-[#B47D00]" />
+                      <Phone className="h-3.5 w-3.5 text-[#6B7280]" />
                       {formatarTelefone(prof.telefone)}
                     </p>
-                    <p className="tabular-nums-mono text-[#605C4E]">
+                    <p className="tabular-nums-mono text-[#6B7280]">
                       {prof._count?.agendamentos ?? 0} atendimento(s) no histórico
                     </p>
                   </div>
 
                   {proximoBloqueio ? (
-                    <div className="mt-3 rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-2.5 py-1.5 text-[11px] text-[#7F2222]">
+                    <div className="mt-3 rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-2.5 py-1.5 text-[11px] text-[#9F1239]">
                       <p className="flex items-center gap-1 font-semibold">
                         <Clock className="h-3 w-3 shrink-0" />
                         Imprevisto futuro: {formatarDataHoraCurta(proximoBloqueio.inicio)}
@@ -434,7 +434,7 @@ export function ProfissionaisPage() {
                         setProfImprevistoId(prof.id);
                         setImprevistoAberto(true);
                       }}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#EAB8B0] bg-[#FDF0EE] px-2.5 py-1.5 text-xs font-semibold text-[#9B2C2C] hover:bg-[#FADFD9]"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#FECDD3] bg-[#FFF1F2] px-2.5 py-1.5 text-xs font-semibold text-[#BE123C] hover:bg-[#FADFD9]"
                     >
                       <AlertTriangle className="h-3.5 w-3.5" />
                       Imprevisto
@@ -443,7 +443,7 @@ export function ProfissionaisPage() {
                   <button
                     type="button"
                     onClick={() => abrirModal(prof)}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#C8C0A2] bg-white px-2.5 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F4F0DC]"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F3F4F6]"
                   >
                     <Edit3 className="h-3.5 w-3.5" />
                     Editar
@@ -452,7 +452,7 @@ export function ProfissionaisPage() {
                     type="button"
                     disabled={checandoEste}
                     onClick={() => void iniciarAlternanciaStatus(prof)}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#C8C0A2] bg-white px-2.5 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F4F0DC] disabled:opacity-60"
+                    className="inline-flex items-center gap-1 rounded-md border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F3F4F6] disabled:opacity-60"
                   >
                     {checandoEste ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -470,16 +470,16 @@ export function ProfissionaisPage() {
 
       {/* Modal Criar / Editar Profissional */}
       {modalAberto ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#211C0D]/60 p-4 backdrop-blur-[2px]">
-          <div className="w-full max-w-md rounded-xl border border-[#C8C0A2] bg-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-xl border border-[#E5E7EB] bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#EAE3D8] px-5 py-4">
-              <h2 className="text-base font-semibold text-[#211C0D]">
+              <h2 className="text-base font-semibold text-[#111827]">
                 {edicao ? 'Editar Barbeiro' : 'Cadastrar Novo Barbeiro'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalAberto(false)}
-                className="rounded p-1 text-[#605C4E] hover:bg-[#F4F0DC]"
+                className="rounded p-1 text-[#6B7280] hover:bg-[#F3F4F6]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -487,7 +487,7 @@ export function ProfissionaisPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4 p-5">
               {erroForm ? (
-                <div className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3 py-2 text-xs font-medium text-[#7F2222]">
+                <div className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#9F1239]">
                   {erroForm}
                 </div>
               ) : null}
@@ -502,7 +502,7 @@ export function ProfissionaisPage() {
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
                   placeholder="Ex: Marcos Vinícius"
-                  className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                 />
               </div>
 
@@ -513,7 +513,7 @@ export function ProfissionaisPage() {
                 <select
                   value={turno}
                   onChange={(e) => setTurno(e.target.value as TurnoProfissional)}
-                  className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                 >
                   <option value="PRIMEIRO_TURNO">1º Turno (08:00 às 14:00)</option>
                   <option value="SEGUNDO_TURNO">2º Turno (14:00 às 20:00)</option>
@@ -530,7 +530,7 @@ export function ProfissionaisPage() {
                   value={especialidade}
                   onChange={(e) => setEspecialidade(e.target.value)}
                   placeholder="Ex: Tesoura, Degradê & Barba"
-                  className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                 />
               </div>
 
@@ -543,7 +543,7 @@ export function ProfissionaisPage() {
                   value={telefone}
                   onChange={(e) => setTelefone(e.target.value)}
                   placeholder="(31) 99999-8888"
-                  className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                  className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                 />
               </div>
 
@@ -551,14 +551,14 @@ export function ProfissionaisPage() {
                 <button
                   type="button"
                   onClick={() => setModalAberto(false)}
-                  className="rounded-lg border border-[#C8C0A2] bg-white px-4 py-2 text-sm font-medium text-[#3E3929]"
+                  className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#3E3929]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={salvando}
-                  className="rounded-lg bg-[#211C0D] px-4 py-2 text-sm font-semibold text-[#F8F5E3] hover:bg-[#332C15] disabled:opacity-60"
+                  className="rounded-lg bg-[#111827] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1F2937] disabled:opacity-60"
                 >
                   {salvando ? 'Salvando...' : 'Salvar'}
                 </button>
@@ -571,20 +571,20 @@ export function ProfissionaisPage() {
       {/* Modal de Inativação com Realocação de Agendamentos Futuros */}
       {preInativacao ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#211C0D]/65 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/65 p-4 backdrop-blur-[2px]"
           onClick={() => !realocando && setPreInativacao(null)}
         >
           <div
-            className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#C8C0A2] bg-white shadow-2xl"
+            className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#383018] bg-[#211C0D] px-5 py-4 text-[#F8F5E3]">
+            <div className="flex items-center justify-between border-b border-[#383018] bg-[#111827] px-5 py-4 text-white">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#F1B014]/50 bg-[#2C240E] text-[#F1B014]">
                   <ArrowRightLeft className="h-4.5 w-4.5" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-[#F8F5E3]">
+                  <h2 className="text-base font-bold text-white">
                     Realocar Agendamentos ao Inativar · {preInativacao.nome}
                   </h2>
                   <p className="text-xs text-[#C5BEA6]">
@@ -597,7 +597,7 @@ export function ProfissionaisPage() {
                 type="button"
                 disabled={realocando}
                 onClick={() => setPreInativacao(null)}
-                className="rounded-md p-1.5 text-[#C5BEA6] hover:bg-[#322B14] hover:text-white"
+                className="rounded-md p-1.5 text-[#C5BEA6] hover:bg-[#1F2937] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -609,14 +609,14 @@ export function ProfissionaisPage() {
             >
               <div className="flex-1 space-y-4 overflow-y-auto p-5">
                 {erroRealocacao ? (
-                  <div className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3.5 py-2.5 text-xs font-medium text-[#7F2222]">
+                  <div className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3.5 py-2.5 text-xs font-medium text-[#9F1239]">
                     {erroRealocacao}
                   </div>
                 ) : null}
 
                 {substitutosGlobaisCompativeis.length > 0 ? (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E6C775] bg-[#FEF6DC] px-4 py-3 text-xs">
-                    <span className="font-semibold text-[#6E4A00]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E7EB] bg-[#F3F4F6] px-4 py-3 text-xs">
+                    <span className="font-semibold text-[#374151]">
                       Atalho: transferir todos para o mesmo barbeiro disponível
                     </span>
                     <select
@@ -630,7 +630,7 @@ export function ProfissionaisPage() {
                         }
                         setSubstitutos(novoMapa);
                       }}
-                      className="rounded-lg border border-[#D4CCB0] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#211C0D] outline-none"
+                      className="rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#111827] outline-none"
                     >
                       <option value="">Escolher barbeiro único...</option>
                       {substitutosGlobaisCompativeis.map((op) => (
@@ -654,24 +654,24 @@ export function ProfissionaisPage() {
                         key={ag.id}
                         className={`rounded-xl border p-4 ${
                           semSubstitutoLivre
-                            ? 'border-[#EAB8B0] bg-[#FFF9F8]'
-                            : 'border-[#DDD6BC] bg-[#FAF8EC]'
+                            ? 'border-[#FECDD3] bg-[#FFF9F8]'
+                            : 'border-[#E5E7EB] bg-[#F9FAFB]'
                         }`}
                       >
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <p className="tabular-nums-mono text-xs font-bold text-[#8A5E00]">
+                            <p className="tabular-nums-mono text-xs font-bold text-[#374151]">
                               {formatarDataCurta(ag.inicio)} · {pIni.horaStr}–{pFim.horaStr}
                             </p>
-                            <p className="mt-0.5 text-sm font-bold text-[#211C0D]">
+                            <p className="mt-0.5 text-sm font-bold text-[#111827]">
                               {formatarNomeCliente(ag.cliente)}{' '}
-                              <span className="tabular-nums-mono text-xs font-normal text-[#605C4E]">
+                              <span className="tabular-nums-mono text-xs font-normal text-[#6B7280]">
                                 ({formatarTelefone(ag.cliente.telefone)})
                               </span>
                             </p>
-                            <p className="mt-0.5 text-xs text-[#605C4E]">
+                            <p className="mt-0.5 text-xs text-[#6B7280]">
                               {ag.servicos.map((s) => s.servico.nome).join(' + ')} ·{' '}
-                              <span className="tabular-nums-mono font-semibold text-[#211C0D]">
+                              <span className="tabular-nums-mono font-semibold text-[#111827]">
                                 {formatarMoeda(ag.valorTotal)}
                               </span>
                             </p>
@@ -679,11 +679,11 @@ export function ProfissionaisPage() {
                         </div>
 
                         <div className="mt-3">
-                          <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#605C4E]">
+                          <label className="mb-1 block text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
                             Novo barbeiro para este atendimento *
                           </label>
                           {semSubstitutoLivre ? (
-                            <p className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3 py-2 text-xs font-medium text-[#9B2C2C]">
+                            <p className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#BE123C]">
                               Nenhum outro barbeiro ativo está disponível neste horário e turno.
                               Reagende ou cancele este atendimento na recepção antes de inativar.
                             </p>
@@ -697,7 +697,7 @@ export function ProfissionaisPage() {
                                   [ag.id]: e.target.value ? Number(e.target.value) : '',
                                 }))
                               }
-                              className="w-full rounded-lg border border-[#C8C0A2] bg-white px-3 py-2 text-xs font-semibold text-[#211C0D] outline-none focus:border-[#B47D00]"
+                              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-xs font-semibold text-[#111827] outline-none focus:border-[#6B7280]"
                             >
                               <option value="">Selecione o barbeiro substituto...</option>
                               {ag.opcoesProfissionais.map((op) => (
@@ -721,8 +721,8 @@ export function ProfissionaisPage() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE3D8] bg-[#FAF8EC] px-5 py-3.5">
-                <p className="text-xs text-[#605C4E]">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EAE3D8] bg-[#F9FAFB] px-5 py-3.5">
+                <p className="text-xs text-[#6B7280]">
                   O histórico passado permanece vinculado a <strong>{preInativacao.nome}</strong>.
                 </p>
                 <div className="flex items-center gap-2">
@@ -730,14 +730,14 @@ export function ProfissionaisPage() {
                     type="button"
                     disabled={realocando}
                     onClick={() => setPreInativacao(null)}
-                    className="rounded-lg border border-[#C8C0A2] bg-white px-4 py-2 text-xs font-semibold text-[#3E3929]"
+                    className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#3E3929]"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={realocando || !todosAgendamentosTemSubstituto}
-                    className="rounded-lg bg-[#211C0D] px-4 py-2 text-xs font-bold text-[#F1B014] hover:bg-[#332C15] disabled:opacity-50"
+                    className="rounded-lg bg-[#111827] px-4 py-2 text-xs font-bold text-[#F1B014] hover:bg-[#1F2937] disabled:opacity-50"
                   >
                     {realocando
                       ? 'Realocando e inativando...'

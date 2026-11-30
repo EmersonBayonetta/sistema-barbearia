@@ -167,10 +167,10 @@ export function ClientesPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-4xl uppercase text-[#211C0D] leading-none">
+          <h1 className="font-editorial text-2xl font-semibold sm:text-3xl text-[#111827] leading-none">
             Clientes
           </h1>
-          <p className="mt-1.5 text-sm text-[#605C4E]">
+          <p className="mt-1.5 text-sm text-[#6B7280]">
             Busque por nome, sobrenome ou telefone e clique em um cliente para abrir os detalhes.
           </p>
         </div>
@@ -179,7 +179,7 @@ export function ClientesPage() {
           type="button"
           disabled={!empresa.ativa}
           onClick={() => abrirForm(null)}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#211C0D] px-4 py-2.5 text-sm font-semibold text-[#F8F5E3] hover:bg-[#332C15] disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1F2937] disabled:opacity-50"
         >
           <Plus className="h-4 w-4 text-[#F1B014]" />
           Novo Cliente
@@ -192,21 +192,21 @@ export function ClientesPage() {
 
       <div className="space-y-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#605C4E]" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
           <input
             type="text"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar por nome, sobrenome ou telefone..."
-            className="w-full rounded-xl border border-[#C8C0A2] bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#B47D00]"
+            className="w-full rounded-xl border border-[#E5E7EB] bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-[#6B7280]"
           />
         </div>
 
-        <div className="atelier-card overflow-hidden rounded-2xl border border-[#DDD6BC] bg-white">
+        <div className="atelier-card overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
           {carregando ? (
-            <div className="p-8 text-center text-sm text-[#605C4E]">Carregando clientes...</div>
+            <div className="p-8 text-center text-sm text-[#6B7280]">Carregando clientes...</div>
           ) : clientes.length === 0 ? (
-            <div className="p-10 text-center text-sm text-[#605C4E]">
+            <div className="p-10 text-center text-sm text-[#6B7280]">
               Nenhum cliente encontrado nesta unidade.
             </div>
           ) : (
@@ -217,27 +217,27 @@ export function ClientesPage() {
                   <div
                     key={cli.id}
                     onClick={() => void abrirDetalhe(cli.id)}
-                    className="flex cursor-pointer items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-[#FEF6DC]/75"
+                    className="flex cursor-pointer items-center justify-between gap-3 px-5 py-3.5 transition hover:bg-[#F3F4F6]/75"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E6C775] bg-[#211C0D] text-xs font-bold text-[#F1B014]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#111827] text-xs font-bold text-[#F1B014]">
                         {cli.nome[0]?.toUpperCase()}
                         {cli.sobrenome?.[0]?.toUpperCase() ?? ''}
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate font-semibold text-[#211C0D]">
+                        <p className="truncate font-semibold text-[#111827]">
                           {formatarNomeCliente(cli)}
                         </p>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-[#605C4E]">
+                        <div className="mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-[#6B7280]">
                           <span className="tabular-nums-mono inline-flex items-center gap-1">
-                            <Phone className="h-3 w-3 text-[#B47D00]" />
+                            <Phone className="h-3 w-3 text-[#6B7280]" />
                             {formatarTelefone(cli.telefone)}
                           </span>
                           <span className="tabular-nums-mono">
                             {cli._count?.agendamentos ?? 0} atendimento(s)
                           </span>
                           {ultimo ? (
-                            <span className="tabular-nums-mono text-[#6E4A00]">
+                            <span className="tabular-nums-mono text-[#374151]">
                               Último: {formatarDataHoraCurta(ultimo.inicio)}
                             </span>
                           ) : null}
@@ -252,7 +252,7 @@ export function ClientesPage() {
                       <button
                         type="button"
                         onClick={() => abrirForm(cli)}
-                        className="rounded-md p-2 text-[#605C4E] hover:bg-[#F4F0DC] hover:text-[#211C0D]"
+                        className="rounded-md p-2 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
                         title="Editar cliente"
                       >
                         <Edit3 className="h-4 w-4" />
@@ -260,7 +260,7 @@ export function ClientesPage() {
                       <button
                         type="button"
                         onClick={() => setClienteExcluir(cli)}
-                        className="rounded-md p-2 text-[#605C4E] hover:bg-[#FDF0EE] hover:text-[#9B2C2C]"
+                        className="rounded-md p-2 text-[#6B7280] hover:bg-[#FFF1F2] hover:text-[#BE123C]"
                         title="Excluir cliente sem histórico"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -277,20 +277,20 @@ export function ClientesPage() {
       {/* Pop-up de Detalhes e Histórico do Cliente */}
       {popupDetalheAberto ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#211C0D]/60 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-[2px]"
           onClick={() => setPopupDetalheAberto(false)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-hidden rounded-2xl border border-[#C8C0A2] bg-white shadow-2xl flex flex-col"
+            className="max-h-[90vh] w-full max-w-xl overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#383018] bg-[#211C0D] px-5 py-4 text-[#F8F5E3]">
+            <div className="flex items-center justify-between border-b border-[#383018] bg-[#111827] px-5 py-4 text-white">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#F1B014]/50 bg-[#2C240E] text-[#F1B014]">
                   <User className="h-4.5 w-4.5" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="truncate text-base font-bold text-[#F8F5E3]">
+                  <h2 className="truncate text-base font-bold text-white">
                     {selecionado ? formatarNomeCliente(selecionado) : 'Detalhes do cliente'}
                   </h2>
                   <p className="tabular-nums-mono text-xs text-[#C5BEA6]">
@@ -315,7 +315,7 @@ export function ClientesPage() {
                 <button
                   type="button"
                   onClick={() => setPopupDetalheAberto(false)}
-                  className="rounded-md p-1.5 text-[#C5BEA6] hover:bg-[#322B14] hover:text-white"
+                  className="rounded-md p-1.5 text-[#C5BEA6] hover:bg-[#1F2937] hover:text-white"
                   aria-label="Fechar pop-up"
                 >
                   <X className="h-4 w-4" />
@@ -325,64 +325,64 @@ export function ClientesPage() {
 
             <div className="flex-1 overflow-y-auto p-5">
               {carregandoDetalhe || !selecionado ? (
-                <div className="py-12 text-center text-sm text-[#605C4E]">
+                <div className="py-12 text-center text-sm text-[#6B7280]">
                   Carregando informações do cliente...
                 </div>
               ) : (
                 <div className="space-y-4">
-                  <div className="grid gap-3 rounded-xl border border-[#DDD6BC] bg-[#FAF8EC] p-3.5 text-xs sm:grid-cols-2">
+                  <div className="grid gap-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 text-xs sm:grid-cols-2">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#605C4E]">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
                         Nome completo
                       </p>
-                      <p className="mt-0.5 text-sm font-bold text-[#211C0D]">
+                      <p className="mt-0.5 text-sm font-bold text-[#111827]">
                         {formatarNomeCliente(selecionado)}
                       </p>
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#605C4E]">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
                         Telefone / WhatsApp
                       </p>
-                      <p className="tabular-nums-mono mt-0.5 text-sm font-semibold text-[#211C0D]">
+                      <p className="tabular-nums-mono mt-0.5 text-sm font-semibold text-[#111827]">
                         {formatarTelefone(selecionado.telefone)}
                       </p>
                     </div>
                   </div>
 
                   {selecionado.observacoes ? (
-                    <div className="rounded-lg border border-[#E6C775] bg-[#FEF6DC] px-3.5 py-2.5 text-xs text-[#7C4C13]">
+                    <div className="rounded-lg border border-[#E5E7EB] bg-[#F3F4F6] px-3.5 py-2.5 text-xs text-[#7C4C13]">
                       <strong>Observação:</strong> {selecionado.observacoes}
                     </div>
                   ) : null}
 
                   <div className="grid grid-cols-3 gap-2 text-center">
-                    <div className="rounded-lg border border-[#ECE6CE] bg-[#F8F5E3] p-2.5">
-                      <p className="tabular-nums-mono text-lg font-bold text-[#211C0D]">
+                    <div className="rounded-lg border border-[#ECE6CE] bg-[#F8FAFC] p-2.5">
+                      <p className="tabular-nums-mono text-lg font-bold text-[#111827]">
                         {selecionado.agendamentos.length}
                       </p>
-                      <p className="text-[11px] text-[#605C4E]">Total</p>
+                      <p className="text-[11px] text-[#6B7280]">Total</p>
                     </div>
                     <div className="rounded-lg border border-[#ECE6CE] bg-[#F2FAF5] p-2.5">
-                      <p className="tabular-nums-mono text-lg font-bold text-[#1E5B3A]">
+                      <p className="tabular-nums-mono text-lg font-bold text-[#047857]">
                         {selecionado.agendamentos.filter((a) => a.status === 'CONCLUIDO').length}
                       </p>
-                      <p className="text-[11px] text-[#1E5B3A]">Concluídos</p>
+                      <p className="text-[11px] text-[#047857]">Concluídos</p>
                     </div>
-                    <div className="rounded-lg border border-[#ECE6CE] bg-[#FDF0EE] p-2.5">
-                      <p className="tabular-nums-mono text-lg font-bold text-[#9B2C2C]">
+                    <div className="rounded-lg border border-[#ECE6CE] bg-[#FFF1F2] p-2.5">
+                      <p className="tabular-nums-mono text-lg font-bold text-[#BE123C]">
                         {selecionado.agendamentos.filter((a) => a.status === 'FALTOU').length}
                       </p>
-                      <p className="text-[11px] text-[#9B2C2C]">Faltas</p>
+                      <p className="text-[11px] text-[#BE123C]">Faltas</p>
                     </div>
                   </div>
 
                   <div>
-                    <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#605C4E]">
-                      <Calendar className="h-3.5 w-3.5 text-[#B47D00]" />
+                    <h3 className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6B7280]">
+                      <Calendar className="h-3.5 w-3.5 text-[#6B7280]" />
                       Histórico de atendimentos
                     </h3>
                     {selecionado.agendamentos.length === 0 ? (
-                      <p className="rounded-lg border border-dashed border-[#DDD6BC] bg-[#F8F5E3]/60 py-6 text-center text-xs text-[#605C4E]">
+                      <p className="rounded-lg border border-dashed border-[#E5E7EB] bg-[#F8FAFC]/60 py-6 text-center text-xs text-[#6B7280]">
                         Nenhum agendamento registrado ainda para este cliente.
                       </p>
                     ) : (
@@ -390,10 +390,10 @@ export function ClientesPage() {
                         {selecionado.agendamentos.map((ag) => (
                           <div
                             key={ag.id}
-                            className="rounded-lg border border-[#ECE6CE] bg-[#F8F5E3] p-3 text-xs"
+                            className="rounded-lg border border-[#ECE6CE] bg-[#F8FAFC] p-3 text-xs"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="tabular-nums-mono font-semibold text-[#211C0D]">
+                              <span className="tabular-nums-mono font-semibold text-[#111827]">
                                 {formatarDataHoraCurta(ag.inicio)}
                               </span>
                               <StatusBadge status={ag.status} />
@@ -401,9 +401,9 @@ export function ClientesPage() {
                             <p className="mt-1 text-[#3E3929]">
                               {ag.servicos.map((s) => s.servico.nome).join(' + ')}
                             </p>
-                            <div className="mt-1 flex items-center justify-between text-[#605C4E]">
+                            <div className="mt-1 flex items-center justify-between text-[#6B7280]">
                               <span>Com {ag.profissional.nome}</span>
-                              <span className="tabular-nums-mono font-semibold text-[#211C0D]">
+                              <span className="tabular-nums-mono font-semibold text-[#111827]">
                                 {formatarMoeda(ag.valorTotal)}
                               </span>
                             </div>
@@ -421,16 +421,16 @@ export function ClientesPage() {
 
       {/* Modal Criar / Editar Cliente */}
       {modalAberto ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#211C0D]/60 p-4 backdrop-blur-[2px]">
-          <div className="w-full max-w-md rounded-xl border border-[#C8C0A2] bg-white shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-md rounded-xl border border-[#E5E7EB] bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#EAE3D8] px-5 py-4">
-              <h2 className="text-base font-semibold text-[#211C0D]">
+              <h2 className="text-base font-semibold text-[#111827]">
                 {clienteEdicao ? 'Editar Cliente' : 'Cadastrar Cliente'}
               </h2>
               <button
                 type="button"
                 onClick={() => setModalAberto(false)}
-                className="rounded p-1 text-[#605C4E] hover:bg-[#F4F0DC]"
+                className="rounded p-1 text-[#6B7280] hover:bg-[#F3F4F6]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -438,7 +438,7 @@ export function ClientesPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4 p-5">
               {erroForm ? (
-                <div className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3 py-2 text-xs font-medium text-[#7F2222]">
+                <div className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#9F1239]">
                   {erroForm}
                 </div>
               ) : null}
@@ -454,7 +454,7 @@ export function ClientesPage() {
                     value={nome}
                     onChange={(e) => setNome(e.target.value)}
                     placeholder="Ex: Carlos"
-                    className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                    className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                   />
                 </div>
 
@@ -468,7 +468,7 @@ export function ClientesPage() {
                     value={sobrenome}
                     onChange={(e) => setSobrenome(e.target.value)}
                     placeholder="Ex: Silva"
-                    className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                    className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                   />
                 </div>
               </div>
@@ -483,7 +483,7 @@ export function ClientesPage() {
                   value={telefone}
                   onChange={(e) => setTelefone(e.target.value)}
                   placeholder="(31) 99999-8888"
-                  className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                  className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                 />
               </div>
 
@@ -495,7 +495,7 @@ export function ClientesPage() {
                   rows={2}
                   value={observacoes}
                   onChange={(e) => setObservacoes(e.target.value)}
-                  className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
                 />
               </div>
 
@@ -503,14 +503,14 @@ export function ClientesPage() {
                 <button
                   type="button"
                   onClick={() => setModalAberto(false)}
-                  className="rounded-lg border border-[#C8C0A2] bg-white px-4 py-2 text-sm font-medium text-[#3E3929]"
+                  className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#3E3929]"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={salvando}
-                  className="rounded-lg bg-[#211C0D] px-4 py-2 text-sm font-semibold text-[#F8F5E3] hover:bg-[#332C15] disabled:opacity-60"
+                  className="rounded-lg bg-[#111827] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1F2937] disabled:opacity-60"
                 >
                   {salvando ? 'Salvando...' : 'Salvar'}
                 </button>

@@ -97,10 +97,10 @@ export function DashboardPage() {
       {/* Cabeçalho Gerencial */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-4xl uppercase text-[#211C0D] leading-none">
+          <h1 className="font-editorial text-2xl font-semibold text-[#111827] sm:text-3xl">
             Dashboard &amp; Disponibilidade
           </h1>
-          <p className="mt-1.5 text-sm text-[#605C4E]">
+          <p className="mt-1 text-sm text-[#6B7280]">
             Acompanhe os resultados financeiros do dia e o gráfico metrificado dos horários
             disponíveis por profissional.
           </p>
@@ -112,9 +112,9 @@ export function DashboardPage() {
             onClick={() =>
               navigate(`/empresa/${empresa.id}/agendamentos?data=${dataSelecionada}`)
             }
-            className="inline-flex items-center gap-2 rounded-lg border border-[#C8C0A2] bg-white px-3.5 py-2.5 text-xs font-bold text-[#211C0D] transition hover:border-[#F1B014] hover:bg-[#FEF6DC]"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-3.5 py-2 text-xs font-medium text-[#374151] transition hover:bg-[#F9FAFB]"
           >
-            <CalendarDays className="h-4 w-4 text-[#B47D00]" />
+            <CalendarDays className="h-4 w-4 text-[#6B7280]" />
             Voltar para Agendamentos
           </button>
 
@@ -125,9 +125,9 @@ export function DashboardPage() {
               setSlotInicial(null);
               setFormAberto(true);
             }}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#211C0D] px-4 py-2.5 text-sm font-semibold text-[#F8F5E3] transition hover:bg-[#332C15] disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#1F2937] disabled:opacity-50"
           >
-            <Plus className="h-4 w-4 text-[#F1B014]" />
+            <Plus className="h-4 w-4 text-[#9CA3AF]" />
             Novo Agendamento
           </button>
         </div>
@@ -136,9 +136,9 @@ export function DashboardPage() {
       {erro ? <ApiErrorBanner message={erro} onRetry={carregarDados} retrying={carregando} /> : null}
 
       {dashboard && dashboard.atrasados.length > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5B84B] border-l-4 border-l-[#F1B014] bg-[#FEF6DC] px-4 py-3">
-          <div className="flex items-center gap-2.5 text-xs text-[#211C0D]">
-            <AlertTriangle className="h-4 w-4 shrink-0 text-[#B47D00]" />
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3">
+          <div className="flex items-center gap-2.5 text-xs text-amber-950">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
             <span>
               Há <strong>{dashboard.atrasados.length}</strong> atendimento(s) com horário vencido
               aguardando baixa (
@@ -151,7 +151,7 @@ export function DashboardPage() {
           <button
             type="button"
             onClick={() => navigate(`/empresa/${empresa.id}/agendamentos?visao=pendencias`)}
-            className="rounded-lg bg-[#211C0D] px-3 py-1.5 text-xs font-bold text-[#F1B014] hover:bg-[#352D14]"
+            className="rounded-lg bg-[#111827] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1F2937]"
           >
             Resolver na aba Pendências
           </button>
@@ -159,13 +159,13 @@ export function DashboardPage() {
       ) : null}
 
       {/* Barra de Seleção de Data */}
-      <section className="atelier-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4CCB0] bg-[#FAF8EC] px-4 py-3">
+      <section className="atelier-card flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] p-0.5">
+          <div className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-0.5">
             <button
               type="button"
               onClick={() => setDataSelecionada((prev) => somarDiasStr(prev, -1))}
-              className="rounded-md p-1.5 text-[#211C0D] hover:bg-white"
+              className="rounded-md p-1.5 text-[#374151] hover:bg-white"
               aria-label="Dia anterior"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -173,10 +173,10 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setDataSelecionada(hojeStr)}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
                 dataSelecionada === hojeStr
-                  ? 'bg-[#211C0D] text-[#F1B014]'
-                  : 'text-[#605C4E] hover:bg-white'
+                  ? 'bg-[#111827] text-white'
+                  : 'text-[#6B7280] hover:bg-white hover:text-[#111827]'
               }`}
             >
               Hoje
@@ -184,10 +184,10 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setDataSelecionada(amanhaStr)}
-              className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
+              className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
                 dataSelecionada === amanhaStr
-                  ? 'bg-[#211C0D] text-[#F1B014]'
-                  : 'text-[#605C4E] hover:bg-white'
+                  ? 'bg-[#111827] text-white'
+                  : 'text-[#6B7280] hover:bg-white hover:text-[#111827]'
               }`}
             >
               Amanhã
@@ -195,7 +195,7 @@ export function DashboardPage() {
             <button
               type="button"
               onClick={() => setDataSelecionada((prev) => somarDiasStr(prev, 1))}
-              className="rounded-md p-1.5 text-[#211C0D] hover:bg-white"
+              className="rounded-md p-1.5 text-[#374151] hover:bg-white"
               aria-label="Próximo dia"
             >
               <ChevronRight className="h-4 w-4" />
@@ -206,10 +206,10 @@ export function DashboardPage() {
             type="date"
             value={dataSelecionada}
             onChange={(e) => e.target.value && setDataSelecionada(e.target.value)}
-            className="tabular-nums-mono rounded-lg border border-[#C8C0A2] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#211C0D] outline-none focus:border-[#F1B014]"
+            className="tabular-nums-mono rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-1.5 text-xs font-medium text-[#111827] outline-none focus:border-[#111827] focus:bg-white"
           />
 
-          <span className="hidden md:inline capitalize text-sm font-medium text-[#605C4E]">
+          <span className="hidden md:inline capitalize text-sm font-medium text-[#6B7280]">
             {formatarDataExtenso(dataSelecionada)}
           </span>
         </div>
@@ -217,49 +217,60 @@ export function DashboardPage() {
         <button
           type="button"
           onClick={() => void carregarDados()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8C0A2] bg-white px-3 py-1.5 text-xs font-semibold text-[#211C0D] hover:bg-[#F8F5E3]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#374151] hover:bg-[#F9FAFB]"
         >
           <RefreshCw className={`h-3.5 w-3.5 ${carregando ? 'animate-spin' : ''}`} />
           Atualizar métricas
         </button>
       </section>
 
-      {/* Indicadores Operacionais & Financeiros da Data (sem card de capacidade de equipe) */}
+      {/* Indicadores Operacionais & Financeiros da Data */}
       {dashboard ? (
         <section className="grid gap-3 md:grid-cols-3">
-          <div className="atelier-card rounded-xl border border-[#D4CCB0] border-t-[3px] border-t-[#F1B014] bg-white px-4 py-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#605C4E]">
-              Pendentes na data
-            </p>
-            <p className="font-editorial mt-1 text-3xl text-[#8A5E00] leading-none">
+          <div className="atelier-card rounded-xl border border-[#E5E7EB] bg-white px-5 py-4">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#6B7280]">
+                Pendentes na data
+              </p>
+              <span className="h-2 w-2 rounded-full bg-amber-500" />
+            </div>
+            <p className="tabular-nums-mono mt-2 text-2xl font-semibold text-[#111827]">
               {dashboard.resumo.pendentesDia}
             </p>
-            <p className="tabular-nums-mono mt-1.5 text-xs text-[#605C4E]">
+            <p className="tabular-nums-mono mt-1 text-xs text-[#6B7280]">
               Previsto: {formatarMoeda(dashboard.resumo.faturamentoPrevistoDia)}
             </p>
           </div>
 
-          <div className="atelier-card rounded-xl border border-[#D4CCB0] border-t-[3px] border-t-[#1E5B3A] bg-white px-4 py-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#605C4E]">
-              Concluídos na data
-            </p>
-            <p className="font-editorial mt-1 text-3xl text-[#1E5B3A] leading-none">
+          <div className="atelier-card rounded-xl border border-[#E5E7EB] bg-white px-5 py-4">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#6B7280]">
+                Concluídos na data
+              </p>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            </div>
+            <p className="tabular-nums-mono mt-2 text-2xl font-semibold text-emerald-700">
               {dashboard.resumo.concluidosDia}
             </p>
-            <p className="tabular-nums-mono mt-1.5 text-xs text-[#605C4E]">
+            <p className="tabular-nums-mono mt-1 text-xs text-[#6B7280]">
               Realizado: {formatarMoeda(dashboard.resumo.faturamentoConcluidoDia)}
             </p>
           </div>
 
-          <div className="atelier-card rounded-xl border border-[#D4CCB0] border-t-[3px] border-t-[#9B2C2C] bg-white px-4 py-3.5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#605C4E]">
-              Faltas / Cancelados
-            </p>
-            <p className="font-editorial mt-1 text-3xl text-[#211C0D] leading-none">
+          <div className="atelier-card rounded-xl border border-[#E5E7EB] bg-white px-5 py-4">
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#6B7280]">
+                Faltas / Cancelados
+              </p>
+              <span className="h-2 w-2 rounded-full bg-rose-500" />
+            </div>
+            <p className="tabular-nums-mono mt-2 text-2xl font-semibold text-[#111827]">
               {dashboard.resumo.faltasDia}{' '}
-              <span className="text-lg text-[#605C4E]">/ {dashboard.resumo.canceladosDia}</span>
+              <span className="text-base font-normal text-[#9CA3AF]">
+                / {dashboard.resumo.canceladosDia}
+              </span>
             </p>
-            <p className="mt-1.5 text-xs text-[#605C4E]">Vagas liberadas na data</p>
+            <p className="mt-1 text-xs text-[#6B7280]">Vagas liberadas na data</p>
           </div>
         </section>
       ) : null}

@@ -113,15 +113,15 @@ export function CalendarioAgendamentosGrid({
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_350px] xl:items-start">
       {/* Calendário Mensal */}
-      <section className="atelier-card overflow-hidden rounded-2xl border border-[#D4CCB0] bg-[#FFFDF7]">
+      <section className="atelier-card overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF]">
         {/* Barra do Mês + Legenda */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD6BC] bg-[#F4F0DC] px-4 py-3.5 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-[#F3F4F6] px-4 py-3.5 sm:px-5">
           <div className="flex flex-wrap items-center gap-2.5">
-            <div className="inline-flex items-center rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] p-0.5">
+            <div className="inline-flex items-center rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] p-0.5">
               <button
                 type="button"
                 onClick={() => onChangeMes(somarMesesStr(mesStr, -1))}
-                className="rounded-md p-1.5 text-[#211C0D] transition hover:bg-white"
+                className="rounded-md p-1.5 text-[#111827] transition hover:bg-white"
                 aria-label="Mês anterior"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -134,8 +134,8 @@ export function CalendarioAgendamentosGrid({
                 }}
                 className={`rounded-md px-2.5 py-1 text-xs font-semibold transition ${
                   mesStr === mesAtualStr && dataSelecionada === hojeStr
-                    ? 'bg-[#211C0D] text-[#F1B014]'
-                    : 'text-[#605C4E] hover:bg-white hover:text-[#211C0D]'
+                    ? 'bg-[#111827] text-[#F1B014]'
+                    : 'text-[#6B7280] hover:bg-white hover:text-[#111827]'
                 }`}
               >
                 Hoje
@@ -143,19 +143,19 @@ export function CalendarioAgendamentosGrid({
               <button
                 type="button"
                 onClick={() => onChangeMes(somarMesesStr(mesStr, 1))}
-                className="rounded-md p-1.5 text-[#211C0D] transition hover:bg-white"
+                className="rounded-md p-1.5 text-[#111827] transition hover:bg-white"
                 aria-label="Próximo mês"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
 
-            <h2 className="font-editorial text-2xl uppercase tracking-wide text-[#211C0D]">
+            <h2 className="font-editorial text-xl font-semibold tracking-wide text-[#111827]">
               {formatarMesAnoExtenso(mesStr)}
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-[#605C4E]">
+          <div className="flex flex-wrap items-center gap-3 text-[11px] font-medium text-[#6B7280]">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-xs bg-[#F1B014]" />
               Agendado
@@ -165,11 +165,11 @@ export function CalendarioAgendamentosGrid({
               Atrasado
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#1E5B3A]" />
+              <span className="h-2.5 w-2.5 rounded-xs bg-[#047857]" />
               Concluído
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#9B2C2C]" />
+              <span className="h-2.5 w-2.5 rounded-xs bg-[#BE123C]" />
               Faltou
             </span>
           </div>
@@ -178,14 +178,14 @@ export function CalendarioAgendamentosGrid({
         {/* Grade de Dias da Semana + Células */}
         <div className="overflow-x-auto">
           <div className="min-w-[680px]">
-            <div className="grid grid-cols-7 border-b border-[#DDD6BC] bg-[#FAF7E8]">
+            <div className="grid grid-cols-7 border-b border-[#E5E7EB] bg-[#FAF7E8]">
               {CABECALHOS_SEMANA.map((item) => {
                 const unidadeAbre = diasAbertosSet.has(item.diaSemana);
                 return (
                   <div
                     key={item.diaSemana}
                     className={`border-r border-[#E6DFC5] px-2.5 py-2 text-center text-[11px] font-bold uppercase tracking-[0.14em] last:border-r-0 ${
-                      unidadeAbre ? 'text-[#211C0D]' : 'text-[#8C8571]'
+                      unidadeAbre ? 'text-[#111827]' : 'text-[#8C8571]'
                     }`}
                   >
                     {item.rotulo}
@@ -221,7 +221,7 @@ export function CalendarioAgendamentosGrid({
                       !unidadeAbertaDia
                         ? 'bg-past-slot'
                         : ehSelecionado
-                          ? 'bg-[#FEF6DC]/80 ring-2 ring-inset ring-[#211C0D]'
+                          ? 'bg-[#F3F4F6]/80 ring-2 ring-inset ring-[#111827]'
                           : ehHoje
                             ? 'bg-[#FFF9E6]'
                             : 'bg-white hover:bg-[#FCF9EC]'
@@ -231,10 +231,10 @@ export function CalendarioAgendamentosGrid({
                       <span
                         className={`tabular-nums-mono inline-flex h-6 min-w-6 items-center justify-center rounded-md px-1.5 text-xs font-bold ${
                           ehHoje
-                            ? 'bg-[#F1B014] text-[#211C0D] shadow-2xs'
+                            ? 'bg-[#F1B014] text-[#111827] shadow-2xs'
                             : ehSelecionado
-                              ? 'bg-[#211C0D] text-[#F8F5E3]'
-                              : 'text-[#211C0D]'
+                              ? 'bg-[#111827] text-white'
+                              : 'text-[#111827]'
                         }`}
                       >
                         {celula.diaMes}
@@ -242,11 +242,11 @@ export function CalendarioAgendamentosGrid({
 
                       <div className="flex items-center gap-1">
                         {!unidadeAbertaDia ? (
-                          <span className="rounded bg-[#ECE6CE] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#605C4E]">
+                          <span className="rounded bg-[#ECE6CE] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#6B7280]">
                             Fechado
                           </span>
                         ) : eventosDia.length > 0 ? (
-                          <span className="tabular-nums-mono rounded-full border border-[#DDD6BC] bg-[#F8F5E3] px-1.5 py-0.5 text-[10px] font-bold text-[#211C0D]">
+                          <span className="tabular-nums-mono rounded-full border border-[#E5E7EB] bg-[#F8FAFC] px-1.5 py-0.5 text-[10px] font-bold text-[#111827]">
                             {eventosDia.length}
                           </span>
                         ) : null}
@@ -259,7 +259,7 @@ export function CalendarioAgendamentosGrid({
                               onSelectDia(celula.dataStr);
                               onAgendarDia(celula.dataStr);
                             }}
-                            className="hidden h-5 w-5 items-center justify-center rounded bg-[#211C0D] text-[#F1B014] transition group-hover:inline-flex hover:bg-[#3A3217]"
+                            className="hidden h-5 w-5 items-center justify-center rounded bg-[#111827] text-[#F1B014] transition group-hover:inline-flex hover:bg-[#3A3217]"
                             title={`Novo agendamento em ${celula.dataStr.split('-').reverse().join('/')}`}
                             aria-label={`Agendar em ${celula.dataStr}`}
                           >
@@ -278,14 +278,14 @@ export function CalendarioAgendamentosGrid({
                           const nomeExibicao = formatarNomeCliente(ag.cliente);
                           const corEvento =
                             ag.status === 'CONCLUIDO'
-                              ? 'border-l-[#1E5B3A] bg-[#EFF7F1] text-[#1E5B3A] hover:bg-[#E2F1E6]'
+                              ? 'border-l-[#047857] bg-[#EFF7F1] text-[#047857] hover:bg-[#E2F1E6]'
                               : ag.status === 'FALTOU'
-                                ? 'border-l-[#9B2C2C] bg-[#FDF0EE] text-[#8E2424] hover:bg-[#FADFD9]'
+                                ? 'border-l-[#BE123C] bg-[#FFF1F2] text-[#8E2424] hover:bg-[#FADFD9]'
                                 : ag.status === 'CANCELADO'
-                                  ? 'border-l-[#605C4E] bg-[#F2EDE0] text-[#605C4E] opacity-75 line-through'
+                                  ? 'border-l-[#6B7280] bg-[#F2EDE0] text-[#6B7280] opacity-75 line-through'
                                   : ag.atrasado
                                     ? 'border-l-[#D97706] bg-[#FEF2C7] text-[#784300] hover:bg-[#FDE69F]'
-                                    : 'border-l-[#F1B014] bg-[#FAF6E4] text-[#211C0D] hover:bg-[#F6ECC4]';
+                                    : 'border-l-[#F1B014] bg-[#FAF6E4] text-[#111827] hover:bg-[#F6ECC4]';
 
                           return (
                             <button
@@ -312,7 +312,7 @@ export function CalendarioAgendamentosGrid({
                             e.stopPropagation();
                             onSelectDia(celula.dataStr);
                           }}
-                          className="w-full rounded px-1 py-0.5 text-left text-[10px] font-bold text-[#8A5E00] hover:bg-[#FEF6DC]"
+                          className="w-full rounded px-1 py-0.5 text-left text-[10px] font-bold text-[#374151] hover:bg-[#F3F4F6]"
                         >
                           +{ocultos} mais no dia
                         </button>
@@ -327,10 +327,10 @@ export function CalendarioAgendamentosGrid({
       </section>
 
       {/* Painel Lateral Sincronizado do Dia Selecionado */}
-      <aside className="atelier-card flex flex-col overflow-hidden rounded-2xl border border-[#D4CCB0] bg-[#FFFDF7]">
-        <div className="border-b border-[#DDD6BC] bg-[#211C0D] p-4 text-[#F8F5E3]">
+      <aside className="atelier-card flex flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF]">
+        <div className="border-b border-[#E5E7EB] bg-[#111827] p-4 text-white">
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded bg-[#F1B014] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#211C0D]">
+            <span className="rounded bg-[#F1B014] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#111827]">
               {dataSelecionada === hojeStr ? 'Dia de hoje' : 'Dia selecionado'}
             </span>
             <span
@@ -344,14 +344,14 @@ export function CalendarioAgendamentosGrid({
             </span>
           </div>
 
-          <h3 className="font-editorial mt-2 text-2xl uppercase tracking-wide text-[#F8F5E3] leading-tight">
+          <h3 className="font-editorial mt-2 text-2xl uppercase tracking-wide text-white leading-tight">
             {formatarDataExtenso(dataSelecionada)}
           </h3>
 
           <div className="mt-3 grid grid-cols-2 gap-2 rounded-lg border border-[#3B3318] bg-[#181409] p-2.5 text-xs">
             <div>
               <p className="text-[10px] uppercase tracking-wider text-[#B7B099]">Agendamentos</p>
-              <p className="tabular-nums-mono mt-0.5 font-bold text-[#F8F5E3]">
+              <p className="tabular-nums-mono mt-0.5 font-bold text-white">
                 {agendamentosDiaSelecionado.length} no dia{' '}
                 <span className="text-[#F1B014]">({resumoDiaSelecionado.pendentes} pend.)</span>
               </p>
@@ -369,7 +369,7 @@ export function CalendarioAgendamentosGrid({
               type="button"
               disabled={!podeAgendarNoDiaSelecionado}
               onClick={() => onAgendarDia(dataSelecionada)}
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F1B014] px-3 py-2 text-xs font-bold text-[#211C0D] transition hover:bg-[#F5BE38] disabled:cursor-not-allowed disabled:opacity-45"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#F1B014] px-3 py-2 text-xs font-bold text-[#111827] transition hover:bg-[#F5BE38] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Plus className="h-3.5 w-3.5" />
               Agendar neste dia
@@ -388,16 +388,16 @@ export function CalendarioAgendamentosGrid({
 
         <div className="max-h-[520px] flex-1 space-y-2.5 overflow-y-auto p-3.5">
           {!diaSelecionadoAberto ? (
-            <div className="rounded-xl border border-dashed border-[#D4CCB0] bg-[#F8F5E3]/60 px-4 py-8 text-center text-xs text-[#605C4E]">
+            <div className="rounded-xl border border-dashed border-[#E5E7EB] bg-[#F8FAFC]/60 px-4 py-8 text-center text-xs text-[#6B7280]">
               A unidade não funciona neste dia da semana.
             </div>
           ) : agendamentosDiaSelecionado.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[#D4CCB0] bg-[#F8F5E3]/60 px-4 py-10 text-center">
+            <div className="rounded-xl border border-dashed border-[#E5E7EB] bg-[#F8FAFC]/60 px-4 py-10 text-center">
               <CalendarClock className="mx-auto h-7 w-7 text-[#9C8F70]" />
-              <p className="mt-2 text-xs font-semibold text-[#211C0D]">
+              <p className="mt-2 text-xs font-semibold text-[#111827]">
                 Nenhum agendamento para esta data
               </p>
-              <p className="mt-1 text-[11px] text-[#605C4E]">
+              <p className="mt-1 text-[11px] text-[#6B7280]">
                 {podeAgendarNoDiaSelecionado
                   ? 'Clique em "Agendar neste dia" ou escolha um horário livre na Visão Geral acima.'
                   : 'Não há horários registrados neste dia.'}
@@ -412,24 +412,24 @@ export function CalendarioAgendamentosGrid({
                   key={ag.id}
                   type="button"
                   onClick={() => onSelectAgendamento(ag)}
-                  className="w-full rounded-xl border border-[#DDD6BC] bg-white p-3 text-left transition hover:border-[#F1B014] hover:bg-[#FEF6DC]/55"
+                  className="w-full rounded-xl border border-[#E5E7EB] bg-white p-3 text-left transition hover:border-[#F1B014] hover:bg-[#F3F4F6]/55"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="tabular-nums-mono inline-flex items-center gap-1 text-xs font-bold text-[#8A5E00]">
+                    <span className="tabular-nums-mono inline-flex items-center gap-1 text-xs font-bold text-[#374151]">
                       <Clock className="h-3.5 w-3.5" />
                       {pIni.horaStr}–{pFim.horaStr}
                     </span>
                     <StatusBadge status={ag.status} atrasado={ag.atrasado} />
                   </div>
-                  <p className="mt-1.5 text-sm font-bold text-[#211C0D]">
+                  <p className="mt-1.5 text-sm font-bold text-[#111827]">
                     {formatarNomeCliente(ag.cliente)}
                   </p>
-                  <p className="text-xs text-[#605C4E]">Barbeiro: {ag.profissional.nome}</p>
+                  <p className="text-xs text-[#6B7280]">Barbeiro: {ag.profissional.nome}</p>
                   <div className="mt-2 flex items-center justify-between gap-2 border-t border-[#F0EAD4] pt-1.5 text-[11px]">
-                    <span className="truncate text-[#605C4E]">
+                    <span className="truncate text-[#6B7280]">
                       {ag.servicos.map((s) => s.servico.nome).join(' · ')}
                     </span>
-                    <span className="tabular-nums-mono shrink-0 font-bold text-[#211C0D]">
+                    <span className="tabular-nums-mono shrink-0 font-bold text-[#111827]">
                       {formatarMoeda(ag.valorTotal)}
                     </span>
                   </div>
