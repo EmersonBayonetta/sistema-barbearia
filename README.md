@@ -2,7 +2,7 @@
 
 Produto completo de recepção, agenda estilo calendário + visão geral por turnos e gestão multi-unidades (**Matriz & Filiais**) construído a partir do desafio *Desafio de Produto — Sistema de Barbearia*:
 - **Back-end ([`sistema-barbearia/`](./sistema-barbearia)):** API REST em NestJS 12, TypeScript, Prisma 7 e MySQL (com suporte opcional a modo em memória pré-populado via `USE_MEMORY_DB=true`).
-- **Front-end ([`frontend/`](./frontend)):** Painel operacional em React 19, Vite, TypeScript e Tailwind CSS com identidade visual própria (**RPV Barbearia Shop — Since 2026**).
+- **Front-end ([`frontend/`](./frontend)):** Painel operacional em React 19, Vite, TypeScript e Tailwind CSS com identidade visual minimalista (**RPV Barbearia Shop — Since 2026**).
 
 ---
 
@@ -15,16 +15,16 @@ Ideal para validar imediatamente todas as telas, 8+4+4 barbeiros por turno, hist
 # Terminal 1 — Back-end em memória pré-populado (porta 3000)
 cd sistema-barbearia
 cp .env.example .env
-# No .env, defina USE_MEMORY_DB="true"
+# (Opcional) No .env, defina USE_MEMORY_DB="true" se quiser usar `pnpm run start:dev`
 pnpm install
-pnpm prisma:generate
+pnpm run prisma:generate
 pnpm run start:dev:memory
 
 # Terminal 2 — Front-end (porta 5173)
 cd frontend
 cp .env.example .env
 pnpm install
-pnpm dev
+pnpm run dev
 ```
 
 Acesse **http://localhost:5173**.
@@ -34,7 +34,7 @@ Acesse **http://localhost:5173**.
 ### Opção Completa (Com MySQL via Docker ou MariaDB local)
 
 #### Pré-requisitos
-- **Node.js** `>= 20` (testado com Node 24)
+- **Node.js** `>= 20` (testado com Node 22/24)
 - **pnpm**
 - **Docker + Docker Compose** (ou MySQL 8 / MariaDB local na porta `3306`)
 
@@ -50,10 +50,11 @@ docker compose up -d
 ```bash
 cd sistema-barbearia
 pnpm install
-pnpm exec prisma generate --config prisma7.config.ts
+pnpm run prisma:generate
 pnpm exec prisma db push --config prisma7.config.ts
-pnpm db:seed
+pnpm run db:seed
 ```
+> O `prisma/seed.ts` popula no MySQL exatamente o mesmo conjunto de dados da **RPV Barbearia Shop** usado no modo em memória (`Matriz Savassi` com 8 barbeiros + `Filial Centro` e `Filial Lourdes` com 4 barbeiros cada).
 
 #### 3. Iniciar a API (porta `3000`) e Front-end (porta `5173`)
 ```bash
@@ -65,7 +66,7 @@ pnpm run start:dev
 cd frontend
 cp .env.example .env
 pnpm install
-pnpm dev
+pnpm run dev
 ```
 
 Acesse no navegador: **http://localhost:5173**.

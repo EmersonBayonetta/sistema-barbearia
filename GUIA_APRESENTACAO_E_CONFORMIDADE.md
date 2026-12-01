@@ -59,12 +59,10 @@ O PDF exige na entrega:
 - *Dados de exemplo para que o sistema possa ser testado sem cadastrar tudo à mão*;
 - *Apresentação do sistema onde todos do grupo deverão obrigatoriamente apresentar*.
 
-Na auditoria atual, o sistema e o [`README.md`](./README.md) foram alinhados aos **4 pontos fixos do PDF**, restando apenas **2 pontos operacionais** para observar na apresentação:
+Na auditoria atual, o sistema, o [`README.md`](./README.md) e o [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) foram alinhados aos **4 pontos fixos do PDF**, restando apenas **1 ponto arquitetural** para explicar com clareza na apresentação:
 
-1. **Diferença entre o seed em memória (`seed-memory.ts`) e o seed MySQL (`prisma/seed.ts`):**
-   - [`seed-memory.ts`](./sistema-barbearia/src/prisma/seed-memory.ts) (usado quando `USE_MEMORY_DB="true"`) está **100% atualizado** com **RPV Barbearia Shop**: Matriz Savassi (8 barbeiros: 4 no 1º turno + 4 no 2º turno), Filial Centro (4 barbeiros: 2 + 2), Filial Lourdes (4 barbeiros: 2 + 2), expediente `08:00`–`20:00`, atendimentos de 60 min, tabela com os preços exatos (`Corte` R$ 40, `Barba` R$ 25, `Sobrancelha` R$ 15, combos R$ 45 / R$ 55 / R$ 70), histórico de preço (R$ 35 -> R$ 40), clientes com `sobrenome` e imprevisto de exemplo.
-   - Já [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) (executado por `pnpm db:seed` no MySQL real) ainda contém o dataset anterior (*Barbearia Dom Bigode*, *Navalha & Brasa Atelier*, clientes sem `sobrenome` explícito e 4 barbeiros sem turnos divididos).
-   - **Recomendação:** Para apresentar exatamente os dados atuais da RPV Barbearia Shop sem surpresas, rode em modo memória (`USE_MEMORY_DB=true`) ou atualize `prisma/seed.ts` para espelhar `seed-memory.ts` caso vá demonstrar no MySQL.
+1. **Seed em memória (`seed-memory.ts`) e seed MySQL (`prisma/seed.ts`) sincronizados:**
+   - Tanto [`seed-memory.ts`](./sistema-barbearia/src/prisma/seed-memory.ts) (`USE_MEMORY_DB="true"`) quanto [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) (`pnpm run db:seed`) estão **100% atualizados** com **RPV Barbearia Shop**: Matriz Savassi (8 barbeiros: 4 no 1º turno + 4 no 2º turno), Filial Centro (4 barbeiros: 2 + 2), Filial Lourdes (4 barbeiros: 2 + 2), expediente `08:00`–`20:00`, atendimentos de 60 min, tabela com os preços exatos (`Corte` R$ 40, `Barba` R$ 25, `Sobrancelha` R$ 15, combos R$ 45 / R$ 55 / R$ 70), histórico de preço (R$ 35 -> R$ 40), clientes com `sobrenome` e imprevisto de exemplo.
 2. **Diferença entre "seleção única de serviço/combo" no Front e suporte N:N no Back:**
    - O banco (`AgendamentoServico`) e `CreateAgendamentoDto` (`servicoIds: number[]`) continuam aceitando múltiplos serviços. No front (`AgendamentoFormDrawer.tsx`), foi escolhida **seleção única** por atendimento (`selecionarServicoUnico`) porque cada serviço e cada combo já possuem **valor único e duração fechada de 1 hora (60 min)** — evitando que o atendente marque `Corte (R$ 40)` + `Barba (R$ 25)` separadamente por R$ 65 quando o correto no catálogo é o `Combo Corte + Barba` por **R$ 55**.
 
@@ -90,8 +88,8 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
    - **Bloqueio de duplo clique:** Botões exibem `"Salvando..."` / `"Processando..."` e ficam `disabled` enquanto a requisição está em curso.
 
 3. **Como ela sabe, a todo momento, em qual empresa está trabalhando? O que acontece se ela errar de empresa?**
-   - **Identificação permanente:** No `AppShell.tsx`, a sidebar exibe o bloco fixo `"Unidade em operação"` com borda dourada `#F1B014` (`Matriz Savassi`, `Filial Centro` ou `Filial Lourdes`), e o cabeçalho fixo no topo exibe o badge da unidade e o expediente (`08:00–20:00 · 1º Turno 08h–14h · 2º Turno 14h–20h`). Além disso, o subtítulo do `AgendamentoFormDrawer` reforça `"Unidade ativa: ..."` e a URL carrega `/empresa/:empresaId/...` (permitindo inclusive trabalhar em abas distintas sem colisão de estado).
-   - **Se errar de empresa:** Por segurança e isolamento multi-tenant, **não existe transferência entre empresas diferentes**. O atendente não encontrará o barbeiro da outra filial; se já tiver lançado errado, ele **cancela** o agendamento na unidade incorreta (liberando o horário), clica em **`Alterar unidade`** no rodapé do menu lateral, seleciona a unidade certa e registra lá.
+   - **Identificação permanente:** No `AppShell.tsx`, a sidebar escura exibe o cartão fixo `"Unidade em operação"` (`Matriz Savassi`, `Filial Centro` ou `Filial Lourdes`), e o cabeçalho fixo no topo exibe o badge da unidade e o expediente (`08:00–20:00 · 1º Turno 08h–14h · 2º Turno 14h–20h`). Além disso, o subtítulo do `AgendamentoFormDrawer` reforça `"Unidade ativa: ..."` e a URL carrega `/empresa/:empresaId/...` (permitindo inclusive trabalhar em abas distintas sem colisão de estado).
+   - **Se errar de empresa:** Por segurança e isolamento multi-tenant, **não existe transferência entre empresas diferentes**. O atendente não encontrará o barbeiro da outra filial; se já tiver lançado errado, ele **cancela** o agendamento na unidade incorreta (liberando o horário), clica em **`Alterar empresa`** no rodapé do menu lateral, seleciona a unidade certa e registra lá.
 
 ---
 
@@ -106,10 +104,10 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
    - **Ciclo esperado:** Antes do horário acontecer, pode ser **reagendado/editado** (trocando horário, barbeiro ou serviço) ou **cancelado**. Depois que o horário de término (`fim`) passa sem que ninguém dê baixa, ele passa a ser flagado pela API com `atrasado: true`, entra na lista `atrasados` do endpoint `GET /agendamentos/dashboard` e precisa receber um desfecho definitivo do atendente: **`CONCLUIDO`**, **`FALTOU`** ou **`CANCELADO`**.
 
 3. **Existe algo no dashboard que pede uma ação urgente? Como isso se destaca?**
-   - **Sim:** os **atendimentos vencidos ainda em aberto (`atrasados`)**.
+   - **Sim:** os **atendimentos vencidos ainda em aberto (`atrasados`)** e todos os agendamentos ainda não finalizados (`naoFinalizados`).
    - **Como se destacam hoje no sistema:**
-     - Na barra de navegação de `AgendamentosPage`, a aba **`Pendências`** exibe um **badge numérico âmbar/laranja** sempre que `dashboard.atrasados.length > 0`, concentrando os cards urgentes com resumo de valor financeiro pendente e botões diretos de baixa (`Concluir`, `Faltou`, `Cancelar`), todos protegidos por `ConfirmModal`.
-     - No `DashboardPage`, se houver atrasados, surge automaticamente no topo um **faixa de alerta dourada/âmbar** informando a quantidade, o valor acumulado sem baixa e o botão **`Resolver na aba Pendências`**.
+     - Logo ao entrar na unidade, o **`DashboardPage`** exibe em destaque a seção **Agendamentos Ainda Não Finalizados** com filtro específico para **`Atrasados urgentes`**, destaque visual em âmbar (`border-l-amber-500`), total financeiro em aberto e botões diretos de baixa (`Concluir`, `Faltou`, `Cancelar`) protegidos por `ConfirmModal`.
+     - Em **Agendamento** (`AgendamentosPage`), a aba **`Pendências`** também exibe um **badge numérico âmbar** sempre que `dashboard.atrasados.length > 0`, concentrando os atendimentos vencidos com resumo do valor pendente e os mesmos botões de baixa.
 
 ---
 
@@ -131,14 +129,14 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
 1. **O que acontece com um profissional que saiu da barbearia mas tem histórico de atendimentos?**
    - **Nunca é excluído fisicamente (`DELETE` no banco)** — usa-se **soft delete (`ativo = false`)** para preservar integridade referencial e auditoria de atendimentos passados.
    - **Regra inteligente de inativação com realocação (`ProfissionaisService`):**
-     - Ao clicar em **Inativar** no painel `/admin`, o front consulta `GET /profissionais/:id/pre-inativacao`.
+     - Ao clicar em **Inativar** na aba **Profissional** (ou em `/admin`), o front consulta `GET /profissionais/:id/pre-inativacao`.
      - Se **não houver agendamentos futuros `AGENDADO`**, inativa diretamente com `ConfirmModal` (`DELETE /profissionais/:id`).
      - Se **houver agendamentos futuros em aberto**, a API bloqueia a inativação direta (`409 Conflict`) e abre o modal **"Realocar Agendamentos ao Inativar"** (`POST /profissionais/:id/inativar`): lista cada atendimento futuro com os barbeiros ativos substitutos, **filtrando e sinalizando automaticamente quem cabe no mesmo horário/turno, quem está livre e quem tem imprevisto ou choque**. Só permite inativar após realocar todos os atendimentos futuros dentro de uma transação atômica (`$transaction`), mantendo o histórico passado vinculado ao barbeiro que saiu.
 
 2. **O preço de um serviço mudou. O que deve acontecer com os agendamentos antigos?**
    - **Agendamentos antigos nunca mudam de valor.**
    - Quando um agendamento é criado (ou editado nos serviços), o servidor busca `servico.preco` no banco e grava uma **cópia congelada** em `AgendamentoServico.precoCobrado` (`Decimal(10, 2)`).
-   - Além disso, o sistema possui a tabela **`HistoricoPrecoServico`** (`historico_precos_servicos`): toda vez que um administrador cria um serviço ou altera seu preço (`PATCH /servicos/:id`), a API grava automaticamente `precoAnterior`, `precoNovo`, `motivo` e data/hora (`alteradoEm`), exibidos na tela de Serviços através do modal **`Histórico`**. No `seed-memory.ts`, o `Corte` já traz um exemplo real: reajuste de R$ 35 para R$ 40, com atendimento antigo de R$ 35 preservado.
+   - Além disso, o sistema possui a tabela **`HistoricoPrecoServico`** (`historico_precos_servicos`): toda vez que um serviço é criado ou tem seu preço alterado (`PATCH /servicos/:id`), a API grava automaticamente `precoAnterior`, `precoNovo`, `motivo` e data/hora (`alteradoEm`), exibidos na tela de Serviços através do modal **`Histórico`**. No `seed-memory.ts` e no `prisma/seed.ts`, o `Corte` já traz um exemplo real: reajuste de R$ 35 para R$ 40, com atendimento antigo de R$ 35 preservado.
 
 ---
 
@@ -190,20 +188,20 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
    - **Proteções implementadas:**
      - **`ConfirmModal.tsx`** explícito com resumo (nome do cliente, data, hora, barbeiro e valor) antes de concluir, marcar falta ou cancelar, e antes de inativar unidades/profissionais/serviços;
      - **Proibição de exclusão física** na API para agendamentos (`DELETE /agendamentos/:id` retorna `400`), clientes com histórico (`DELETE /clientes/:id` retorna `409`), serviços e barbeiros (soft delete);
-     - **Separação da rota `/admin`** impedindo que a recepção apague/altere profissionais, serviços ou unidades acidentalmente.
+     - **Separação da rota `/admin`** impedindo que a recepção altere ou desative unidades (Matriz/Filiais) acidentalmente na operação diária.
 
 ---
 
 ## Etapa 3 — Detalhamento de Cada Funcionalidade e o Porquê das Alterações
 
 ### 3.1. Identidade Visual e Nomenclatura (`RPV Barbearia Shop`)
-- **O que foi feito:** Identidade visual inspirada na referência *Haridade Barber Shop* adaptada com o logotipo oficial enviado (`/logo-rpv.png`), batizando a marca de **RPV Barbearia Shop — Since 2026**, com paleta **Cosmic Latte (`#F8F5E3`)**, **Walnut Brown (`#605C4E`)**, **Obsidian (`#211C0D`)** e **Dourado/Âmbar (`#F1B014`)**, além das fontes **Oswald** (títulos editoriais), **Plus Jakarta Sans** (leitura operacional) e **JetBrains Mono** (horários e preços tabulares em `tabular-nums-mono`).
-- **Por que alteramos:** A primeira identidade era genérica e não refletia o posicionamento visual de barbearia pedido pelo grupo. Além disso, o termo genérico "Filial / Empresa" foi padronizado como **Unidade** dentro da mesma rede `RPV Barbearia Shop` (`Matriz Savassi`, `Filial Centro`, `Filial Lourdes`) para refletir como o atendente fala na prática.
+- **O que foi feito:** Identidade visual minimalista com o logotipo vetorial (`/logo-rpv.svg`), batizando a marca de **RPV Barbearia Shop — Since 2026**, com paleta limpa em slate/grafite (`#F8FAFC` no fundo, `#FFFFFF` nos cards, `#0F1318` / `#111827` na sidebar e cabeçalhos, `#E5E7EB` nas bordas e `#F1B014` como acento discreto da marca), além das fontes **Inter** (leitura operacional), **Plus Jakarta Sans** (títulos) e **JetBrains Mono** (horários e preços tabulares em `tabular-nums-mono`).
+- **Por que alteramos:** A identidade visual minimalista melhora a legibilidade e o contraste durante o uso contínuo na recepção, mantendo o reconhecimento da marca pelo logo em dourado e a padronização como **Unidade** dentro da rede `RPV Barbearia Shop` (`Matriz Savassi`, `Filial Centro`, `Filial Lourdes`).
 
-### 3.2. Tela Padrão em `Agendamentos` + Troca de Ordem (`Calendário` primeiro, `Visão Geral` abaixo) + Aba `Pendências`
+### 3.2. Dashboard Inicial de Não Finalizados + `Agendamento` (`Calendário` + `Visão Geral`) + Aba `Pendências`
 - **O que foi feito:**
-  - `/empresa/:empresaId` redireciona para `/empresa/:empresaId/agendamentos` (`AgendamentosPage.tsx`).
-  - A barra superior de abas oferece **`Calendário`** (padrão), **`Semana`**, **`Histórico`** e **`Pendências`** (com badge de contagem de vencidos).
+  - `/empresa/:empresaId` redireciona para `/empresa/:empresaId/dashboard` (`DashboardPage.tsx`), exibindo logo na abertura os **Agendamentos Ainda Não Finalizados** (`AGENDADO`), os 3 KPIs do dia e o **Gráfico Metrificado**.
+  - No submenu **Agendamento** (`AgendamentosPage.tsx`), a barra superior de abas oferece **`Calendário`** (padrão), **`Semana`**, **`Histórico`** e **`Pendências`** (com badge de contagem de vencidos).
   - Abaixo do calendário mensal (ou da semana/histórico) aparece a seção **`Visão Geral — Horários Disponíveis por Profissional`**.
   - A antiga noção de **"Cadeiras"** foi removida por ser redundante.
 - **Por que alteramos:**
@@ -309,7 +307,7 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
 
 **12. "Como o back-end protege as rotas administrativas sem existir login de atendente?"**
 > **Como responder:**
-> *"Na API, criamos o [`AdminGuard`](./sistema-barbearia/src/common/admin.guard.ts), aplicado com `@UseGuards(AdminGuard)` nas rotas estruturais (`Empresas` escrita, `Profissionais` cadastro/edição/inativação, `Serviços` cadastro/edição/inativação e `PATCH /agendamentos/:id/reabrir`). Esse guard valida o header `x-admin-pin` contra `ADMIN_PIN` no ambiente (padrão `1234`), enquanto o endpoint `POST /admin/verificar-pin` autentica o PIN digitado no `AdminShell` e o salva em `sessionStorage` apenas durante a sessão do navegador."*
+> *"Na API, mantemos o [`AdminGuard`](./sistema-barbearia/src/common/admin.guard.ts), aplicado com `@UseGuards(AdminGuard)` nas rotas estruturais de **Empresas** (criação/edição/desativação de Matrizes e Filiais) e em `PATCH /agendamentos/:id/reabrir`, enquanto os 4 cenários operacionais do menu lateral (`Agendamento`, `Cliente`, `Profissional`, `Serviço`) ficam acessíveis na recepção sem barreira de login, conforme o PDF define. O guard valida o header `x-admin-pin` contra `ADMIN_PIN` no ambiente (padrão `1234`), e o endpoint `POST /admin/verificar-pin` autentica o PIN digitado no `AdminShell`."*
 
 **13. "Por que usaram seleção única no modal de agendamento se o banco tem tabela N:N `AgendamentoServico`?"**
 > **Como responder:**
@@ -325,26 +323,25 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
 
 Como o PDF exige que **todos do grupo apresentem**, uma divisão objetiva em 4 blocos (aprox. 2–3 minutos por integrante) garante fluidez e demonstra domínio de ponta a ponta:
 
-1. **Integrante 1 — Visão de Produto, Seleção de Unidade e Navegação:**
-   - Explica o problema do atendente (sem login bloqueante, 1 clique para operar, RPV Barbearia Shop dividida em Matriz e Filiais, botão `Alterar unidade` no rodapé do menu).
+1. **Integrante 1 — Visão de Produto, Seleção de Unidade e Dashboard Inicial:**
+   - Explica o problema do atendente (sem login bloqueante, 1 clique para operar, RPV Barbearia Shop dividida em Matriz e Filiais, redirecionamento imediato ao **Dashboard de Agendamentos Não Finalizados** e botão `Alterar empresa` no rodapé do menu).
    - Mostra o isolamento multi-unidade na prática (`x-empresa-id` e troca de unidade sem misturar clientes/barbeiros).
 2. **Integrante 2 — Fluxo Principal na Recepção (Agendamentos, Visão Geral, Imprevistos e Clientes):**
    - Demonstra `Calendário` + `Visão Geral` por 1º Turno (08h–14h) e 2º Turno (14h–20h).
    - Clica num slot verde livre, demonstra busca autocomplete + cadastro rápido inline com sobrenome/telefone obrigatórios, seleciona um serviço/combo (R$ 40 / R$ 55 / R$ 70) e confirma.
    - Registra um **Imprevisto** na hora e mostra o bloqueio imediato no slot.
-   - Abre a aba **Clientes** e clica em um cliente para exibir o **pop-up de histórico**.
-3. **Integrante 3 — Pendências, Finalizações e Dashboard Metrificado:**
-   - Abre a aba **Pendências**, explica o que significa `AGENDADO` vencido e dá baixa com `ConfirmModal` (`Concluir` / `Faltou` / `Cancelar`).
-   - Navega para **Dashboard**, apresenta os 3 KPIs do dia e explica o **Gráfico SVG Metrificado** por profissional e a filtragem por duração de serviço.
-4. **Integrante 4 — Painel Administrativo (`/admin`) e Arquitetura Back-end / Testes:**
-   - Acessa `/admin` com PIN (`1234`), mostra a segregação de papéis (`AdminGuard`), cadastra/edita um serviço alterando preço e abre o **Histórico de Preços** provando que agendamentos antigos preservam `precoCobrado`.
-   - Demonstra a **inativação de barbeiro com realocação** de agendamentos futuros dentro de transação.
+   - Abre o submenu **Cliente** e clica em um cliente para exibir o **pop-up de histórico**.
+3. **Integrante 3 — Pendências, Gráfico Metrificado, Profissional e Serviço:**
+   - Demonstra o **Gráfico SVG Metrificado** por profissional e a aba **Pendências** (`AGENDADO` vencido com baixa via `ConfirmModal`).
+   - Abre **Profissional** (2 turnos e **inativação com realocação** em transação) e **Serviço** (catálogo de 1h + **Histórico de Preços** provando que agendamentos antigos preservam `precoCobrado`).
+4. **Integrante 4 — Arquitetura da API, Segurança (`/admin`) e Testes:**
+   - Acessa `/admin` com PIN (`1234`) para gestão estrutural de Matriz/Filiais (`AdminGuard`).
    - Fecha apresentando rapidamente a arquitetura NestJS + Prisma + `AllExceptionsFilter` (erros em linguagem humana) + suíte E2E (`test/app.e2e-spec.ts`).
 
 ---
 
 ## Checklist Rápido Antes da Entrega Final
 
-- [ ] Verificar se o [`README.md`](./README.md) na raiz será atualizado antes da banca para refletir a marca **RPV Barbearia Shop**, as rotas atuais (`/empresa/:id/agendamentos` e `/admin`), o catálogo de 1 hora e a lista do que foi descartado (cadeiras, card de capacidade, card de instrução em clientes, botão admin na recepção).
-- [ ] Decidir se a demonstração rodará em modo memória (`USE_MEMORY_DB=true` — já alinhado 100% em [`seed-memory.ts`](./sistema-barbearia/src/prisma/seed-memory.ts)) ou MySQL real (neste caso, atualizar [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) para espelhar os mesmos dados da RPV Barbearia Shop).
+- [x] [`README.md`](./README.md) na raiz atualizado com a marca **RPV Barbearia Shop**, os 4 pontos fixos do PDF, o catálogo de 1 hora e a lista do que foi descartado.
+- [x] [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) (MySQL) sincronizado com [`seed-memory.ts`](./sistema-barbearia/src/prisma/seed-memory.ts) para usar exatamente os mesmos dados da RPV Barbearia Shop.
 - [ ] Testar antes de apresentar: subir a API (porta `3000`) e o Front-end (porta `5173`), conferir no navegador os cenários do roteiro acima e simular desconectar a API para mostrar a mensagem humana (`Sem conexão com o servidor`).
