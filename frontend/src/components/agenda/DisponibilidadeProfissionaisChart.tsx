@@ -236,15 +236,15 @@ export function DisponibilidadeProfissionaisChart({
   const ehHoje = dataStr === hojeStr;
 
   return (
-    <section className="atelier-card overflow-hidden rounded-2xl border border-[#D4CCB0] bg-[#FFFDF7]">
+    <section className="atelier-card overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#FFFFFF]">
       {/* Cabeçalho do Gráfico Metrificado */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDD6BC] bg-[#211C0D] px-5 py-4 text-[#F8F5E3]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5E7EB] bg-[#111827] px-5 py-4 text-white">
         <div>
           <span className="tabular-nums-mono text-xs font-semibold text-[#F1B014]">
             Expediente {empresa.horarioAbertura}–{empresa.horarioFechamento} · 1º Turno 08h–14h · 2º
             Turno 14h–20h
           </span>
-          <h2 className="font-editorial mt-1 text-2xl uppercase tracking-wide text-[#F8F5E3]">
+          <h2 className="font-editorial mt-1 text-2xl uppercase tracking-wide text-white">
             Gráfico Metrificado de Horários Disponíveis por Funcionário
           </h2>
           <p className="mt-0.5 text-xs text-[#C8C1AA]">
@@ -269,7 +269,7 @@ export function DisponibilidadeProfissionaisChart({
                 e.target.value === 'padrao' ? 'padrao' : Number(e.target.value),
               )
             }
-            className="rounded-lg border border-[#493F20] bg-[#181409] px-3 py-2 text-xs font-semibold text-[#F8F5E3] outline-none focus:border-[#F1B014]"
+            className="rounded-lg border border-[#493F20] bg-[#181409] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-[#F1B014]"
           >
             <option value="padrao">Atendimento padrão (60 min)</option>
             {servicos.map((srv) => (
@@ -283,44 +283,44 @@ export function DisponibilidadeProfissionaisChart({
 
       {carregando && !disponibilidade ? (
         <div className="p-6">
-          <div className="h-72 animate-pulse rounded-xl bg-[#F4F0DC]" />
+          <div className="h-72 animate-pulse rounded-xl bg-[#F3F4F6]" />
         </div>
       ) : !disponibilidade ? (
-        <div className="p-8 text-center text-sm text-[#605C4E]">
+        <div className="p-8 text-center text-sm text-[#6B7280]">
           Não foi possível carregar os dados de disponibilidade para esta data.
         </div>
       ) : disponibilidade.fechado ? (
-        <div className="m-5 rounded-xl border border-dashed border-[#D4CCB0] bg-[#FEF6DC]/70 p-8 text-center">
-          <Clock className="mx-auto h-8 w-8 text-[#B47D00]" />
-          <p className="mt-2 text-sm font-bold text-[#211C0D]">
+        <div className="m-5 rounded-xl border border-dashed border-[#E5E7EB] bg-[#F3F4F6]/70 p-8 text-center">
+          <Clock className="mx-auto h-8 w-8 text-[#6B7280]" />
+          <p className="mt-2 text-sm font-bold text-[#111827]">
             {disponibilidade.mensagem || 'A barbearia não funciona nesta data.'}
           </p>
-          <p className="mt-1 text-xs text-[#605C4E]">
+          <p className="mt-1 text-xs text-[#6B7280]">
             Selecione outro dia na barra acima para visualizar os horários disponíveis da equipe.
           </p>
         </div>
       ) : !analise || analise.metricas.length === 0 ? (
-        <div className="m-5 rounded-xl border border-dashed border-[#D4CCB0] bg-[#F8F5E3]/60 p-8 text-center">
-          <Sparkles className="mx-auto h-8 w-8 text-[#B47D00]" />
-          <p className="mt-2 text-sm font-semibold text-[#211C0D]">
+        <div className="m-5 rounded-xl border border-dashed border-[#E5E7EB] bg-[#F8FAFC]/60 p-8 text-center">
+          <Sparkles className="mx-auto h-8 w-8 text-[#6B7280]" />
+          <p className="mt-2 text-sm font-semibold text-[#111827]">
             Nenhum profissional ativo encontrado nesta unidade
           </p>
         </div>
       ) : (
         <div className="space-y-6 p-5 sm:p-6">
           {/* Legenda Global do Gráfico */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E6DFC5] bg-[#FAF8EC] px-4 py-2.5 text-xs">
-            <div className="flex flex-wrap items-center gap-4 font-medium text-[#211C0D]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E6DFC5] bg-[#F9FAFB] px-4 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center gap-4 font-medium text-[#111827]">
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-xs bg-[#1E5B3A]" />
+                <span className="h-3 w-3 rounded-xs bg-[#047857]" />
                 Disponível para atendimento
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-xs bg-[#211C0D]" />
+                <span className="h-3 w-3 rounded-xs bg-[#111827]" />
                 Ocupado (agendado / concluído)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-xs bg-[#9B2C2C]" />
+                <span className="h-3 w-3 rounded-xs bg-[#BE123C]" />
                 Imprevisto / Ausência
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -329,7 +329,7 @@ export function DisponibilidadeProfissionaisChart({
               </span>
             </div>
             {ehHoje ? (
-              <span className="text-[11px] font-medium text-[#605C4E]">
+              <span className="text-[11px] font-medium text-[#6B7280]">
                 * Horários anteriores ao momento atual aparecem como encerrados.
               </span>
             ) : null}
@@ -337,12 +337,12 @@ export function DisponibilidadeProfissionaisChart({
 
           {/* GRID 1: Gráfico SVG Metrificado (Colunas Agrupadas por Funcionário) + Régua 0%-100% */}
           <div className="grid gap-5 lg:grid-cols-12">
-            <div className="rounded-xl border border-[#DDD6BC] bg-white p-4 lg:col-span-5">
+            <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 lg:col-span-5">
               <div className="mb-3">
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#211C0D]">
+                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#111827]">
                   Comparativo por Funcionário (Horários no Turno)
                 </h3>
-                <p className="text-[11px] text-[#605C4E]">
+                <p className="text-[11px] text-[#6B7280]">
                   Eixo vertical em quantidade de horários ({analise.duracaoJanela} min cada)
                 </p>
               </div>
@@ -377,7 +377,7 @@ export function DisponibilidadeProfissionaisChart({
                               y1={y}
                               x2={svgW - padRight}
                               y2={y}
-                              stroke={tick === 0 ? '#211C0D' : '#E7E0C8'}
+                              stroke={tick === 0 ? '#111827' : '#E7E0C8'}
                               strokeWidth={tick === 0 ? 1.4 : 1}
                               strokeDasharray={tick === 0 ? undefined : '4 3'}
                             />
@@ -385,7 +385,7 @@ export function DisponibilidadeProfissionaisChart({
                               x={padLeft - 8}
                               y={y + 4}
                               textAnchor="end"
-                              fill="#605C4E"
+                              fill="#6B7280"
                               fontSize="10.5"
                               fontFamily="JetBrains Mono, monospace"
                               fontWeight={600}
@@ -401,7 +401,7 @@ export function DisponibilidadeProfissionaisChart({
                         y1={padTop}
                         x2={padLeft}
                         y2={padTop + areaH}
-                        stroke="#C8C0A2"
+                        stroke="#E5E7EB"
                         strokeWidth={1}
                       />
 
@@ -434,7 +434,7 @@ export function DisponibilidadeProfissionaisChart({
                                 width={colSlotW * 0.86}
                                 height={areaH}
                                 rx={6}
-                                fill="#FEF6DC"
+                                fill="#F3F4F6"
                                 opacity={0.75}
                               />
                             ) : null}
@@ -444,14 +444,14 @@ export function DisponibilidadeProfissionaisChart({
                               y={m.disponiveisCount > 0 ? yDisp : padTop + areaH - 2}
                               width={singleBarW}
                               height={m.disponiveisCount > 0 ? Math.max(hDisp, 3) : 2}
-                              fill="#1E5B3A"
+                              fill="#047857"
                               rx={3}
                             />
                             <text
                               x={xDisp + singleBarW / 2}
                               y={Math.max(14, yDisp - 6)}
                               textAnchor="middle"
-                              fill="#1E5B3A"
+                              fill="#047857"
                               fontSize="10.5"
                               fontFamily="JetBrains Mono, monospace"
                               fontWeight={700}
@@ -466,10 +466,10 @@ export function DisponibilidadeProfissionaisChart({
                               height={totalIndisp > 0 ? Math.max(hIndisp, 3) : 2}
                               fill={
                                 m.imprevistosCount > 0 && m.ocupadosCount === 0
-                                  ? '#9B2C2C'
+                                  ? '#BE123C'
                                   : totalIndisp > 0
-                                    ? '#211C0D'
-                                    : '#D4CCB0'
+                                    ? '#111827'
+                                    : '#E5E7EB'
                               }
                               rx={3}
                             />
@@ -477,7 +477,7 @@ export function DisponibilidadeProfissionaisChart({
                               x={xIndisp + singleBarW / 2}
                               y={Math.max(14, yIndisp - 6)}
                               textAnchor="middle"
-                              fill="#605C4E"
+                              fill="#6B7280"
                               fontSize="10"
                               fontFamily="JetBrains Mono, monospace"
                               fontWeight={600}
@@ -489,7 +489,7 @@ export function DisponibilidadeProfissionaisChart({
                               x={cx}
                               y={padTop + areaH + 17}
                               textAnchor="middle"
-                              fill="#211C0D"
+                              fill="#111827"
                               fontSize="11"
                               fontWeight={700}
                             >
@@ -499,7 +499,7 @@ export function DisponibilidadeProfissionaisChart({
                               x={cx}
                               y={padTop + areaH + 31}
                               textAnchor="middle"
-                              fill="#1E5B3A"
+                              fill="#047857"
                               fontSize="10"
                               fontFamily="JetBrains Mono, monospace"
                               fontWeight={600}
@@ -526,29 +526,29 @@ export function DisponibilidadeProfissionaisChart({
             </div>
 
             {/* Barras Horizontais Metrificadas com Régua 0% - 100% do Turno */}
-            <div className="rounded-xl border border-[#DDD6BC] bg-white p-4 lg:col-span-7">
+            <div className="rounded-xl border border-[#E5E7EB] bg-white p-4 lg:col-span-7">
               <div className="mb-3">
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#211C0D]">
+                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#111827]">
                   Régua Percentual de Disponibilidade no Turno
                 </h3>
-                <p className="text-[11px] text-[#605C4E]">
+                <p className="text-[11px] text-[#6B7280]">
                   Distribuição exata das 6h do turno de cada barbeiro (livres, ocupados, imprevistos e
                   encerrados)
                 </p>
               </div>
 
               <div className="mb-2 hidden sm:grid sm:grid-cols-[205px_1fr_92px] sm:items-center sm:gap-3">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#605C4E]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
                   Funcionário / Turno
                 </span>
-                <div className="relative flex justify-between text-[10px] font-semibold text-[#605C4E] tabular-nums-mono">
+                <div className="relative flex justify-between text-[10px] font-semibold text-[#6B7280] tabular-nums-mono">
                   <span>0%</span>
                   <span>25%</span>
                   <span>50%</span>
                   <span>75%</span>
                   <span>100%</span>
                 </div>
-                <span className="text-right text-[10px] font-bold uppercase tracking-wider text-[#605C4E]">
+                <span className="text-right text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
                   Ação
                 </span>
               </div>
@@ -568,24 +568,24 @@ export function DisponibilidadeProfissionaisChart({
                       onMouseLeave={() => setProfissionalHoverId(null)}
                       className={`rounded-xl border p-3 transition ${
                         profissionalHoverId === m.profissionalId
-                          ? 'border-[#F1B014] bg-[#FEF6DC]/45'
+                          ? 'border-[#F1B014] bg-[#F3F4F6]/45'
                           : 'border-[#ECE6CE] bg-[#FCFBF6]'
                       }`}
                     >
                       <div className="grid gap-3 sm:grid-cols-[205px_1fr_92px] sm:items-center">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-bold text-[#211C0D]">{m.nome}</p>
-                          <p className="truncate text-[11px] font-medium text-[#8A5E00]">
+                          <p className="truncate text-sm font-bold text-[#111827]">{m.nome}</p>
+                          <p className="truncate text-[11px] font-medium text-[#374151]">
                             {m.turnoRotulo}
                           </p>
-                          <p className="tabular-nums-mono mt-0.5 text-[11px] font-semibold text-[#1E5B3A]">
+                          <p className="tabular-nums-mono mt-0.5 text-[11px] font-semibold text-[#047857]">
                             {m.disponiveisCount}/{m.totalJanelasTurno} livres ·{' '}
                             {formatarDuracaoLegivel(m.minutosDisponiveisReais)}
                           </p>
                         </div>
 
                         <div className="space-y-1.5">
-                          <div className="relative h-7 w-full overflow-hidden rounded-lg border border-[#D4CCB0] bg-[#EFEAD6]">
+                          <div className="relative h-7 w-full overflow-hidden rounded-lg border border-[#E5E7EB] bg-[#EFEAD6]">
                             <span className="pointer-events-none absolute inset-y-0 left-1/4 z-10 w-px bg-black/10" />
                             <span className="pointer-events-none absolute inset-y-0 left-1/2 z-10 w-px bg-black/15" />
                             <span className="pointer-events-none absolute inset-y-0 left-3/4 z-10 w-px bg-black/10" />
@@ -594,7 +594,7 @@ export function DisponibilidadeProfissionaisChart({
                               {pctDisp > 0 ? (
                                 <div
                                   style={{ width: `${pctDisp}%` }}
-                                  className="flex h-full items-center justify-center bg-[#1E5B3A] px-1 text-[11px] font-bold text-white tabular-nums-mono transition-all"
+                                  className="flex h-full items-center justify-center bg-[#047857] px-1 text-[11px] font-bold text-white tabular-nums-mono transition-all"
                                   title={`${m.disponiveisCount} disponíveis (${Math.round(pctDisp)}%)`}
                                 >
                                   {pctDisp >= 12 ? `${Math.round(pctDisp)}%` : ''}
@@ -604,7 +604,7 @@ export function DisponibilidadeProfissionaisChart({
                               {pctOcup > 0 ? (
                                 <div
                                   style={{ width: `${pctOcup}%` }}
-                                  className="flex h-full items-center justify-center bg-[#211C0D] px-1 text-[11px] font-bold text-[#F1B014] tabular-nums-mono transition-all"
+                                  className="flex h-full items-center justify-center bg-[#111827] px-1 text-[11px] font-bold text-[#F1B014] tabular-nums-mono transition-all"
                                   title={`${m.ocupadosCount} ocupados`}
                                 >
                                   {pctOcup >= 12 ? `${m.ocupadosCount}` : ''}
@@ -614,7 +614,7 @@ export function DisponibilidadeProfissionaisChart({
                               {pctImprev > 0 ? (
                                 <div
                                   style={{ width: `${pctImprev}%` }}
-                                  className="flex h-full items-center justify-center bg-[#9B2C2C] px-1 text-[10px] font-bold text-white tabular-nums-mono transition-all"
+                                  className="flex h-full items-center justify-center bg-[#BE123C] px-1 text-[10px] font-bold text-white tabular-nums-mono transition-all"
                                   title={`${m.imprevistosCount} bloqueado(s) por imprevisto`}
                                 >
                                   {pctImprev >= 14 ? `${m.imprevistosCount}` : ''}
@@ -624,27 +624,27 @@ export function DisponibilidadeProfissionaisChart({
                               {pctEnc > 0 ? (
                                 <div
                                   style={{ width: `${pctEnc}%` }}
-                                  className="flex h-full items-center justify-center bg-[#E3DCC3] px-1 text-[10px] font-semibold text-[#605C4E] tabular-nums-mono transition-all"
+                                  className="flex h-full items-center justify-center bg-[#E3DCC3] px-1 text-[10px] font-semibold text-[#6B7280] tabular-nums-mono transition-all"
                                   title={`${m.encerradosCount} já encerrados`}
                                 />
                               ) : null}
                             </div>
                           </div>
 
-                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#605C4E]">
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6B7280]">
                             <span className="tabular-nums-mono">
-                              <strong className="text-[#1E5B3A]">{m.disponiveisCount}</strong> disp.
-                              · <strong className="text-[#211C0D]">{m.ocupadosCount}</strong> ocup.
+                              <strong className="text-[#047857]">{m.disponiveisCount}</strong> disp.
+                              · <strong className="text-[#111827]">{m.ocupadosCount}</strong> ocup.
                               {m.imprevistosCount > 0 ? (
                                 <>
                                   {' '}
-                                  · <strong className="text-[#9B2C2C]">{m.imprevistosCount}</strong>{' '}
+                                  · <strong className="text-[#BE123C]">{m.imprevistosCount}</strong>{' '}
                                   imprev.
                                 </>
                               ) : null}
                             </span>
 
-                            <span className="tabular-nums-mono font-semibold text-[#8A5E00]">
+                            <span className="tabular-nums-mono font-semibold text-[#374151]">
                               {m.proximoHorario
                                 ? `Próx. livre: ${m.proximoHorario.horario}`
                                 : 'Sem horário livre'}
@@ -659,14 +659,14 @@ export function DisponibilidadeProfissionaisChart({
                               onClick={() =>
                                 onAgendarHorario(m.profissionalId, m.proximoHorario!.inicioIso)
                               }
-                              className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#211C0D] px-2.5 py-2 text-[11px] font-bold text-[#F1B014] transition hover:bg-[#352E15] sm:w-auto"
+                              className="inline-flex w-full items-center justify-center gap-1 rounded-lg bg-[#111827] px-2.5 py-2 text-[11px] font-bold text-[#F1B014] transition hover:bg-[#352E15] sm:w-auto"
                               title={`Agendar às ${m.proximoHorario.horario} com ${m.nome}`}
                             >
                               <CalendarPlus className="h-3.5 w-3.5" />
                               {m.proximoHorario.horario}
                             </button>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-lg border border-[#DDD6BC] bg-[#F8F5E3] px-2.5 py-2 text-[10px] font-semibold text-[#605C4E]">
+                            <span className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-2.5 py-2 text-[10px] font-semibold text-[#6B7280]">
                               <CheckCircle2 className="h-3 w-3" />
                               Cheio
                             </span>
@@ -681,19 +681,19 @@ export function DisponibilidadeProfissionaisChart({
           </div>
 
           {/* GRID 2: Mapa Metrificado Hora a Hora (08:00 às 19:00) */}
-          <div className="rounded-xl border border-[#DDD6BC] bg-white p-4">
+          <div className="rounded-xl border border-[#E5E7EB] bg-white p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#211C0D]">
+                <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[#111827]">
                   Mapa Metrificado Hora a Hora (08:00 às 20:00)
                 </h3>
-                <p className="text-[11px] text-[#605C4E]">
+                <p className="text-[11px] text-[#6B7280]">
                   Cada coluna mostra um horário de {analise.duracaoJanela} min dentro do respectivo
-                  turno. Clique em qualquer horário <strong className="text-[#1E5B3A]">verde</strong>{' '}
+                  turno. Clique em qualquer horário <strong className="text-[#047857]">verde</strong>{' '}
                   para agendar.
                 </p>
               </div>
-              <span className="tabular-nums-mono rounded-full border border-[#DDD6BC] bg-[#F8F5E3] px-2.5 py-1 text-[11px] font-semibold text-[#211C0D]">
+              <span className="tabular-nums-mono rounded-full border border-[#E5E7EB] bg-[#F8FAFC] px-2.5 py-1 text-[11px] font-semibold text-[#111827]">
                 {analise.minutosGlobais.length} horários no expediente
               </span>
             </div>
@@ -706,18 +706,18 @@ export function DisponibilidadeProfissionaisChart({
                 className="space-y-2"
               >
                 <div
-                  className="grid items-center gap-1 border-b border-[#DDD6BC] pb-2"
+                  className="grid items-center gap-1 border-b border-[#E5E7EB] pb-2"
                   style={{
                     gridTemplateColumns: `195px repeat(${analise.minutosGlobais.length}, minmax(40px, 1fr))`,
                   }}
                 >
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#605C4E]">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#6B7280]">
                     Profissional
                   </span>
                   {analise.minutosGlobais.map((min) => (
                     <span
                       key={min}
-                      className="tabular-nums-mono text-center text-[10px] font-bold text-[#211C0D]"
+                      className="tabular-nums-mono text-center text-[10px] font-bold text-[#111827]"
                     >
                       {formatarMinutosParaHorario(min)}
                     </span>
@@ -734,10 +734,10 @@ export function DisponibilidadeProfissionaisChart({
                   >
                     <div className="flex items-center justify-between gap-2 pr-2">
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-bold text-[#211C0D]">{m.nome}</p>
-                        <p className="text-[10px] text-[#605C4E]">{m.turnoCurto}</p>
+                        <p className="truncate text-xs font-bold text-[#111827]">{m.nome}</p>
+                        <p className="text-[10px] text-[#6B7280]">{m.turnoCurto}</p>
                       </div>
-                      <span className="tabular-nums-mono shrink-0 rounded bg-[#EFF7F1] px-1.5 py-0.5 text-[10px] font-bold text-[#1E5B3A]">
+                      <span className="tabular-nums-mono shrink-0 rounded bg-[#EFF7F1] px-1.5 py-0.5 text-[10px] font-bold text-[#047857]">
                         {m.disponiveisCount}
                       </span>
                     </div>
@@ -748,7 +748,7 @@ export function DisponibilidadeProfissionaisChart({
                           <div
                             key={slot.horario}
                             title={`Fora do turno de ${m.nome} (${m.turnoRotulo})`}
-                            className="flex h-8 items-center justify-center rounded border border-dashed border-[#ECE6CE] bg-[#FAF8EC]/60 text-[10px] text-[#C8C0A2]"
+                            className="flex h-8 items-center justify-center rounded border border-dashed border-[#ECE6CE] bg-[#F9FAFB]/60 text-[10px] text-[#E5E7EB]"
                           >
                             ·
                           </div>
@@ -763,7 +763,7 @@ export function DisponibilidadeProfissionaisChart({
                             disabled={!empresa.ativa}
                             onClick={() => onAgendarHorario(m.profissionalId, slot.inicioIso)}
                             title={`Disponível: ${slot.horario} com ${m.nome} — clique para agendar`}
-                            className="tabular-nums-mono flex h-8 items-center justify-center rounded border border-[#96C7A8] bg-[#1E5B3A] text-[10px] font-bold text-white transition hover:border-[#211C0D] hover:bg-[#F1B014] hover:text-[#211C0D] disabled:opacity-50"
+                            className="tabular-nums-mono flex h-8 items-center justify-center rounded border border-[#96C7A8] bg-[#047857] text-[10px] font-bold text-white transition hover:border-[#111827] hover:bg-[#F1B014] hover:text-[#111827] disabled:opacity-50"
                           >
                             {slot.horario.slice(0, 5)}
                           </button>
@@ -775,7 +775,7 @@ export function DisponibilidadeProfissionaisChart({
                           <div
                             key={slot.horario}
                             title={`Imprevisto às ${slot.horario}: ${slot.motivoImprevisto}`}
-                            className="flex h-8 items-center justify-center rounded border border-[#EAB8B0] bg-[#9B2C2C] text-[10px] font-bold text-white"
+                            className="flex h-8 items-center justify-center rounded border border-[#FECDD3] bg-[#BE123C] text-[10px] font-bold text-white"
                           >
                             Imp.
                           </div>
@@ -787,7 +787,7 @@ export function DisponibilidadeProfissionaisChart({
                           <div
                             key={slot.horario}
                             title={`Ocupado às ${slot.horario}${slot.clienteNome ? ` (${slot.clienteNome})` : ''}`}
-                            className="tabular-nums-mono flex h-8 items-center justify-center rounded border border-[#211C0D] bg-[#211C0D] text-[10px] font-semibold text-[#F1B014]/90"
+                            className="tabular-nums-mono flex h-8 items-center justify-center rounded border border-[#111827] bg-[#111827] text-[10px] font-semibold text-[#F1B014]/90"
                           >
                             Ocup.
                           </div>
@@ -798,7 +798,7 @@ export function DisponibilidadeProfissionaisChart({
                         <div
                           key={slot.horario}
                           title={`Horário ${slot.horario} já encerrado`}
-                          className="tabular-nums-mono flex h-8 items-center justify-center rounded border border-[#DDD6BC] bg-[#EDE8D2] text-[10px] text-[#8A836E]"
+                          className="tabular-nums-mono flex h-8 items-center justify-center rounded border border-[#E5E7EB] bg-[#EDE8D2] text-[10px] text-[#8A836E]"
                         >
                           —
                         </div>

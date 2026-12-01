@@ -28,49 +28,49 @@ export function ConfirmModal({
 
   const confirmStyle =
     tone === 'danger'
-      ? 'bg-[#9B2C2C] text-white hover:bg-[#7F2222]'
+      ? 'bg-rose-600 text-white hover:bg-rose-700'
       : tone === 'warning'
-        ? 'bg-[#F1B014] text-[#211C0D] font-bold hover:bg-[#F5BE38]'
-        : 'bg-[#211C0D] text-[#F8F5E3] hover:bg-[#332C15]';
+        ? 'bg-[#111827] text-white hover:bg-[#1F2937]'
+        : 'bg-[#111827] text-white hover:bg-[#1F2937]';
 
   const iconStyle =
     tone === 'danger'
-      ? 'bg-[#FDF0EE] text-[#9B2C2C] border-[#EAB8B0]'
+      ? 'bg-rose-50 text-rose-600 border-rose-200'
       : tone === 'warning'
-        ? 'bg-[#FEF6DC] text-[#8A5E00] border-[#E6C775]'
-        : 'bg-[#F8F5E3] text-[#211C0D] border-[#D4CCB0]';
+        ? 'bg-amber-50 text-amber-600 border-amber-200'
+        : 'bg-[#F3F4F6] text-[#111827] border-[#E5E7EB]';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#211C0D]/65 p-4 backdrop-blur-[2px]">
-      <div className="w-full max-w-md rounded-xl border border-[#C8C0A2] bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-[#EAE4CE] px-5 py-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]">
+      <div className="w-full max-w-md rounded-xl border border-[#E5E7EB] bg-white shadow-2xl">
+        <div className="flex items-start justify-between gap-3 border-b border-[#F1F5F9] px-5 py-4">
           <div className="flex items-start gap-3">
             <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${iconStyle}`}>
-              <AlertTriangle className="h-4.5 w-4.5" strokeWidth={1.75} />
+              <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
             </div>
             <div>
-              <h3 className="text-base font-semibold text-[#211C0D]">{title}</h3>
+              <h3 className="text-base font-semibold text-[#111827]">{title}</h3>
             </div>
           </div>
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-md p-1 text-[#605C4E] hover:bg-[#F8F5E3] hover:text-[#211C0D]"
+            className="rounded-md p-1 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827]"
             aria-label="Fechar confirmação"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="px-5 py-4 text-sm leading-relaxed text-[#464134]">{description}</div>
+        <div className="px-5 py-4 text-sm leading-relaxed text-[#4B5563]">{description}</div>
 
-        <div className="flex items-center justify-end gap-2.5 border-t border-[#EAE4CE] bg-[#FAF8EC] px-5 py-3.5 rounded-b-xl">
+        <div className="flex items-center justify-end gap-2.5 rounded-b-xl border-t border-[#F1F5F9] bg-[#F9FAFB] px-5 py-3.5">
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg border border-[#C8C0A2] bg-white px-4 py-2 text-sm font-medium text-[#605C4E] transition hover:bg-[#F8F5E3] disabled:opacity-50"
+            className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#374151] transition hover:bg-[#F3F4F6] disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -78,7 +78,7 @@ export function ConfirmModal({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`rounded-lg px-4 py-2 text-sm font-semibold transition disabled:opacity-60 ${confirmStyle}`}
+            className={`rounded-lg px-4 py-2 text-sm font-medium transition disabled:opacity-60 ${confirmStyle}`}
           >
             {loading ? 'Processando...' : confirmLabel}
           </button>

@@ -17,7 +17,7 @@ import { ApiError, empresasApi, healthApi, subscribeApiHealth } from '../../lib/
 import { formatarNomeUnidade } from '../../lib/formatters';
 import type { Empresa } from '../../types/api';
 import { ApiErrorBanner } from '../ui/ApiErrorBanner';
-import { AtelierRule, BrandDivider, BrandLogo } from '../ui/BrandMark';
+import { BrandDivider, BrandLogo } from '../ui/BrandMark';
 
 export function AdminShell() {
   const { empresaId } = useParams();
@@ -109,14 +109,13 @@ export function AdminShell() {
 
   if (!isAdmin) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-4 py-10 text-[#211C0D]">
-        <div className="atelier-card w-full max-w-md overflow-hidden rounded-2xl border border-[#C8C0A2] bg-white shadow-2xl">
-          <div className="border-b border-[#383018] bg-[#211C0D] px-6 py-6 text-center text-[#F8F5E3]">
-            <AtelierRule />
-            <div className="mx-auto mt-3 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#F1B014]/35 bg-[#181408] p-2">
+      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-10 text-[#111827]">
+        <div className="atelier-card w-full max-w-md overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+          <div className="border-b border-[#1E242C] bg-[#0F1318] px-6 py-6 text-center text-white">
+            <div className="mx-auto flex h-20 w-24 items-center justify-center">
               <BrandLogo className="h-full w-full" />
             </div>
-            <h1 className="font-editorial mt-3 text-3xl uppercase tracking-wider text-[#F8F5E3]">
+            <h1 className="font-editorial mt-3 text-xl font-semibold text-white">
               Painel Administrativo
             </h1>
             <div className="mx-auto mt-2 max-w-xs">
@@ -126,29 +125,29 @@ export function AdminShell() {
 
           <form onSubmit={handleLoginAdmin} className="space-y-4 p-6">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#605C4E]">
+              <label className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[#6B7280]">
                 PIN do Administrador
               </label>
               <div className="relative">
-                <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#605C4E]" />
+                <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9CA3AF]" />
                 <input
                   type="password"
                   autoFocus
                   value={pinInput}
                   onChange={(e) => setPinInput(e.target.value)}
                   placeholder="Digite o PIN..."
-                  className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3]/55 py-2.5 pl-9 pr-3 text-sm text-[#211C0D] outline-none transition focus:border-[#F1B014] focus:bg-white"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] py-2.5 pl-9 pr-3 text-sm text-[#111827] outline-none transition focus:border-[#111827] focus:bg-white"
                 />
               </div>
-              <p className="mt-2 flex items-center gap-1.5 text-xs text-[#605C4E]">
-                <Lock className="h-3.5 w-3.5 text-[#B47D00]" />
+              <p className="mt-2 flex items-center gap-1.5 text-xs text-[#6B7280]">
+                <Lock className="h-3.5 w-3.5 text-[#9CA3AF]" />
                 PIN padrão de acesso:{' '}
-                <span className="tabular-nums-mono font-semibold text-[#211C0D]">1234</span>
+                <span className="tabular-nums-mono font-semibold text-[#111827]">1234</span>
               </p>
             </div>
 
             {erroPin ? (
-              <div className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3.5 py-2.5 text-xs font-medium text-[#9B2C2C]">
+              <div className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
                 {erroPin}
               </div>
             ) : null}
@@ -156,9 +155,9 @@ export function AdminShell() {
             <button
               type="submit"
               disabled={validandoPin}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#211C0D] px-4 py-2.5 text-sm font-semibold text-[#F8F5E3] transition hover:bg-[#322B14] disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1F2937] disabled:opacity-60"
             >
-              <ShieldCheck className="h-4 w-4 text-[#F1B014]" />
+              <ShieldCheck className="h-4 w-4 text-[#9CA3AF]" />
               {validandoPin ? 'Validando...' : 'Entrar no Painel Admin'}
             </button>
           </form>
@@ -201,34 +200,32 @@ export function AdminShell() {
   };
 
   const conteudoSidebar = (
-    <div className="flex h-full flex-col bg-[#211C0D] text-[#F8F5E3]">
-      <AtelierRule />
-
-      <div className="border-b border-[#383018] px-5 py-4">
+    <div className="flex h-full flex-col border-r border-[#1E242C] bg-[#0F1318] text-[#F9FAFB]">
+      <div className="border-b border-[#1E242C] px-5 py-5">
         <div className="flex flex-col items-center text-center">
-          <BrandLogo className="h-24 w-24 drop-shadow-[0_2px_10px_rgba(241,176,20,0.18)]" />
-          <div className="mt-2 w-full">
+          <BrandLogo className="h-18 w-22" />
+          <div className="mt-3 w-full">
             <BrandDivider label="PAINEL ADMINISTRATIVO" tone="dark" />
           </div>
         </div>
       </div>
 
       {/* Seletor da Unidade para Profissionais e Serviços */}
-      <div className="border-b border-[#383018] bg-[#1A160A] px-4 py-3.5">
+      <div className="border-b border-[#1E242C] px-4 py-3.5">
         <label
           htmlFor="seletor-unidade-admin"
-          className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B7B099]"
+          className="block text-[10px] font-medium uppercase tracking-[0.16em] text-[#6B7280]"
         >
           Unidade em gestão
         </label>
         {carregandoEmpresas ? (
-          <div className="mt-2 h-8 animate-pulse rounded bg-[#322B14]" />
+          <div className="mt-2 h-8 animate-pulse rounded-lg bg-[#1A2028]" />
         ) : empresas.length > 0 ? (
           <select
             id="seletor-unidade-admin"
             value={empIdAtiva}
             onChange={(e) => handleTrocarUnidadeGestao(Number(e.target.value))}
-            className="mt-2 w-full rounded-lg border border-[#473E22] bg-[#2B240F] px-2.5 py-2 text-xs font-semibold text-[#F8F5E3] outline-none focus:border-[#F1B014]"
+            className="mt-2 w-full rounded-lg border border-[#28303B] bg-[#161B22] px-2.5 py-2 text-xs font-medium text-white outline-none focus:border-[#4B5563]"
           >
             {empresas.map((emp) => (
               <option key={emp.id} value={emp.id}>
@@ -238,7 +235,7 @@ export function AdminShell() {
             ))}
           </select>
         ) : (
-          <p className="mt-1 text-xs text-[#F4A69E]">Nenhuma unidade cadastrada</p>
+          <p className="mt-1 text-xs text-rose-400">Nenhuma unidade cadastrada</p>
         )}
       </div>
 
@@ -251,30 +248,24 @@ export function AdminShell() {
               to={item.to}
               onClick={() => setMenuMobileAberto(false)}
               className={({ isActive }) =>
-                `group relative flex items-center gap-3 rounded-lg border px-3 py-2.5 transition ${
+                `group flex items-center gap-3 rounded-lg px-3 py-2.5 transition ${
                   isActive
-                    ? 'border-[#F1B014]/45 bg-[#2E2712] text-[#F8F5E3] shadow-inner'
-                    : 'border-transparent text-[#D6D0BA] hover:bg-[#2A2310] hover:text-[#F8F5E3]'
+                    ? 'bg-[#1E252E] text-white'
+                    : 'text-[#8B95A5] hover:bg-[#161B22] hover:text-[#E5E7EB]'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {isActive ? (
-                    <span
-                      className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r bg-[#F1B014]"
-                      aria-hidden="true"
-                    />
-                  ) : null}
                   <Icone
-                    className={`h-4.5 w-4.5 shrink-0 ${
-                      isActive ? 'text-[#F1B014]' : 'text-[#A39B83] group-hover:text-[#F1B014]'
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? 'text-white' : 'text-[#6B7280] group-hover:text-[#D1D5DB]'
                     }`}
-                    strokeWidth={1.7}
+                    strokeWidth={1.75}
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium leading-tight">{item.label}</p>
-                    <p className="mt-0.5 text-[11px] leading-tight text-[#A39B83]">
+                    <p className="text-[13px] font-medium leading-tight">{item.label}</p>
+                    <p className="mt-0.5 text-[11px] leading-tight text-[#6B7280]">
                       {item.sublabel}
                     </p>
                   </div>
@@ -285,13 +276,13 @@ export function AdminShell() {
         })}
       </nav>
 
-      <div className="border-t border-[#383018] p-3">
+      <div className="border-t border-[#1E242C] p-3">
         <button
           type="button"
           onClick={sairModoAdmin}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#473E22] bg-[#2B240F] px-3 py-2.5 text-xs font-bold text-[#F5C85B] transition hover:bg-[#372D12]"
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#28303B] bg-[#161B22] px-3 py-2 text-xs font-medium text-[#E5E7EB] transition hover:bg-[#1E252E] hover:text-white"
         >
-          <LogOut className="h-4 w-4 text-[#F1B014]" />
+          <LogOut className="h-3.5 w-3.5 text-[#8B95A5]" />
           Encerrar sessão Admin
         </button>
       </div>
@@ -299,7 +290,7 @@ export function AdminShell() {
   );
 
   return (
-    <div className="flex min-h-screen text-[#211C0D]">
+    <div className="flex min-h-screen bg-[#F8FAFC] text-[#111827]">
       <aside className="hidden w-64 shrink-0 lg:sticky lg:top-0 lg:block lg:h-screen">
         {conteudoSidebar}
       </aside>
@@ -307,14 +298,14 @@ export function AdminShell() {
       {menuMobileAberto ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/55"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setMenuMobileAberto(false)}
           />
           <div className="relative z-10 w-72 max-w-[85vw] shadow-2xl">
             <button
               type="button"
               onClick={() => setMenuMobileAberto(false)}
-              className="absolute right-3 top-4 rounded-md p-1.5 text-[#D6D0BA] hover:bg-[#322B14]"
+              className="absolute right-3 top-4 rounded-md p-1.5 text-[#8B95A5] hover:bg-[#1E252E] hover:text-white"
               aria-label="Fechar menu"
             >
               <X className="h-4 w-4" />
@@ -325,29 +316,29 @@ export function AdminShell() {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD6BC] bg-[#F8F5E3]/95 px-4 py-3 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] bg-white/95 px-4 py-3 backdrop-blur sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMenuMobileAberto(true)}
-              className="rounded-lg border border-[#C8C0A2] bg-[#FFFDF5] p-2 text-[#211C0D] lg:hidden"
+              className="rounded-lg border border-[#E5E7EB] bg-white p-2 text-[#111827] hover:bg-[#F9FAFB] lg:hidden"
               aria-label="Abrir menu lateral"
             >
-              <Menu className="h-4.5 w-4.5" />
+              <Menu className="h-4 w-4" />
             </button>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E6C775] bg-[#FEF6DC] px-2.5 py-0.5 text-xs font-bold text-[#6E4A00]">
-                  <Building2 className="h-3.5 w-3.5 text-[#9C6B00]" />
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-[#E5E7EB] bg-[#F3F4F6] px-2.5 py-0.5 text-xs font-medium text-[#111827]">
+                  <Building2 className="h-3.5 w-3.5 text-[#6B7280]" />
                   {empresaSelecionada
                     ? formatarNomeUnidade(empresaSelecionada)
                     : 'Carregando unidades...'}
                 </span>
               </div>
               {empresaSelecionada ? (
-                <p className="mt-0.5 truncate text-[11px] text-[#605C4E]">
+                <p className="mt-1 truncate text-[11px] text-[#6B7280]">
                   Expediente:{' '}
-                  <span className="tabular-nums-mono font-semibold text-[#211C0D]">
+                  <span className="tabular-nums-mono font-medium text-[#111827]">
                     {empresaSelecionada.horarioAbertura}–{empresaSelecionada.horarioFechamento}
                   </span>{' '}
                   · Turnos: 08h–14h e 14h–20h
@@ -358,13 +349,13 @@ export function AdminShell() {
 
           <div className="flex items-center gap-2.5">
             {!apiOnline ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EAB8B0] bg-[#FDF0EE] px-2.5 py-1 text-[11px] font-semibold text-[#9B2C2C]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#9B2C2C]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-[11px] font-medium text-rose-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-rose-600" />
                 Sem conexão com o servidor
               </span>
             ) : null}
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#E6C775] bg-[#FEF6DC] px-2.5 py-1 text-[11px] font-bold text-[#6E4A00]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#9C6B00]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-2.5 py-1 text-[11px] font-medium text-[#374151]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#6B7280]" />
               Área do Administrador
             </span>
           </div>
@@ -390,8 +381,8 @@ export function AdminShell() {
             />
           ) : carregandoEmpresas ? (
             <div className="space-y-4">
-              <div className="h-24 animate-pulse rounded-xl border border-[#DDD6BC] bg-white" />
-              <div className="h-80 animate-pulse rounded-xl border border-[#DDD6BC] bg-white" />
+              <div className="h-24 animate-pulse rounded-xl border border-[#E5E7EB] bg-white" />
+              <div className="h-80 animate-pulse rounded-xl border border-[#E5E7EB] bg-white" />
             </div>
           ) : null}
         </main>

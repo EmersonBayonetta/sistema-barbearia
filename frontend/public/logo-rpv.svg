@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210" fill="none">
+  <!-- R -->
+  <path
+    d="M34 22H70C81 22 88 29 88 41V61C88 70 83 76 75 79L89 108L76 116L61 82H50V109L34 116V22ZM50 37V67H66C70 67 72 64 72 59V45C72 40 70 37 66 37H50Z"
+    fill="#F1B014"
+  />
+  <!-- P -->
+  <path
+    d="M99 22H134C145 22 152 29 152 41V66C152 78 145 85 134 85H115V109L99 116V22ZM115 37V70H130C134 70 136 67 136 62V45C136 40 134 37 130 37H115Z"
+    fill="#F1B014"
+  />
+  <!-- V -->
+  <path
+    d="M161 22H178V90L185 95L192 90V22H208V98L185 116L161 98V22Z"
+    fill="#F1B014"
+  />
+
+  <!-- BARBEARIA SHOP -->
+  <text
+    x="120"
+    y="142"
+    text-anchor="middle"
+    fill="#F1B014"
+    font-family="'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
+    font-size="21"
+    font-weight="800"
+    letter-spacing="1.6"
+  >
+    BARBEARIA SHOP
+  </text>
+
+  <!-- Handlebar Mustache -->
+  <path
+    d="M120 154C112 154 106 161 97 164C88 167 82 162 84 156C85 153 89 153 90 156C91 159 87 160 87 160C82 159 79 153 84 148C89 143 97 147 94 154C100 153 107 146 115 146C118 146 119 148 120 149C121 148 122 146 125 146C133 146 140 153 146 154C143 147 151 143 156 148C161 153 158 159 153 160C153 160 149 159 150 156C151 153 155 153 156 156C158 162 152 167 143 164C134 161 128 154 120 154Z"
+    fill="#F1B014"
+  />
+
+  <!-- SINCE 2026 -->
+  <text
+    x="120"
+    y="192"
+    text-anchor="middle"
+    fill="#F1B014"
+    font-family="'Inter', system-ui, -apple-system, sans-serif"
+    font-size="13"
+    font-weight="700"
+    letter-spacing="2.8"
+  >
+    SINCE 2026
+  </text>
+</svg>

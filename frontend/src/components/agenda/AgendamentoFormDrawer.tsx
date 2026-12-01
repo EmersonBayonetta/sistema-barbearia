@@ -443,15 +443,15 @@ export function AgendamentoFormDrawer({
       subtitle={`Unidade ativa: ${formatarNomeUnidade(empresa)}`}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs text-[#605C4E]">
+          <div className="text-xs text-[#6B7280]">
             {resumoServicos.duracao > 0 ? (
               <span>
                 Valor único:{' '}
-                <strong className="tabular-nums-mono text-[#1E5B3A]">
+                <strong className="tabular-nums-mono text-[#047857]">
                   {formatarMoeda(resumoServicos.valor)}
                 </strong>{' '}
                 ·{' '}
-                <strong className="tabular-nums-mono text-[#211C0D]">
+                <strong className="tabular-nums-mono text-[#111827]">
                   {resumoServicos.duracao} min
                 </strong>
               </span>
@@ -464,7 +464,7 @@ export function AgendamentoFormDrawer({
               type="button"
               onClick={onClose}
               disabled={salvando}
-              className="rounded-lg border border-[#C8C0A2] bg-white px-4 py-2 text-sm font-medium text-[#3E3929] hover:bg-[#F4F0DC]"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#3E3929] hover:bg-[#F3F4F6]"
             >
               Cancelar
             </button>
@@ -472,7 +472,7 @@ export function AgendamentoFormDrawer({
               type="submit"
               form="form-agendamento-rapido"
               disabled={salvando || carregandoCatalogo}
-              className="rounded-lg bg-[#211C0D] px-5 py-2 text-sm font-semibold text-[#F8F5E3] transition hover:bg-[#332C15] disabled:opacity-60"
+              className="rounded-lg bg-[#111827] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1F2937] disabled:opacity-60"
             >
               {salvando
                 ? 'Salvando...'
@@ -486,23 +486,23 @@ export function AgendamentoFormDrawer({
     >
       <form id="form-agendamento-rapido" onSubmit={handleSubmit} className="space-y-6">
         {erroSubmit ? (
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#EAB8B0] bg-[#FDF0EE] px-4 py-3 text-xs font-medium text-[#7F2222]">
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-4 py-3 text-xs font-medium text-[#9F1239]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{erroSubmit}</span>
           </div>
         ) : null}
 
         {/* 1. CLIENTE: Input de busca estilo autocomplete + Cadastro inline com Sobrenome obrigatório */}
-        <section className="rounded-xl border border-[#DDD6BC] bg-white p-4">
+        <section className="rounded-xl border border-[#E5E7EB] bg-white p-4">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#605C4E]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
               1. Cliente
             </h3>
             {!clienteSelecionado && !mostrarNovoCliente ? (
               <button
                 type="button"
                 onClick={abrirCadastroRapidoCliente}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-[#B47D00] hover:text-[#7C4C13]"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#6B7280] hover:text-[#7C4C13]"
               >
                 <UserPlus className="h-3.5 w-3.5" />
                 Novo cliente
@@ -532,15 +532,15 @@ export function AgendamentoFormDrawer({
               </button>
             </div>
           ) : mostrarNovoCliente ? (
-            <div className="mt-3 space-y-3 rounded-lg border border-[#E6C775] bg-[#FDF9F1] p-3.5">
+            <div className="mt-3 space-y-3 rounded-lg border border-[#E5E7EB] bg-[#FDF9F1] p-3.5">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-semibold text-[#6E4A00]">
+                <p className="text-xs font-semibold text-[#374151]">
                   Cadastro rápido sem sair do agendamento
                 </p>
                 <button
                   type="button"
                   onClick={() => setMostrarNovoCliente(false)}
-                  className="rounded p-1 text-[#605C4E] hover:bg-white"
+                  className="rounded p-1 text-[#6B7280] hover:bg-white"
                   aria-label="Voltar para busca"
                 >
                   <X className="h-3.5 w-3.5" />
@@ -549,7 +549,7 @@ export function AgendamentoFormDrawer({
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-[11px] font-semibold text-[#605C4E]">
+                  <label className="mb-1 block text-[11px] font-semibold text-[#6B7280]">
                     Nome *
                   </label>
                   <input
@@ -558,11 +558,11 @@ export function AgendamentoFormDrawer({
                     value={novoClienteNome}
                     onChange={(e) => setNovoClienteNome(e.target.value)}
                     placeholder="Ex: João"
-                    className="w-full rounded-lg border border-[#C8C0A2] bg-white px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                    className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-semibold text-[#605C4E]">
+                  <label className="mb-1 block text-[11px] font-semibold text-[#6B7280]">
                     Sobrenome *
                   </label>
                   <input
@@ -571,14 +571,14 @@ export function AgendamentoFormDrawer({
                     value={novoClienteSobrenome}
                     onChange={(e) => setNovoClienteSobrenome(e.target.value)}
                     placeholder="Ex: Silva"
-                    className="w-full rounded-lg border border-[#C8C0A2] bg-white px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                    className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-[11px] font-semibold text-[#605C4E]">
+                  <label className="mb-1 block text-[11px] font-semibold text-[#6B7280]">
                     Telefone / WhatsApp *
                   </label>
                   <input
@@ -587,11 +587,11 @@ export function AgendamentoFormDrawer({
                     value={novoClienteTelefone}
                     onChange={(e) => setNovoClienteTelefone(e.target.value)}
                     placeholder="(31) 99999-8888"
-                    className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-white px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                    className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-[11px] font-semibold text-[#605C4E]">
+                  <label className="mb-1 block text-[11px] font-semibold text-[#6B7280]">
                     Observação (opcional)
                   </label>
                   <input
@@ -599,13 +599,13 @@ export function AgendamentoFormDrawer({
                     value={novoClienteObs}
                     onChange={(e) => setNovoClienteObs(e.target.value)}
                     placeholder="Ex: Prefere máquina 2"
-                    className="w-full rounded-lg border border-[#C8C0A2] bg-white px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                    className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
                   />
                 </div>
               </div>
 
               {erroNovoCliente ? (
-                <div className="space-y-2 rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] p-2.5 text-xs text-[#7F2222]">
+                <div className="space-y-2 rounded-lg border border-[#FECDD3] bg-[#FFF1F2] p-2.5 text-xs text-[#9F1239]">
                   <p className="font-medium">{erroNovoCliente}</p>
                   {clienteConflitoTelefone ? (
                     <button
@@ -627,7 +627,7 @@ export function AgendamentoFormDrawer({
                 <button
                   type="button"
                   onClick={() => setMostrarNovoCliente(false)}
-                  className="rounded-lg border border-[#C8C0A2] bg-white px-3 py-1.5 text-xs font-medium text-[#605C4E]"
+                  className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#6B7280]"
                 >
                   Voltar
                 </button>
@@ -635,7 +635,7 @@ export function AgendamentoFormDrawer({
                   type="button"
                   onClick={handleCriarClienteRapido}
                   disabled={salvandoCliente}
-                  className="rounded-lg bg-[#F1B014] px-3.5 py-1.5 text-xs font-bold text-[#211C0D] hover:bg-[#F5BE38] disabled:opacity-60"
+                  className="rounded-lg bg-[#F1B014] px-3.5 py-1.5 text-xs font-bold text-[#111827] hover:bg-[#F5BE38] disabled:opacity-60"
                 >
                   {salvandoCliente ? 'Salvando...' : 'Salvar e selecionar'}
                 </button>
@@ -644,7 +644,7 @@ export function AgendamentoFormDrawer({
           ) : (
             <div className="relative mt-3">
               <div className="relative">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#605C4E]" />
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
                 <input
                   type="text"
                   value={buscaCliente}
@@ -653,7 +653,7 @@ export function AgendamentoFormDrawer({
                     if (buscaCliente.trim()) setSugestoesAbertas(true);
                   }}
                   placeholder="Digite o nome, sobrenome ou telefone do cliente..."
-                  className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] py-2.5 pl-9 pr-8 text-sm outline-none transition focus:border-[#B47D00] focus:bg-white"
+                  className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] py-2.5 pl-9 pr-8 text-sm outline-none transition focus:border-[#6B7280] focus:bg-white"
                   autoComplete="off"
                 />
                 {buscaCliente ? (
@@ -664,7 +664,7 @@ export function AgendamentoFormDrawer({
                       setClientesEncontrados([]);
                       setSugestoesAbertas(false);
                     }}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#605C4E] hover:bg-[#ECE6CE]"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-[#6B7280] hover:bg-[#ECE6CE]"
                     aria-label="Limpar busca de cliente"
                   >
                     <X className="h-3.5 w-3.5" />
@@ -673,18 +673,18 @@ export function AgendamentoFormDrawer({
               </div>
 
               {sugestoesAbertas && buscaCliente.trim() ? (
-                <div className="mt-1.5 max-h-48 divide-y divide-[#ECE6CE] overflow-y-auto rounded-lg border border-[#C8C0A2] bg-white shadow-lg">
+                <div className="mt-1.5 max-h-48 divide-y divide-[#ECE6CE] overflow-y-auto rounded-lg border border-[#E5E7EB] bg-white shadow-lg">
                   {buscandoClientes ? (
-                    <p className="px-3 py-3 text-xs text-[#605C4E]">Buscando clientes...</p>
+                    <p className="px-3 py-3 text-xs text-[#6B7280]">Buscando clientes...</p>
                   ) : clientesEncontrados.length === 0 ? (
                     <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-3">
-                      <span className="text-xs text-[#605C4E]">
+                      <span className="text-xs text-[#6B7280]">
                         Nenhum cliente encontrado para &ldquo;{buscaCliente}&rdquo;.
                       </span>
                       <button
                         type="button"
                         onClick={abrirCadastroRapidoCliente}
-                        className="inline-flex items-center gap-1 rounded-md bg-[#F1B014] px-2.5 py-1 text-xs font-bold text-[#211C0D] hover:bg-[#F5BE38]"
+                        className="inline-flex items-center gap-1 rounded-md bg-[#F1B014] px-2.5 py-1 text-xs font-bold text-[#111827] hover:bg-[#F5BE38]"
                       >
                         <UserPlus className="h-3.5 w-3.5" />
                         Cadastrar agora
@@ -702,25 +702,25 @@ export function AgendamentoFormDrawer({
                             setBuscaCliente(formatarNomeCliente(cli));
                             setSugestoesAbertas(false);
                           }}
-                          className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition hover:bg-[#FEF6DC]"
+                          className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition hover:bg-[#F3F4F6]"
                         >
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-[#211C0D]">
+                            <p className="truncate text-sm font-medium text-[#111827]">
                               {formatarNomeCliente(cli)}
                             </p>
-                            <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[#605C4E]">
+                            <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs text-[#6B7280]">
                               <span className="tabular-nums-mono inline-flex items-center gap-1">
                                 <Phone className="h-3 w-3" />
                                 {formatarTelefone(cli.telefone)}
                               </span>
                               {ultimo ? (
-                                <span className="tabular-nums-mono text-[11px] text-[#6E4A00]">
+                                <span className="tabular-nums-mono text-[11px] text-[#374151]">
                                   Último: {formatarDataHoraCurta(ultimo.inicio)}
                                 </span>
                               ) : null}
                             </div>
                           </div>
-                          <span className="shrink-0 text-[11px] font-semibold text-[#B47D00]">
+                          <span className="shrink-0 text-[11px] font-semibold text-[#6B7280]">
                             Selecionar
                           </span>
                         </button>
@@ -734,13 +734,13 @@ export function AgendamentoFormDrawer({
         </section>
 
         {/* 2. SERVIÇOS (Seleção única por atendimento — 1h e valor único) */}
-        <section className="rounded-xl border border-[#DDD6BC] bg-white p-4">
+        <section className="rounded-xl border border-[#E5E7EB] bg-white p-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#605C4E]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
               2. Serviço / Combo
             </h3>
             {resumoServicos.duracao > 0 ? (
-              <span className="tabular-nums-mono inline-flex items-center gap-1 text-xs font-semibold text-[#6E4A00]">
+              <span className="tabular-nums-mono inline-flex items-center gap-1 text-xs font-semibold text-[#374151]">
                 <Clock className="h-3.5 w-3.5" />
                 {resumoServicos.duracao} min · {formatarMoeda(resumoServicos.valor)}
               </span>
@@ -748,7 +748,7 @@ export function AgendamentoFormDrawer({
           </div>
 
           {servicos.length === 0 ? (
-            <p className="mt-3 text-xs text-[#605C4E]">
+            <p className="mt-3 text-xs text-[#6B7280]">
               Nenhum serviço ativo cadastrado nesta unidade.
             </p>
           ) : (
@@ -762,23 +762,23 @@ export function AgendamentoFormDrawer({
                     onClick={() => selecionarServicoUnico(srv.id)}
                     className={`flex items-start justify-between gap-2 rounded-lg border px-3 py-2.5 text-left transition ${
                       marcado
-                        ? 'border-[#B47D00] bg-[#FEF6DC] ring-1 ring-[#B47D00]/30'
-                        : 'border-[#DDD6BC] bg-[#F8F5E3] hover:border-[#C8C0A2] hover:bg-white'
+                        ? 'border-[#6B7280] bg-[#F3F4F6] ring-1 ring-[#6B7280]/30'
+                        : 'border-[#E5E7EB] bg-[#F8FAFC] hover:border-[#E5E7EB] hover:bg-white'
                     }`}
                   >
                     <div className="min-w-0">
-                      <p className="flex items-center gap-1.5 text-sm font-semibold text-[#211C0D]">
-                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B47D00]" />
+                      <p className="flex items-center gap-1.5 text-sm font-semibold text-[#111827]">
+                        <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" />
                         <span className="truncate">{srv.nome}</span>
                       </p>
-                      <p className="tabular-nums-mono mt-0.5 text-xs text-[#605C4E]">
+                      <p className="tabular-nums-mono mt-0.5 text-xs text-[#6B7280]">
                         {srv.duracaoMinutos} min · {formatarMoeda(srv.preco)}
                       </p>
                     </div>
                     <span
                       className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full border ${
                         marcado
-                          ? 'border-[#211C0D] bg-[#211C0D] text-[#F1B014]'
+                          ? 'border-[#111827] bg-[#111827] text-[#F1B014]'
                           : 'border-[#C9BFB2] bg-white'
                       }`}
                     >
@@ -792,14 +792,14 @@ export function AgendamentoFormDrawer({
         </section>
 
         {/* 3. PROFISSIONAL, DATA E HORÁRIO LIVRE */}
-        <section className="space-y-4 rounded-xl border border-[#DDD6BC] bg-white p-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[#605C4E]">
+        <section className="space-y-4 rounded-xl border border-[#E5E7EB] bg-white p-4">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-[#6B7280]">
             3. Profissional e Horário Disponível
           </h3>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#605C4E]">
+              <label className="mb-1 block text-[11px] font-semibold text-[#6B7280]">
                 Barbeiro *
               </label>
               <select
@@ -810,7 +810,7 @@ export function AgendamentoFormDrawer({
                   setInicioIso('');
                   setAvisoHorarioIndisponivel(null);
                 }}
-                className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               >
                 <option value="">Selecione...</option>
                 {profissionais.map((p) => (
@@ -822,7 +822,7 @@ export function AgendamentoFormDrawer({
             </div>
 
             <div>
-              <label className="mb-1 block text-[11px] font-semibold text-[#605C4E]">
+              <label className="mb-1 block text-[11px] font-semibold text-[#6B7280]">
                 Data *
               </label>
               <input
@@ -833,14 +833,14 @@ export function AgendamentoFormDrawer({
                   setInicioIso('');
                   setAvisoHorarioIndisponivel(null);
                 }}
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
           </div>
 
           {infoProfissionalDisponibilidade &&
           infoProfissionalDisponibilidade.bloqueios.length > 0 ? (
-            <div className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3 py-2 text-xs text-[#7F2222]">
+            <div className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs text-[#9F1239]">
               <p className="flex items-center gap-1.5 font-semibold">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 Imprevisto / saída registrada nesta data:
@@ -860,14 +860,14 @@ export function AgendamentoFormDrawer({
 
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-[#605C4E]">
+              <span className="text-[11px] font-semibold text-[#6B7280]">
                 Horários livres{' '}
                 {infoProfissionalDisponibilidade
                   ? `(${infoProfissionalDisponibilidade.turnoInicio}–${infoProfissionalDisponibilidade.turnoFim})`
                   : ''}
               </span>
               {inicioIso ? (
-                <span className="tabular-nums-mono text-xs font-semibold text-[#1E5B3A]">
+                <span className="tabular-nums-mono text-xs font-semibold text-[#047857]">
                   Selecionado: {obterPartesBrasil(inicioIso).horaStr}
                 </span>
               ) : null}
@@ -880,15 +880,15 @@ export function AgendamentoFormDrawer({
             ) : null}
 
             {carregandoDisp ? (
-              <p className="text-xs text-[#605C4E]">Calculando disponibilidade...</p>
+              <p className="text-xs text-[#6B7280]">Calculando disponibilidade...</p>
             ) : disponibilidade?.fechado ? (
               <p className="rounded-lg border border-[#F0BD7A] bg-[#FEF3E2] px-3 py-2 text-xs text-[#9A4208]">
                 {disponibilidade.mensagem}
               </p>
             ) : typeof profissionalId !== 'number' ? (
-              <p className="text-xs text-[#605C4E]">Selecione um barbeiro acima.</p>
+              <p className="text-xs text-[#6B7280]">Selecione um barbeiro acima.</p>
             ) : horariosDoProfissional.length === 0 ? (
-              <p className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3 py-2 text-xs text-[#7F2222]">
+              <p className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs text-[#9F1239]">
                 Sem horários livres no turno deste profissional nesta data.
               </p>
             ) : (
@@ -905,8 +905,8 @@ export function AgendamentoFormDrawer({
                       }}
                       className={`tabular-nums-mono rounded-md border px-2.5 py-1.5 text-xs font-semibold transition ${
                         ativo
-                          ? 'border-[#211C0D] bg-[#211C0D] text-[#F8F5E3]'
-                          : 'border-[#DDD5C8] bg-[#F8F5E3] text-[#3B342E] hover:border-[#B47D00] hover:bg-[#FEF6DC]'
+                          ? 'border-[#111827] bg-[#111827] text-white'
+                          : 'border-[#DDD5C8] bg-[#F8FAFC] text-[#3B342E] hover:border-[#6B7280] hover:bg-[#F3F4F6]'
                       }`}
                     >
                       {slot.horario}
@@ -919,8 +919,8 @@ export function AgendamentoFormDrawer({
         </section>
 
         {/* 4. OBSERVAÇÕES */}
-        <section className="rounded-xl border border-[#DDD6BC] bg-white p-4">
-          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#605C4E]">
+        <section className="rounded-xl border border-[#E5E7EB] bg-white p-4">
+          <label className="mb-1.5 block text-xs font-bold uppercase tracking-wider text-[#6B7280]">
             Observações do agendamento (opcional)
           </label>
           <textarea
@@ -928,7 +928,7 @@ export function AgendamentoFormDrawer({
             value={observacoes}
             onChange={(e) => setObservacoes(e.target.value)}
             placeholder="Ex: Cliente pediu toalha quente; atenção na lateral..."
-            className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+            className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
           />
         </section>
       </form>

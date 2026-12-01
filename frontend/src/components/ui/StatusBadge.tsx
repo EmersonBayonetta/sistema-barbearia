@@ -6,23 +6,23 @@ const MAPA_ESTILOS: Record<
 > = {
   AGENDADO: {
     label: 'Agendado',
-    classes: 'border-[#E6C775] bg-[#FEF6DC] text-[#6E4A00]',
-    dot: 'bg-[#F1B014]',
+    classes: 'border-amber-200 bg-amber-50 text-amber-800',
+    dot: 'bg-amber-500',
   },
   CONCLUIDO: {
     label: 'Concluído',
-    classes: 'border-[#B3D5C0] bg-[#ECF5EE] text-[#1E5B3A]',
-    dot: 'bg-[#1E5B3A]',
+    classes: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+    dot: 'bg-emerald-600',
   },
   CANCELADO: {
     label: 'Cancelado',
-    classes: 'border-[#D4CCB0] bg-[#F4F0DC] text-[#605C4E]',
-    dot: 'bg-[#605C4E]',
+    classes: 'border-[#E5E7EB] bg-[#F3F4F6] text-[#6B7280]',
+    dot: 'bg-[#6B7280]',
   },
   FALTOU: {
     label: 'Faltou',
-    classes: 'border-[#EAB8B0] bg-[#FDF0EE] text-[#9B2C2C]',
-    dot: 'bg-[#9B2C2C]',
+    classes: 'border-rose-200 bg-rose-50 text-rose-700',
+    dot: 'bg-rose-600',
   },
 };
 
@@ -35,8 +35,8 @@ export function StatusBadge({
 }) {
   if (atrasado && status === 'AGENDADO') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B84B] bg-[#FEF2C7] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#7C4700]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#D97706]" />
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-900">
+        <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />
         Pendente atrasado
       </span>
     );
@@ -45,7 +45,7 @@ export function StatusBadge({
   const info = MAPA_ESTILOS[status];
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${info.classes}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${info.classes}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${info.dot}`} />
       {info.label}

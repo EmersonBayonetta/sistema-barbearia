@@ -126,21 +126,21 @@ export function EmpresaFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#211C0D]/60 p-4 backdrop-blur-[2px]">
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#C8C0A2] bg-white shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-[2px]">
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-[#E5E7EB] bg-white shadow-2xl">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#EAE3D8] bg-white px-6 py-4">
           <div>
-            <h2 className="text-lg font-semibold text-[#211C0D]">
+            <h2 className="text-lg font-semibold text-[#111827]">
               {empresaEdicao ? 'Editar Unidade / Barbearia' : 'Cadastrar Barbearia ou Filial'}
             </h2>
-            <p className="text-xs text-[#605C4E]">
+            <p className="text-xs text-[#6B7280]">
               Operação exclusiva do Administrador · Isolamento de dados mantido por unidade
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-[#605C4E] hover:bg-[#F4F0DC]"
+            className="rounded-md p-1.5 text-[#6B7280] hover:bg-[#F3F4F6]"
           >
             <X className="h-4 w-4" />
           </button>
@@ -148,7 +148,7 @@ export function EmpresaFormModal({
 
         <form onSubmit={handleSubmit} className="space-y-4 p-6">
           {erro ? (
-            <div className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3.5 py-2.5 text-xs font-medium text-[#7F2222]">
+            <div className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3.5 py-2.5 text-xs font-medium text-[#9F1239]">
               {erro}
             </div>
           ) : null}
@@ -164,7 +164,7 @@ export function EmpresaFormModal({
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 placeholder="Ex: Barbearia Dom Bigode"
-                className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
 
@@ -177,7 +177,7 @@ export function EmpresaFormModal({
                 value={apelidoUnidade}
                 onChange={(e) => setApelidoUnidade(e.target.value)}
                 placeholder="Ex: Matriz Savassi ou Filial Centro"
-                className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
 
@@ -191,7 +191,7 @@ export function EmpresaFormModal({
                 value={cnpj}
                 onChange={(e) => setCnpj(e.target.value)}
                 placeholder="12.345.678/0001-01"
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
 
@@ -204,7 +204,7 @@ export function EmpresaFormModal({
                 value={telefone}
                 onChange={(e) => setTelefone(e.target.value)}
                 placeholder="(31) 3222-1100"
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
           </div>
@@ -218,7 +218,7 @@ export function EmpresaFormModal({
                 value={matrizId}
                 onChange={(e) => setMatrizId(e.target.value)}
                 disabled={Boolean(empresaEdicao?.filiais && empresaEdicao.filiais.length > 0)}
-                className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white disabled:opacity-60"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white disabled:opacity-60"
               >
                 <option value="">Nenhuma (É Matriz ou Unidade Independente)</option>
                 {matrizesElegiveis.map((m) => (
@@ -239,7 +239,7 @@ export function EmpresaFormModal({
                 value={endereco}
                 onChange={(e) => setEndereco(e.target.value)}
                 placeholder="Rua, número e bairro"
-                className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
           </div>
@@ -254,7 +254,7 @@ export function EmpresaFormModal({
                 required
                 value={horarioAbertura}
                 onChange={(e) => setHorarioAbertura(e.target.value)}
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
               />
             </div>
             <div>
@@ -266,7 +266,7 @@ export function EmpresaFormModal({
                 required
                 value={horarioFechamento}
                 onChange={(e) => setHorarioFechamento(e.target.value)}
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
               />
             </div>
             <div>
@@ -276,7 +276,7 @@ export function EmpresaFormModal({
               <select
                 value={intervaloMinutos}
                 onChange={(e) => setIntervaloMinutos(Number(e.target.value))}
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
               >
                 <option value={15}>15 minutos</option>
                 <option value={20}>20 minutos</option>
@@ -300,8 +300,8 @@ export function EmpresaFormModal({
                     onClick={() => toggleDia(dia)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                       ativo
-                        ? 'border-[#211C0D] bg-[#211C0D] text-[#F8F5E3]'
-                        : 'border-[#C8C0A2] bg-[#F8F5E3] text-[#605C4E] hover:bg-[#ECE6CE]'
+                        ? 'border-[#111827] bg-[#111827] text-white'
+                        : 'border-[#E5E7EB] bg-[#F8FAFC] text-[#6B7280] hover:bg-[#ECE6CE]'
                     }`}
                   >
                     {NOMES_DIAS_SEMANA[dia]}
@@ -315,14 +315,14 @@ export function EmpresaFormModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#C8C0A2] bg-white px-4 py-2 text-sm font-medium text-[#3E3929] hover:bg-[#F8F5E3]"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#3E3929] hover:bg-[#F8FAFC]"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={salvando}
-              className="rounded-lg bg-[#211C0D] px-5 py-2 text-sm font-semibold text-[#F8F5E3] hover:bg-[#332C15] disabled:opacity-60"
+              className="rounded-lg bg-[#111827] px-5 py-2 text-sm font-semibold text-white hover:bg-[#1F2937] disabled:opacity-60"
             >
               {salvando ? 'Salvando...' : empresaEdicao ? 'Salvar alterações' : 'Cadastrar unidade'}
             </button>

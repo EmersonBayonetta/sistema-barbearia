@@ -190,20 +190,20 @@ export function ImprevistoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#211C0D]/60 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/60 p-4 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
-        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#C8C0A2] bg-white shadow-2xl"
+        className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#383018] bg-[#211C0D] px-5 py-4 text-[#F8F5E3]">
+        <div className="flex items-center justify-between border-b border-[#383018] bg-[#111827] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#F1B014]/50 bg-[#2C240E] text-[#F1B014]">
               <AlertTriangle className="h-4.5 w-4.5" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-[#F8F5E3]">
+              <h2 className="text-base font-bold text-white">
                 Registrar Imprevisto / Saída
               </h2>
               <p className="text-xs text-[#C5BEA6]">
@@ -214,7 +214,7 @@ export function ImprevistoModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 text-[#C5BEA6] hover:bg-[#322B14] hover:text-white"
+            className="rounded-md p-1.5 text-[#C5BEA6] hover:bg-[#1F2937] hover:text-white"
             aria-label="Fechar"
           >
             <X className="h-4 w-4" />
@@ -223,7 +223,7 @@ export function ImprevistoModal({
 
         <form onSubmit={handleSubmit} className="space-y-4 p-5">
           {erro ? (
-            <div className="rounded-lg border border-[#EAB8B0] bg-[#FDF0EE] px-3 py-2 text-xs font-medium text-[#7F2222]">
+            <div className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] px-3 py-2 text-xs font-medium text-[#9F1239]">
               {erro}
             </div>
           ) : null}
@@ -239,7 +239,7 @@ export function ImprevistoModal({
                 onChange={(e) =>
                   setProfissionalId(e.target.value ? Number(e.target.value) : '')
                 }
-                className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               >
                 <option value="">Selecione...</option>
                 {profissionais
@@ -261,7 +261,7 @@ export function ImprevistoModal({
                 required
                 value={dataStr}
                 onChange={(e) => setDataStr(e.target.value)}
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
               />
             </div>
           </div>
@@ -282,8 +282,8 @@ export function ImprevistoModal({
                   onClick={() => setModoPeriodo(op.id)}
                   className={`rounded-lg border px-2.5 py-1.5 font-semibold transition ${
                     modoPeriodo === op.id
-                      ? 'border-[#211C0D] bg-[#211C0D] text-[#F1B014]'
-                      : 'border-[#C8C0A2] bg-[#F8F5E3] text-[#605C4E] hover:text-[#211C0D]'
+                      ? 'border-[#111827] bg-[#111827] text-[#F1B014]'
+                      : 'border-[#E5E7EB] bg-[#F8FAFC] text-[#6B7280] hover:text-[#111827]'
                   }`}
                 >
                   {op.label}
@@ -305,7 +305,7 @@ export function ImprevistoModal({
                   setModoPeriodo('personalizado');
                   setHoraInicio(e.target.value);
                 }}
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
               />
             </div>
             <div>
@@ -320,7 +320,7 @@ export function ImprevistoModal({
                   setModoPeriodo('personalizado');
                   setHoraFim(e.target.value);
                 }}
-                className="tabular-nums-mono w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00]"
+                className="tabular-nums-mono w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280]"
               />
             </div>
           </div>
@@ -335,7 +335,7 @@ export function ImprevistoModal({
               value={motivo}
               onChange={(e) => setMotivo(e.target.value)}
               placeholder="Ex: Precisou sair por imprevisto pessoal"
-              className="w-full rounded-lg border border-[#C8C0A2] bg-[#F8F5E3] px-3 py-2 text-sm outline-none focus:border-[#B47D00] focus:bg-white"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm outline-none focus:border-[#6B7280] focus:bg-white"
             />
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {MOTIVOS_SUGERIDOS.map((sug) => (
@@ -343,7 +343,7 @@ export function ImprevistoModal({
                   key={sug}
                   type="button"
                   onClick={() => setMotivo(sug)}
-                  className="rounded-md border border-[#DDD6BC] bg-[#FAF8EC] px-2 py-0.5 text-[11px] text-[#605C4E] hover:border-[#F1B014] hover:text-[#211C0D]"
+                  className="rounded-md border border-[#E5E7EB] bg-[#F9FAFB] px-2 py-0.5 text-[11px] text-[#6B7280] hover:border-[#F1B014] hover:text-[#111827]"
                 >
                   {sug}
                 </button>
@@ -355,14 +355,14 @@ export function ImprevistoModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-[#C8C0A2] bg-white px-4 py-2 text-xs font-semibold text-[#3E3929]"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-xs font-semibold text-[#3E3929]"
             >
               Fechar
             </button>
             <button
               type="submit"
               disabled={salvando || !empresa.ativa}
-              className="rounded-lg bg-[#9B2C2C] px-4 py-2 text-xs font-bold text-white hover:bg-[#7F2222] disabled:opacity-60"
+              className="rounded-lg bg-[#BE123C] px-4 py-2 text-xs font-bold text-white hover:bg-[#9F1239] disabled:opacity-60"
             >
               {salvando ? 'Registrando...' : 'Bloquear horários'}
             </button>
@@ -370,14 +370,14 @@ export function ImprevistoModal({
         </form>
 
         {/* Bloqueios existentes na data */}
-        <div className="border-t border-[#ECE6CE] bg-[#FAF8EC] px-5 py-4">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#605C4E]">
+        <div className="border-t border-[#ECE6CE] bg-[#F9FAFB] px-5 py-4">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
             Ausências registradas em {formatarDataCurta(`${dataStr}T12:00:00`)}
           </p>
           {carregandoBloqueios ? (
-            <p className="mt-2 text-xs text-[#605C4E]">Carregando registros...</p>
+            <p className="mt-2 text-xs text-[#6B7280]">Carregando registros...</p>
           ) : bloqueiosAtivos.length === 0 ? (
-            <p className="mt-2 text-xs text-[#605C4E]">
+            <p className="mt-2 text-xs text-[#6B7280]">
               Nenhum imprevisto registrado para este filtro.
             </p>
           ) : (
@@ -385,21 +385,21 @@ export function ImprevistoModal({
               {bloqueiosAtivos.map((bl) => (
                 <div
                   key={bl.id}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-[#EAB8B0] bg-white px-3 py-2 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-[#FECDD3] bg-white px-3 py-2 text-xs"
                 >
                   <div className="min-w-0">
-                    <p className="font-bold text-[#211C0D]">
+                    <p className="font-bold text-[#111827]">
                       {bl.profissional?.nome ?? profissionalSelecionado?.nome} ·{' '}
-                      <span className="tabular-nums-mono text-[#9B2C2C]">
+                      <span className="tabular-nums-mono text-[#BE123C]">
                         {obterPartesBrasil(bl.inicio).horaStr}–{obterPartesBrasil(bl.fim).horaStr}
                       </span>
                     </p>
-                    <p className="truncate text-[#605C4E]">{bl.motivo}</p>
+                    <p className="truncate text-[#6B7280]">{bl.motivo}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleRemoverBloqueio(bl.id)}
-                    className="inline-flex items-center gap-1 rounded border border-[#C8C0A2] bg-[#F8F5E3] px-2 py-1 text-[11px] font-semibold text-[#211C0D] hover:bg-[#ECE6CE]"
+                    className="inline-flex items-center gap-1 rounded border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-1 text-[11px] font-semibold text-[#111827] hover:bg-[#ECE6CE]"
                     title="Cancelar bloqueio e liberar horários"
                   >
                     <Trash2 className="h-3 w-3" />
