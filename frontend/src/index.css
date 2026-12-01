@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -10,13 +10,10 @@
   html,
   body {
     font-family: var(--font-sans);
-    background-color: #f8f5e3;
-    background-image:
-      radial-gradient(rgba(96, 92, 78, 0.06) 1px, transparent 0),
-      radial-gradient(rgba(241, 176, 20, 0.045) 1px, transparent 0);
-    background-size: 24px 24px, 37px 37px;
-    background-position: 0 0, 12px 12px;
-    color: #211c0d;
+    background-color: #f8fafc;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   button:not(:disabled),
@@ -33,39 +30,40 @@
 
 .font-editorial {
   font-family: var(--font-display);
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 .atelier-card {
   box-shadow:
-    0 1px 2px rgba(33, 28, 13, 0.05),
-    0 10px 26px -16px rgba(33, 28, 13, 0.16);
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 12px -2px rgba(15, 23, 42, 0.04);
 }
 
-/* Hachura diagonal sutil em Walnut sobre Cosmic Latte para horários passados */
+/* Hachura diagonal sutil em Slate para horários passados */
 .bg-past-slot {
-  background-color: #f3efd8;
+  background-color: #f1f5f9;
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(96, 92, 78, 0.08),
-    rgba(96, 92, 78, 0.08) 4px,
+    rgba(100, 116, 139, 0.07),
+    rgba(100, 116, 139, 0.07) 4px,
     transparent 4px,
     transparent 10px
   );
 }
 
-/* Linha guia pontilhada clássica da carta de serviços */
+/* Linha guia pontilhada sutil da carta de serviços */
 .menu-leader {
   flex: 1 1 auto;
-  border-bottom: 1.5px dotted #c8c0a2;
+  border-bottom: 1px dotted #cbd5e1;
   margin: 0 10px 4px;
   min-width: 18px;
 }
 
-/* Scrollbar em Walnut Brown */
+/* Scrollbar minimalista */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -73,10 +71,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cdc5a8;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #605c4e;
+  background: #94a3b8;
 }

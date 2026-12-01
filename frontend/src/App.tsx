@@ -17,13 +17,15 @@ export function App() {
       <AdminProvider>
         <BrowserRouter>
           <Routes>
-            {/* Rotas do Atendente / Recepção */}
+            {/* Rotas principais do Sistema (4 Pontos Fixos do PDF) */}
             <Route path="/" element={<SelectEmpresaPage />} />
             <Route path="/empresa/:empresaId" element={<AppShell />}>
-              <Route index element={<Navigate to="agendamentos" replace />} />
+              <Route index element={<Navigate to="dashboard" replace />} />
+              <Route path="dashboard" element={<DashboardPage />} />
               <Route path="agendamentos" element={<AgendamentosPage />} />
               <Route path="clientes" element={<ClientesPage />} />
-              <Route path="dashboard" element={<DashboardPage />} />
+              <Route path="profissionais" element={<ProfissionaisPage />} />
+              <Route path="servicos" element={<ServicosPage />} />
             </Route>
 
             {/* Rotas exclusivas do Administrador */}

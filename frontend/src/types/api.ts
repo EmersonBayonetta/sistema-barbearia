@@ -165,9 +165,11 @@ export interface DashboardResponse {
   profissionaisAtivos: Profissional[];
   bloqueiosDia?: BloqueioProfissional[];
   atrasados: Agendamento[];
+  naoFinalizados: Agendamento[];
   agendamentosDia: Agendamento[];
   resumo: {
     atrasadosTotal: number;
+    naoFinalizadosTotal: number;
     pendentesDia: number;
     concluidosDia: number;
     faltasDia: number;

@@ -207,39 +207,49 @@ export class AgendamentosService {
     const { inicioUtc, fimUtc } = obterIntervaloDiaBrasil(dataAlvo);
     const agora = new Date();
 
-    const [atrasadosRaw, agendamentosDiaRaw, profissionaisAtivos, bloqueiosDia] = await Promise.all([
-      this.prisma.agendamento.findMany({
-        where: {
-          empresaId,
-          status: StatusAgendamento.AGENDADO,
-          fim: { lt: agora },
-        },
-        orderBy: { inicio: 'asc' },
-        include: INCLUDE_AGENDAMENTO_COMPLETO,
-      }),
-      this.prisma.agendamento.findMany({
-        where: {
-          empresaId,
-          inicio: { gte: inicioUtc, lte: fimUtc },
-        },
-        orderBy: { inicio: 'asc' },
-        include: INCLUDE_AGENDAMENTO_COMPLETO,
-      }),
-      this.prisma.profissional.findMany({
-        where: { empresaId, ativo: true },
-        orderBy: [{ turno: 'asc' }, { nome: 'asc' }],
-      }),
-      this.prisma.bloqueioProfissional.findMany({
-        where: {
-          empresaId,
-          inicio: { lt: fimUtc },
-          fim: { gt: inicioUtc },
-        },
-        orderBy: { inicio: 'asc' },
-      }),
-    ]);
+    const [atrasadosRaw, naoFinalizadosRaw, agendamentosDiaRaw, profissionaisAtivos, bloqueiosDia] =
+      await Promise.all([
+        this.prisma.agendamento.findMany({
+          where: {
+            empresaId,
+            status: StatusAgendamento.AGENDADO,
+            fim: { lt: agora },
+          },
+          orderBy: { inicio: 'asc' },
+          include: INCLUDE_AGENDAMENTO_COMPLETO,
+        }),
+        this.prisma.agendamento.findMany({
+          where: {
+            empresaId,
+            status: StatusAgendamento.AGENDADO,
+          },
+          orderBy: { inicio: 'asc' },
+          include: INCLUDE_AGENDAMENTO_COMPLETO,
+        }),
+        this.prisma.agendamento.findMany({
+          where: {
+            empresaId,
+            inicio: { gte: inicioUtc, lte: fimUtc },
+          },
+          orderBy: { inicio: 'asc' },
+          include: INCLUDE_AGENDAMENTO_COMPLETO,
+        }),
+        this.prisma.profissional.findMany({
+          where: { empresaId, ativo: true },
+          orderBy: [{ turno: 'asc' }, { nome: 'asc' }],
+        }),
+        this.prisma.bloqueioProfissional.findMany({
+          where: {
+            empresaId,
+            inicio: { lt: fimUtc },
+            fim: { gt: inicioUtc },
+          },
+          orderBy: { inicio: 'asc' },
+        }),
+      ]);
 
     const atrasados = atrasadosRaw.map((a) => this.formatarAgendamento(a, agora));
+    const naoFinalizados = naoFinalizadosRaw.map((a) => this.formatarAgendamento(a, agora));
     const agendamentosDia = agendamentosDiaRaw.map((a) => this.formatarAgendamento(a, agora));
 
     const pendentesDia = agendamentosDia.filter((a) => a.status === StatusAgendamento.AGENDADO);
@@ -253,9 +263,11 @@ export class AgendamentosService {
       profissionaisAtivos,
       bloqueiosDia,
       atrasados,
+      naoFinalizados,
       agendamentosDia,
       resumo: {
         atrasadosTotal: atrasados.length,
+        naoFinalizadosTotal: naoFinalizados.length,
         pendentesDia: pendentesDia.length,
         concluidosDia: concluidosDia.length,
         faltasDia: faltasDia.length,

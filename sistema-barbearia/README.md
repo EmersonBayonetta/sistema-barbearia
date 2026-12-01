@@ -2,7 +2,7 @@
 
 API REST multi-empresa para gestão de barbearias (**matrizes e filiais**), clientes, profissionais (turnos e bloqueios/imprevistos), serviços (com histórico de preços) e agendamentos.
 
-Consulte também o [README principal na raiz do projeto](../README.md) para instruções integradas com o front-end (`frontend/`) e fluxos das telas.
+Consulte também o [README principal na raiz do projeto](../README.md) para instruções integradas com o front-end (`frontend/`), decisões de produto e fluxos das telas.
 
 ---
 
@@ -18,7 +18,18 @@ Consulte também o [README principal na raiz do projeto](../README.md) para inst
 
 ## Setup Rápido
 
-### Com MySQL (Docker Compose ou Local)
+### Modo em memória (sem MySQL)
+
+Quando `USE_MEMORY_DB="true"` (ou `DATABASE_URL` não está definida), a API inicializa `InMemoryPrismaService` já populado por `src/prisma/seed-memory.ts`. Funciona diretamente em **Linux, macOS e Windows PowerShell**:
+
+```bash
+cp .env.example .env
+pnpm install
+pnpm run prisma:generate
+pnpm run start:dev:memory
+```
+
+### Modo completo com MySQL (Docker ou local)
 
 ```bash
 cp .env.example .env
@@ -29,24 +40,11 @@ docker compose up -d
 
 ```bash
 pnpm install
-pnpm prisma:generate
-pnpm exec prisma migrate deploy
-pnpm db:seed
+pnpm run prisma:generate
+pnpm exec prisma db push --config prisma7.config.ts
+pnpm run db:seed
 pnpm run start:dev
 ```
-
-### Modo em Memória (Sem Banco de Dados)
-
-Quando `USE_MEMORY_DB="true"` (ou `DATABASE_URL` não está definida), a API inicializa `InMemoryPrismaService` já populado por `src/prisma/seed-memory.ts`.
-
-- **Linux / macOS:**
-  ```bash
-  cp .env.example .env
-  pnpm install
-  pnpm prisma:generate
-  pnpm run start:dev:memory
-  ```
-- **Windows (PowerShell):** defina `USE_MEMORY_DB="true"` no `.env` (ou `$env:USE_MEMORY_DB="true"`) e execute `pnpm run start:dev`.
 
 ---
 
@@ -100,11 +98,11 @@ Rotas multi-tenant exigem o header **`x-empresa-id`**. Rotas protegidas pelo `Ad
 ### Profissionais (`/profissionais` — requer `x-empresa-id`)
 - `GET /profissionais?apenasAtivos=true` — Lista equipe com bloqueios futuros
 - `GET /profissionais/:id` — Detalha profissional e histórico de bloqueios
-- `POST /profissionais` *(ADM: `x-admin-pin`)* — Cadastra profissional e turno
-- `PATCH /profissionais/:id` *(ADM: `x-admin-pin`)* — Atualiza profissional
-- `DELETE /profissionais/:id` *(ADM: `x-admin-pin`)* — Soft delete (`ativo = false`, valida ausência de agendamentos futuros)
-- `GET /profissionais/:id/pre-inativacao` *(ADM: `x-admin-pin`)* — Lista agendamentos futuros em aberto e substitutos elegíveis
-- `POST /profissionais/:id/inativar` *(ADM: `x-admin-pin`)* — Inativa profissional realocando agendamentos futuros em transação
+- `POST /profissionais` — Cadastra profissional e turno
+- `PATCH /profissionais/:id` — Atualiza profissional
+- `DELETE /profissionais/:id` — Soft delete (`ativo = false`, valida ausência de agendamentos futuros)
+- `GET /profissionais/:id/pre-inativacao` — Lista agendamentos futuros em aberto e substitutos elegíveis
+- `POST /profissionais/:id/inativar` — Inativa profissional realocando agendamentos futuros em transação
 - `GET /profissionais/imprevistos?data=...&profissionalId=...` — Lista bloqueios de imprevisto
 - `POST /profissionais/:id/imprevistos` — Registra bloqueio (`inicio`, `fim`, `motivo`)
 - `DELETE /profissionais/imprevistos/:bloqueioId` — Remove bloqueio
@@ -113,12 +111,12 @@ Rotas multi-tenant exigem o header **`x-empresa-id`**. Rotas protegidas pelo `Ad
 - `GET /servicos?apenasAtivos=true` — Lista catálogo com histórico de preços
 - `GET /servicos/:id` — Detalha serviço
 - `GET /servicos/:id/historico-precos` — Lista histórico de reajustes de preço
-- `POST /servicos` *(ADM: `x-admin-pin`)* — Cria serviço e registra preço inicial
-- `PATCH /servicos/:id` *(ADM: `x-admin-pin`)* — Atualiza serviço (registra `HistoricoPrecoServico` se o preço mudar)
-- `DELETE /servicos/:id` *(ADM: `x-admin-pin`)* — Soft delete (`ativo = false`)
+- `POST /servicos` — Cria serviço e registra preço inicial
+- `PATCH /servicos/:id` — Atualiza serviço (registra `HistoricoPrecoServico` se o preço mudar)
+- `DELETE /servicos/:id` — Soft delete (`ativo = false`)
 
 ### Agendamentos (`/agendamentos` — requer `x-empresa-id`)
-- `GET /agendamentos/dashboard?data=YYYY-MM-DD` — Resumo financeiro/operacional, pendências atrasadas, agendamentos e bloqueios do dia
+- `GET /agendamentos/dashboard?data=YYYY-MM-DD` — Resumo financeiro/operacional, pendências atrasadas, lista completa de `naoFinalizados`, agendamentos e bloqueios do dia
 - `GET /agendamentos/disponibilidade?data=YYYY-MM-DD&servicoIds=1,2&duracaoMinutos=...&profissionalId=...&ignorarAgendamentoId=...` — Slots livres por profissional e turno
 - `GET /agendamentos?data=...&dataInicio=...&dataFim=...&status=...&apenasPendentes=true&profissionalId=...&clienteId=...&busca=...` — Listagem com filtros
 - `GET /agendamentos/:id` — Detalha agendamento

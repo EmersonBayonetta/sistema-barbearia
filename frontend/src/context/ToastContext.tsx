@@ -46,8 +46,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             toast.variant === 'success'
               ? 'border-[#B6DAC6] bg-[#F2FAF5] text-[#16462B]'
               : toast.variant === 'error'
-                ? 'border-[#EAB8B0] bg-[#FDF0EE] text-[#7F2222]'
-                : 'border-[#DDD6BC] bg-white text-[#211C0D]';
+                ? 'border-[#FECDD3] bg-[#FFF1F2] text-[#9F1239]'
+                : 'border-[#E5E7EB] bg-white text-[#111827]';
 
           const Icone =
             toast.variant === 'success'

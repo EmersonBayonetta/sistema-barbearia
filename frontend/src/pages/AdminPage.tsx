@@ -77,10 +77,10 @@ export function AdminPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-editorial text-4xl uppercase text-[#211C0D] leading-none">
+          <h1 className="font-editorial text-2xl font-semibold sm:text-3xl text-[#111827] leading-none">
             Unidades da Rede &amp; Filiais
           </h1>
-          <p className="mt-1.5 text-sm text-[#605C4E]">
+          <p className="mt-1.5 text-sm text-[#6B7280]">
             Cadastre matrizes e filiais da RPV Barbearia Shop e acesse diretamente o cadastro de
             profissionais e serviços de cada unidade.
           </p>
@@ -92,7 +92,7 @@ export function AdminPage() {
             setEmpresaEdicao(null);
             setModalAberto(true);
           }}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#211C0D] px-4 py-2.5 text-sm font-semibold text-[#F8F5E3] hover:bg-[#332C15]"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1F2937]"
         >
           <Plus className="h-4 w-4 text-[#F1B014]" />
           Nova Unidade / Filial
@@ -100,13 +100,13 @@ export function AdminPage() {
       </div>
 
       {/* Lista de todas as Matrizes e Filiais */}
-      <div className="atelier-card rounded-2xl border border-[#DDD6BC] bg-white p-5">
+      <div className="atelier-card rounded-2xl border border-[#E5E7EB] bg-white p-5">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#605C4E]">
-            <GitBranch className="h-4 w-4 text-[#B47D00]" />
+          <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#6B7280]">
+            <GitBranch className="h-4 w-4 text-[#6B7280]" />
             Estrutura de Unidades (Matriz e Filiais)
           </h2>
-          <span className="tabular-nums-mono text-xs text-[#605C4E]">
+          <span className="tabular-nums-mono text-xs text-[#6B7280]">
             {empresas.length} unidade(s)
           </span>
         </div>
@@ -119,18 +119,18 @@ export function AdminPage() {
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <Building2 className="h-4 w-4 text-[#B47D00]" />
-                  <span className="font-bold text-[#211C0D]">{formatarNomeUnidade(item)}</span>
-                  <span className="rounded border border-[#DDD6BC] bg-[#F8F5E3] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#605C4E]">
+                  <Building2 className="h-4 w-4 text-[#6B7280]" />
+                  <span className="font-bold text-[#111827]">{formatarNomeUnidade(item)}</span>
+                  <span className="rounded border border-[#E5E7EB] bg-[#F8FAFC] px-2 py-0.5 text-[10px] font-semibold uppercase text-[#6B7280]">
                     {item.matriz ? `Filial de ${item.matriz.nome}` : 'Matriz / Principal'}
                   </span>
                   {!item.ativa ? (
-                    <span className="rounded border border-[#EAB8B0] bg-[#FDF0EE] px-2 py-0.5 text-[10px] font-semibold text-[#9B2C2C]">
+                    <span className="rounded border border-[#FECDD3] bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-semibold text-[#BE123C]">
                       Inativa
                     </span>
                   ) : null}
                 </div>
-                <p className="tabular-nums-mono mt-1 text-xs text-[#605C4E]">
+                <p className="tabular-nums-mono mt-1 text-xs text-[#6B7280]">
                   CNPJ {formatarCnpj(item.cnpj)} · Expediente {item.horarioAbertura}–
                   {item.horarioFechamento} · {item._count?.profissionais ?? 0} barbeiro(s) ·{' '}
                   {item._count?.servicos ?? 0} serviço(s)
@@ -140,16 +140,16 @@ export function AdminPage() {
               <div className="flex flex-wrap items-center gap-2">
                 <Link
                   to={`/admin/empresa/${item.id}/profissionais`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8C0A2] bg-[#FAF8EC] px-3 py-1.5 text-xs font-semibold text-[#211C0D] hover:border-[#F1B014] hover:bg-[#FEF6DC]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#F1B014] hover:bg-[#F3F4F6]"
                 >
-                  <UserCheck className="h-3.5 w-3.5 text-[#B47D00]" />
+                  <UserCheck className="h-3.5 w-3.5 text-[#6B7280]" />
                   Profissionais
                 </Link>
                 <Link
                   to={`/admin/empresa/${item.id}/servicos`}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#C8C0A2] bg-[#FAF8EC] px-3 py-1.5 text-xs font-semibold text-[#211C0D] hover:border-[#F1B014] hover:bg-[#FEF6DC]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#F1B014] hover:bg-[#F3F4F6]"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#B47D00]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#6B7280]" />
                   Serviços
                 </Link>
                 <button
@@ -158,7 +158,7 @@ export function AdminPage() {
                     setEmpresaEdicao(item);
                     setModalAberto(true);
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#C8C0A2] bg-white px-3 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F4F0DC]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F3F4F6]"
                 >
                   <Edit3 className="h-3.5 w-3.5" />
                   Editar
@@ -166,7 +166,7 @@ export function AdminPage() {
                 <button
                   type="button"
                   onClick={() => setEmpresaToggleStatus(item)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#C8C0A2] bg-white px-3 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F4F0DC]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#3E3929] hover:bg-[#F3F4F6]"
                 >
                   <Power className="h-3.5 w-3.5" />
                   {item.ativa ? 'Desativar' : 'Reativar'}
