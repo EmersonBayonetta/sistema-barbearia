@@ -2,7 +2,7 @@
 
 Produto completo de recepção, agenda estilo calendário + visão geral por turnos e gestão multi-unidades (**Matriz & Filiais**) construído a partir do desafio *Desafio de Produto — Sistema de Barbearia*:
 
-- **Back-end ([`sistema-barbearia/`](./sistema-barbearia)):** API REST em NestJS 12, TypeScript 6, Prisma 7 (`@prisma/adapter-mariadb`), MySQL 8.4 (ou modo em memória pré-populado via `USE_MEMORY_DB="true"`), Vitest 4, Supertest 7 e Oxlint.
+- **Back-end ([`backend/`](./backend)):** API REST em NestJS 12, TypeScript 6, Prisma 7 (`@prisma/adapter-mariadb`), MySQL 8.4 (ou modo em memória pré-populado via `USE_MEMORY_DB="true"`), Vitest 4, Supertest 7 e Oxlint.
 - **Front-end ([`frontend/`](./frontend)):** Painel operacional em React 19, React Router 7, Vite 6, TypeScript 5.8, Tailwind CSS v4 e Lucide React com identidade visual minimalista (**RPV Barbearia Shop — Since 2026**).
 
 ---
@@ -15,7 +15,7 @@ Produto completo de recepção, agenda estilo calendário + visão geral por tur
 │   ├── public/logo-rpv.svg                # Identidade visual minimalista RPV Barbearia Shop
 │   ├── src/pages/                         # Telas de seleção, dashboard, recepção e painel ADM
 │   └── src/components/                    # Agenda, disponibilidade, imprevistos e modais
-├── sistema-barbearia/                     # API NestJS + Prisma 7 + Vitest
+├── backend/                               # API NestJS + Prisma 7 + Vitest
 │   ├── prisma/                            # schema.prisma, migrations e seed.ts (MySQL)
 │   ├── src/                               # Módulos (admin, empresas, clientes, profissionais, servicos, agendamentos)
 │   ├── test/                              # Testes E2E (app.e2e-spec.ts)
@@ -40,7 +40,7 @@ Produto completo de recepção, agenda estilo calendário + visão geral por tur
 - **pnpm** (`corepack enable` ou `corepack pnpm`)
 - **Docker + Docker Compose** ou **MySQL 8+ / MariaDB** local *(dispensável se usar o modo em memória)*
 
-> Os arquivos `pnpm-workspace.yaml` de `sistema-barbearia/` e `frontend/` já trazem `allowBuilds` configurado para `@prisma/engines`, `esbuild` e `prisma` no pnpm 12+.
+> Os arquivos `pnpm-workspace.yaml` de `backend/` e `frontend/` já trazem `allowBuilds` configurado para `@prisma/engines`, `esbuild` e `prisma` no pnpm 12+.
 
 ---
 
@@ -52,7 +52,7 @@ Ideal para validar imediatamente todas as telas, 8+4+4 barbeiros por turno, hist
 
 ```bash
 # Terminal 1 — Back-end em memória pré-populado (porta 3000)
-cd sistema-barbearia
+cd backend
 cp .env.example .env
 # (Opcional) No .env, defina USE_MEMORY_DB="true" se quiser usar `pnpm run start:dev`
 pnpm install
@@ -77,7 +77,7 @@ pnpm run dev
 #### 1. Subir / preparar o banco de dados (MySQL)
 
 ```bash
-cd sistema-barbearia
+cd backend
 cp .env.example .env
 ```
 
@@ -85,17 +85,17 @@ cp .env.example .env
   ```bash
   docker compose up -d
   ```
-  O `docker-compose.yml` sobe uma instância `mysql:8.4` na porta `3306` com banco `sistema_barbearia`, usuário `barbearia` (`barbearia123`) e senha `root` para `root`. Ajuste `sistema-barbearia/.env`:
+  O `docker-compose.yml` sobe uma instância `mysql:8.4` na porta `3306` com banco `sistema_barbearia`, usuário `barbearia` (`barbearia123`) e senha `root` para `root`. Ajuste `backend/.env`:
   ```env
   USE_MEMORY_DB="false"
   DATABASE_URL="mysql://barbearia:barbearia123@localhost:3306/sistema_barbearia"
   ```
-- **Usando MySQL / MariaDB local:** ajuste apenas `DATABASE_URL` e defina `USE_MEMORY_DB="false"` em `sistema-barbearia/.env`.
+- **Usando MySQL / MariaDB local:** ajuste apenas `DATABASE_URL` e defina `USE_MEMORY_DB="false"` em `backend/.env`.
 
 #### 2. Instalar dependências, sincronizar schema e popular dados (`Seed`)
 
 ```bash
-cd sistema-barbearia
+cd backend
 pnpm install
 pnpm run prisma:generate
 pnpm exec prisma db push --config prisma7.config.ts
@@ -107,7 +107,7 @@ pnpm run db:seed
 
 ```bash
 # Terminal 1 — Back-end
-cd sistema-barbearia
+cd backend
 pnpm run start:dev
 
 # Terminal 2 — Front-end
@@ -123,7 +123,7 @@ Acesse no navegador: **http://localhost:5173**.
 
 ## Variáveis de Ambiente
 
-### Back-end (`sistema-barbearia/.env`)
+### Back-end (`backend/.env`)
 
 | Variável | Padrão (`.env.example`) | Descrição |
 |---|---|---|
@@ -181,16 +181,16 @@ Acesse no navegador: **http://localhost:5173**.
 
 ## Testes, Lint e Build
 
-### Back-end (`sistema-barbearia/`)
+### Back-end (`backend/`)
 ```bash
-cd sistema-barbearia
+cd backend
 pnpm run lint       # oxlint src/ test/
 pnpm test           # testes unitários (vitest run)
 pnpm run test:e2e   # testes E2E (vitest run --config ./vitest.config.e2e.ts, usa InMemoryPrismaService)
 pnpm run build      # nest build
 ```
 
-> Para testes manuais dos endpoints da API, consulte [sistema-barbearia/routes.http](sistema-barbearia/routes.http) e a documentação detalhada em [sistema-barbearia/README.md](sistema-barbearia/README.md).
+> Para testes manuais dos endpoints da API, consulte [backend/routes.http](backend/routes.http) e a documentação detalhada em [backend/README.md](backend/README.md).
 
 ### Front-end (`frontend/`)
 ```bash

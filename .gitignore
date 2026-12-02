@@ -17,7 +17,7 @@ build/
 **/build/
 *.tsbuildinfo
 **/*.tsbuildinfo
-sistema-barbearia/src/generated/prisma/
+backend/src/generated/prisma/
 
 # Logs e caches
 logs/

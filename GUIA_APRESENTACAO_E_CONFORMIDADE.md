@@ -1,6 +1,6 @@
 # Guia de Conformidade, Decisões de Produto e Preparação para Apresentação — RPV Barbearia Shop
 
-> **Base documental utilizada:** PDF *Desafio de Produto — Sistema de Barbearia*, histórico Git do repositório (`3118334..86b28a7` até `591d922` / `44be639`) e auditoria direta do código-fonte atual em [`sistema-barbearia/`](./sistema-barbearia) e [`frontend/`](./frontend).
+> **Base documental utilizada:** PDF *Desafio de Produto — Sistema de Barbearia*, histórico Git do repositório (`3118334..86b28a7` até `591d922` / `44be639`) e auditoria direta do código-fonte atual em [`backend/`](./backend) e [`frontend/`](./frontend).
 
 Este guia foi estruturado em **etapas de leitura** para que você e seu grupo consigam:
 1. Enxergar **tudo o que mudou** desde a API iniciada em aula até o produto atual;
@@ -19,7 +19,7 @@ Quando o repositório foi iniciado em aula (até o commit `86b28a7`), existia ap
 - Não havia CORS, filtro global de erros em português, seed de dados de exemplo, testes de regras de negócio nem front-end.
 
 A partir dessa base, foi construído um **sistema completo ponta a ponta**:
-- **Back-end (`sistema-barbearia/`):** API REST em NestJS 12 + TypeScript + Prisma 7 com isolamento multi-unidade (`@EmpresaId()` / header `x-empresa-id`), CORS habilitado, filtro global `AllExceptionsFilter`, modo MySQL via Docker e modo em memória (`USE_MEMORY_DB=true` com `InMemoryPrismaService` e `popularDadosEmMemoria`) já pré-populado, além de suíte E2E (`test/app.e2e-spec.ts`) validando regras de negócio.
+- **Back-end (`backend/`):** API REST em NestJS 12 + TypeScript + Prisma 7 com isolamento multi-unidade (`@EmpresaId()` / header `x-empresa-id`), CORS habilitado, filtro global `AllExceptionsFilter`, modo MySQL via Docker e modo em memória (`USE_MEMORY_DB=true` com `InMemoryPrismaService` e `popularDadosEmMemoria`) já pré-populado, além de suíte E2E (`test/app.e2e-spec.ts`) validando regras de negócio.
 - **Front-end (`frontend/`):** Aplicação React 19 + Vite + TypeScript + Tailwind CSS com identidade visual própria (**RPV Barbearia Shop**), rotas separadas entre **Recepção** (`/empresa/:empresaId/*`) e **Painel Administrativo** (`/admin/*`), agenda mensal + semanal + visão geral por turno/profissional, gráfico SVG metrificado de disponibilidade, busca estilo autocomplete de clientes, controle de imprevistos, histórico de preços e realocação de atendimentos ao inativar profissionais.
 
 ---
@@ -43,11 +43,11 @@ O PDF define **4 Pontos Fixos**, **5 Perguntas de Revisão da API** e **4 Crité
 
 | Pergunta do PDF | Situação no código atual | Onde está implementado no projeto |
 |---|---|---|
-| **1. O front consegue conversar com a API rodando em outra porta?** | ✅ Sim | Em `sistema-barbearia/src/main.ts`, `app.enableCors()` aceita `CORS_ORIGIN` (padrão `http://localhost:5173,http://127.0.0.1:5173`) e libera explicitamente os headers `x-empresa-id` e `x-admin-pin`, com front rodando na porta `5173` e API na `3000`. |
+| **1. O front consegue conversar com a API rodando em outra porta?** | ✅ Sim | Em `backend/src/main.ts`, `app.enableCors()` aceita `CORS_ORIGIN` (padrão `http://localhost:5173,http://127.0.0.1:5173`) e libera explicitamente os headers `x-empresa-id` e `x-admin-pin`, com front rodando na porta `5173` e API na `3000`. |
 | **2. As regras de negócio estão protegidas na API, ou só no front?** | ✅ Na API (e refletidas no front) | `AgendamentosService`, `ProfissionaisService`, `ServicosService`, `ClientesService` e `EmpresasService` validam tudo no back-end com `ValidationPipe({ whitelist: true, transform: true })` e transações (`$transaction`): conflito de horário do barbeiro e do cliente, turno (`PRIMEIRO_TURNO` / `SEGUNDO_TURNO` / `INTEGRAL`), bloqueio por imprevisto, cálculo server-side de `fim` e congelamento de `precoCobrado`, máquina de estados de `StatusAgendamento`, bloqueio de exclusão física e `AdminGuard`. |
 | **3. Uma empresa consegue enxergar dados de outra?** | ✅ Nunca | Todos os controllers de domínio exigem `@EmpresaId()` (`x-empresa-id` numérico > 0). Todas as queries filtram por `empresaId` e `AgendamentosService` valida que cliente, profissional e **todos** os serviços pertencem à mesma `empresaId` antes de gravar (retornando `404` em caso de acesso cruzado). |
-| **4. O que já existe funciona mesmo? Testem cada rota antes de confiar nela.** | ✅ Validado com suíte E2E e `.http` | A suíte [`sistema-barbearia/test/app.e2e-spec.ts`](./sistema-barbearia/test/app.e2e-spec.ts) testa ponta a ponta `/`, `/health`, autenticação admin por PIN, Matriz/Filiais, isolamento multi-empresa, busca parcial de cliente, preço congelado, histórico de preços, imprevistos, turnos, soft delete, realocação na inativação e dashboard; além da coleção manual [`sistema-barbearia/routes.http`](./sistema-barbearia/routes.http). |
-| **5. As mensagens de erro da API servem para ser mostradas ao atendente?** | ✅ Sim, 100% em linguagem humana | [`AllExceptionsFilter`](./sistema-barbearia/src/common/http-exception.filter.ts) intercepta erros do Prisma (`P2002`, `P2003`, `P2025`, `P1001`/`P1002`), erros de conexão e mensagens de DTO (`class-validator` em PT-BR), convertendo códigos técnicos em frases claras para a recepção. No front, [`api.ts`](./frontend/src/lib/api.ts) e [`ApiErrorBanner.tsx`](./frontend/src/components/ui/ApiErrorBanner.tsx) traduzem quedas de rede e timeouts (`12s`). |
+| **4. O que já existe funciona mesmo? Testem cada rota antes de confiar nela.** | ✅ Validado com suíte E2E e `.http` | A suíte [`backend/test/app.e2e-spec.ts`](./backend/test/app.e2e-spec.ts) testa ponta a ponta `/`, `/health`, autenticação admin por PIN, Matriz/Filiais, isolamento multi-empresa, busca parcial de cliente, preço congelado, histórico de preços, imprevistos, turnos, soft delete, realocação na inativação e dashboard; além da coleção manual [`backend/routes.http`](./backend/routes.http). |
+| **5. As mensagens de erro da API servem para ser mostradas ao atendente?** | ✅ Sim, 100% em linguagem humana | [`AllExceptionsFilter`](./backend/src/common/http-exception.filter.ts) intercepta erros do Prisma (`P2002`, `P2003`, `P2025`, `P1001`/`P1002`), erros de conexão e mensagens de DTO (`class-validator` em PT-BR), convertendo códigos técnicos em frases claras para a recepção. No front, [`api.ts`](./frontend/src/lib/api.ts) e [`ApiErrorBanner.tsx`](./frontend/src/components/ui/ApiErrorBanner.tsx) traduzem quedas de rede e timeouts (`12s`). |
 
 ---
 
@@ -59,10 +59,10 @@ O PDF exige na entrega:
 - *Dados de exemplo para que o sistema possa ser testado sem cadastrar tudo à mão*;
 - *Apresentação do sistema onde todos do grupo deverão obrigatoriamente apresentar*.
 
-Na auditoria atual, o sistema, o [`README.md`](./README.md) e o [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) foram alinhados aos **4 pontos fixos do PDF**, restando apenas **1 ponto arquitetural** para explicar com clareza na apresentação:
+Na auditoria atual, o sistema, o [`README.md`](./README.md) e o [`prisma/seed.ts`](./backend/prisma/seed.ts) foram alinhados aos **4 pontos fixos do PDF**, restando apenas **1 ponto arquitetural** para explicar com clareza na apresentação:
 
 1. **Seed em memória (`seed-memory.ts`) e seed MySQL (`prisma/seed.ts`) sincronizados:**
-   - Tanto [`seed-memory.ts`](./sistema-barbearia/src/prisma/seed-memory.ts) (`USE_MEMORY_DB="true"`) quanto [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) (`pnpm run db:seed`) estão **100% atualizados** com **RPV Barbearia Shop**: Matriz Savassi (8 barbeiros: 4 no 1º turno + 4 no 2º turno), Filial Centro (4 barbeiros: 2 + 2), Filial Lourdes (4 barbeiros: 2 + 2), expediente `08:00`–`20:00`, atendimentos de 60 min, tabela com os preços exatos (`Corte` R$ 40, `Barba` R$ 25, `Sobrancelha` R$ 15, combos R$ 45 / R$ 55 / R$ 70), histórico de preço (R$ 35 -> R$ 40), clientes com `sobrenome` e imprevisto de exemplo.
+   - Tanto [`seed-memory.ts`](./backend/src/prisma/seed-memory.ts) (`USE_MEMORY_DB="true"`) quanto [`prisma/seed.ts`](./backend/prisma/seed.ts) (`pnpm run db:seed`) estão **100% atualizados** com **RPV Barbearia Shop**: Matriz Savassi (8 barbeiros: 4 no 1º turno + 4 no 2º turno), Filial Centro (4 barbeiros: 2 + 2), Filial Lourdes (4 barbeiros: 2 + 2), expediente `08:00`–`20:00`, atendimentos de 60 min, tabela com os preços exatos (`Corte` R$ 40, `Barba` R$ 25, `Sobrancelha` R$ 15, combos R$ 45 / R$ 55 / R$ 70), histórico de preço (R$ 35 -> R$ 40), clientes com `sobrenome` e imprevisto de exemplo.
 2. **Diferença entre "seleção única de serviço/combo" no Front e suporte N:N no Back:**
    - O banco (`AgendamentoServico`) e `CreateAgendamentoDto` (`servicoIds: number[]`) continuam aceitando múltiplos serviços. No front (`AgendamentoFormDrawer.tsx`), foi escolhida **seleção única** por atendimento (`selecionarServicoUnico`) porque cada serviço e cada combo já possuem **valor único e duração fechada de 1 hora (60 min)** — evitando que o atendente marque `Corte (R$ 40)` + `Barba (R$ 25)` separadamente por R$ 65 quando o correto no catálogo é o `Combo Corte + Barba` por **R$ 55**.
 
@@ -299,7 +299,7 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
 
 **10. "Como vocês garantiram que `Hoje` ou horários das 20h no Brasil não quebrem por causa do fuso horário UTC no servidor?"**
 > **Como responder:**
-> *"Em vez de depender da timezone da máquina onde o servidor roda, centralizamos o cálculo no módulo [`timezone.ts`](./sistema-barbearia/src/common/timezone.ts) fixado para `America/Sao_Paulo` (`UTC-3`). Tanto a construção do intervalo do dia (`obterIntervaloDiaBrasil`) quanto a verificação de turnos (`08:00–14:00` e `14:00–20:00`) e a exibição no front usam exatamente o horário civil brasileiro."*
+> *"Em vez de depender da timezone da máquina onde o servidor roda, centralizamos o cálculo no módulo [`timezone.ts`](./backend/src/common/timezone.ts) fixado para `America/Sao_Paulo` (`UTC-3`). Tanto a construção do intervalo do dia (`obterIntervaloDiaBrasil`) quanto a verificação de turnos (`08:00–14:00` e `14:00–20:00`) e a exibição no front usam exatamente o horário civil brasileiro."*
 
 **11. "Por que existe um `InMemoryPrismaService` além do `PrismaService` com MySQL?"**
 > **Como responder:**
@@ -307,7 +307,7 @@ Abaixo estão **todas as perguntas da Página 1 e Página 2 do PDF**, com a resp
 
 **12. "Como o back-end protege as rotas administrativas sem existir login de atendente?"**
 > **Como responder:**
-> *"Na API, mantemos o [`AdminGuard`](./sistema-barbearia/src/common/admin.guard.ts), aplicado com `@UseGuards(AdminGuard)` nas rotas estruturais de **Empresas** (criação/edição/desativação de Matrizes e Filiais) e em `PATCH /agendamentos/:id/reabrir`, enquanto os 4 cenários operacionais do menu lateral (`Agendamento`, `Cliente`, `Profissional`, `Serviço`) ficam acessíveis na recepção sem barreira de login, conforme o PDF define. O guard valida o header `x-admin-pin` contra `ADMIN_PIN` no ambiente (padrão `1234`), e o endpoint `POST /admin/verificar-pin` autentica o PIN digitado no `AdminShell`."*
+> *"Na API, mantemos o [`AdminGuard`](./backend/src/common/admin.guard.ts), aplicado com `@UseGuards(AdminGuard)` nas rotas estruturais de **Empresas** (criação/edição/desativação de Matrizes e Filiais) e em `PATCH /agendamentos/:id/reabrir`, enquanto os 4 cenários operacionais do menu lateral (`Agendamento`, `Cliente`, `Profissional`, `Serviço`) ficam acessíveis na recepção sem barreira de login, conforme o PDF define. O guard valida o header `x-admin-pin` contra `ADMIN_PIN` no ambiente (padrão `1234`), e o endpoint `POST /admin/verificar-pin` autentica o PIN digitado no `AdminShell`."*
 
 **13. "Por que usaram seleção única no modal de agendamento se o banco tem tabela N:N `AgendamentoServico`?"**
 > **Como responder:**
@@ -343,5 +343,5 @@ Como o PDF exige que **todos do grupo apresentem**, uma divisão objetiva em 4 b
 ## Checklist Rápido Antes da Entrega Final
 
 - [x] [`README.md`](./README.md) na raiz atualizado com a marca **RPV Barbearia Shop**, os 4 pontos fixos do PDF, o catálogo de 1 hora e a lista do que foi descartado.
-- [x] [`prisma/seed.ts`](./sistema-barbearia/prisma/seed.ts) (MySQL) sincronizado com [`seed-memory.ts`](./sistema-barbearia/src/prisma/seed-memory.ts) para usar exatamente os mesmos dados da RPV Barbearia Shop.
+- [x] [`prisma/seed.ts`](./backend/prisma/seed.ts) (MySQL) sincronizado com [`seed-memory.ts`](./backend/src/prisma/seed-memory.ts) para usar exatamente os mesmos dados da RPV Barbearia Shop.
 - [ ] Testar antes de apresentar: subir a API (porta `3000`) e o Front-end (porta `5173`), conferir no navegador os cenários do roteiro acima e simular desconectar a API para mostrar a mensagem humana (`Sem conexão com o servidor`).

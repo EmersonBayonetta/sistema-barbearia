@@ -1,7 +1,6 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types';
 import { AppModule } from '../src/app.module.js';
 import { AllExceptionsFilter } from '../src/common/http-exception.filter.js';
 import { PrismaService } from '../src/prisma/prisma.service.js';
@@ -24,8 +23,10 @@ function isoBrasilia(dataStr: string, hora: number, minuto: number): string {
   return new Date(Date.UTC(ano, mes - 1, dia, hora + 3, minuto, 0, 0)).toISOString();
 }
 
+type SupertestApp = Parameters<typeof request>[0];
+
 describe('Sistema de Barbearia - Fluxo Completo e Regras de Negócio (e2e)', () => {
-  let app: INestApplication<App>;
+  let app: INestApplication<SupertestApp>;
   let prisma: InMemoryPrismaService;
   const ADMIN_PIN = '1234';
 
