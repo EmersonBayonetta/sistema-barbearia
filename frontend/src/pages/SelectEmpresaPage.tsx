@@ -8,8 +8,6 @@ import {
   MapPin,
   Phone,
   Search,
-  Sparkles,
-  UserCheck,
 } from 'lucide-react';
 import { ApiErrorBanner } from '../components/ui/ApiErrorBanner';
 import { BrandLogo } from '../components/ui/BrandMark';
@@ -79,7 +77,17 @@ export function SelectEmpresaPage() {
     void carregarEmpresas();
   }, []);
 
-  const gruposOrganizados = useMemo(() => {
+  const matrizesComFiliais = useMemo(() => {
+    const ids = new Set<number>();
+    for (const item of empresas) {
+      if (item.matrizId !== null) {
+        ids.add(item.matrizId);
+      }
+    }
+    return ids;
+  }, [empresas]);
+
+  const unidadesFiltradas = useMemo(() => {
     const termo = busca.trim().toLowerCase();
     const filtradas = empresas.filter((e) => {
       if (!mostrarInativas && !e.ativa) return false;
@@ -93,37 +101,27 @@ export function SelectEmpresaPage() {
     });
 
     const idsFiltrados = new Set(filtradas.map((e) => e.id));
-    const matrizes = empresas.filter((e) => e.matrizId === null);
+    const adicionados = new Set<number>();
+    const ordenadas: Empresa[] = [];
 
-    const grupos: Array<{ principal: Empresa; filiais: Empresa[] }> = [];
-
-    for (const m of matrizes) {
-      const filiaisDesta = filtradas.filter((f) => f.matrizId === m.id);
-      const matrizVisivel = idsFiltrados.has(m.id);
-
-      if (matrizVisivel || filiaisDesta.length > 0) {
-        grupos.push({
-          principal: m,
-          filiais: filiaisDesta,
-        });
+    for (const m of empresas.filter((e) => e.matrizId === null)) {
+      if (idsFiltrados.has(m.id)) {
+        ordenadas.push(m);
+        adicionados.add(m.id);
+      }
+      for (const f of filtradas.filter((item) => item.matrizId === m.id)) {
+        ordenadas.push(f);
+        adicionados.add(f.id);
       }
     }
 
-    const matrizesUsadas = new Set(grupos.map((g) => g.principal.id));
     for (const item of filtradas) {
-      if (item.matrizId && !matrizesUsadas.has(item.matrizId)) {
-        const pai = empresas.find((e) => e.id === item.matrizId);
-        if (pai && !matrizesUsadas.has(pai.id)) {
-          matrizesUsadas.add(pai.id);
-          grupos.push({
-            principal: pai,
-            filiais: filtradas.filter((f) => f.matrizId === pai.id),
-          });
-        }
+      if (!adicionados.has(item.id)) {
+        ordenadas.push(item);
       }
     }
 
-    return grupos;
+    return ordenadas;
   }, [empresas, busca, mostrarInativas]);
 
   const entrarNaUnidade = (empresa: Empresa) => {
@@ -187,17 +185,17 @@ export function SelectEmpresaPage() {
           </div>
         </div>
 
-        {/* Lista de Matrizes e Filiais */}
+        {/* Grade padronizada de unidades */}
         {carregando ? (
-          <div className="grid gap-4 md:grid-cols-2">
-            {[1, 2].map((i) => (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-56 animate-pulse rounded-xl border border-[#E5E7EB] bg-white"
+                className="h-60 animate-pulse rounded-xl border border-[#E5E7EB] bg-white"
               />
             ))}
           </div>
-        ) : gruposOrganizados.length === 0 ? (
+        ) : unidadesFiltradas.length === 0 ? (
           <div className="atelier-card rounded-xl border border-dashed border-[#D1D5DB] bg-white px-6 py-14 text-center">
             <Building2 className="mx-auto h-10 w-10 text-[#9CA3AF]" strokeWidth={1.4} />
             <h2 className="mt-3 text-base font-semibold text-[#111827]">
@@ -210,185 +208,106 @@ export function SelectEmpresaPage() {
             </p>
           </div>
         ) : (
-          <div className="space-y-6">
-            {gruposOrganizados.map(({ principal, filiais }) => {
-              const temFiliais = filiais.length > 0;
-              const situacaoPrincipal = obterSituacaoUnidadeHoje(principal);
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {unidadesFiltradas.map((unidade) => {
+              const situacao = obterSituacaoUnidadeHoje(unidade);
+              const ehFilial = unidade.matrizId !== null;
+              const tipoRotulo = ehFilial
+                ? 'Filial'
+                : matrizesComFiliais.has(unidade.id)
+                  ? 'Matriz'
+                  : 'Unidade Principal';
 
               return (
-                <section
-                  key={principal.id}
-                  className="atelier-card overflow-hidden rounded-xl border border-[#E5E7EB] bg-white"
+                <button
+                  key={unidade.id}
+                  type="button"
+                  onClick={() => entrarNaUnidade(unidade)}
+                  className={`atelier-card group flex h-full w-full cursor-pointer flex-col justify-between rounded-xl border border-[#1E242C] bg-[#0F1318] p-5 text-left text-white transition-colors duration-150 hover:border-[#323C4A] hover:bg-[#1E252E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827] ${
+                    !unidade.ativa ? 'opacity-75' : ''
+                  }`}
                 >
-                  {/* Cabeçalho da Matriz / Unidade Principal */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F1F5F9] bg-white px-6 py-5">
-                    <div className="min-w-0 space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[#111827] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
-                          <Building2 className="h-3 w-3" />
-                          {temFiliais ? 'Matriz' : 'Unidade Principal'}
-                        </span>
+                  <div className="w-full">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1 rounded-md border border-[#28303B] bg-[#161B22] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#E5E7EB]">
+                        {ehFilial ? (
+                          <GitBranch className="h-3 w-3 text-[#9CA3AF]" />
+                        ) : (
+                          <Building2 className="h-3 w-3 text-[#9CA3AF]" />
+                        )}
+                        {tipoRotulo}
+                      </span>
 
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-medium ${
+                          !unidade.ativa
+                            ? 'border-rose-500/30 bg-rose-500/15 text-rose-300'
+                            : situacao.abertaAgora
+                              ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300'
+                              : 'border-[#28303B] bg-[#161B22] text-[#D1D5DB]'
+                        }`}
+                      >
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
-                            !principal.ativa
-                              ? 'border-rose-200 bg-rose-50 text-rose-700'
-                              : situacaoPrincipal.abertaAgora
-                                ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                                : 'border-[#E5E7EB] bg-[#F9FAFB] text-[#6B7280]'
+                          className={`h-1.5 w-1.5 rounded-full ${
+                            !unidade.ativa
+                              ? 'bg-rose-400'
+                              : situacao.abertaAgora
+                                ? 'bg-emerald-400'
+                                : 'bg-amber-400'
                           }`}
-                        >
-                          <span
-                            className={`h-1.5 w-1.5 rounded-full ${
-                              !principal.ativa
-                                ? 'bg-rose-600'
-                                : situacaoPrincipal.abertaAgora
-                                  ? 'bg-emerald-600'
-                                  : 'bg-amber-500'
-                            }`}
-                          />
-                          {situacaoPrincipal.rotulo}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-baseline gap-x-2">
-                        <h2 className="font-editorial text-xl font-semibold text-[#111827] sm:text-2xl">
-                          {principal.nome}
-                        </h2>
-                        {principal.apelidoUnidade ? (
-                          <span className="text-sm font-medium text-[#6B7280]">
-                            · {principal.apelidoUnidade}
-                          </span>
-                        ) : null}
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-[#6B7280]">
-                        {principal.endereco ? (
-                          <span className="inline-flex items-center gap-1.5 text-[#374151]">
-                            <MapPin className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                            {principal.endereco}
-                          </span>
-                        ) : null}
-                        {principal.telefone ? (
-                          <span className="tabular-nums-mono inline-flex items-center gap-1.5">
-                            <Phone className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                            {formatarTelefone(principal.telefone)}
-                          </span>
-                        ) : null}
-                        <span className="tabular-nums-mono inline-flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                          {principal.horarioAbertura}–{principal.horarioFechamento}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-3 pt-0.5 text-[11px] text-[#6B7280]">
-                        <span className="inline-flex items-center gap-1">
-                          <UserCheck className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                          <strong className="tabular-nums-mono font-semibold text-[#111827]">
-                            {principal._count?.profissionais ?? 0}
-                          </strong>{' '}
-                          barbeiro(s) (2 turnos)
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Sparkles className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                          <strong className="tabular-nums-mono font-semibold text-[#111827]">
-                            {principal._count?.servicos ?? 0}
-                          </strong>{' '}
-                          serviço(s)
-                        </span>
-                        <span className="tabular-nums-mono text-[#9CA3AF]">
-                          CNPJ {formatarCnpj(principal.cnpj)}
-                        </span>
-                      </div>
+                        />
+                        {situacao.rotulo}
+                      </span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => entrarNaUnidade(principal)}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#1F2937]"
-                    >
-                      Operar {principal.apelidoUnidade || 'unidade'}
-                      <ArrowRight className="h-4 w-4 text-[#9CA3AF]" />
-                    </button>
+                    <div className="mt-4">
+                      <h2 className="font-editorial text-xl font-semibold text-white">
+                        {unidade.apelidoUnidade || unidade.nome}
+                      </h2>
+                      <p className="mt-0.5 truncate text-xs font-medium text-[#8B95A5]">
+                        {unidade.matriz ? `${unidade.matriz.nome} · Filial` : unidade.nome}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 space-y-2 text-xs text-[#D1D5DB]">
+                      <p className="flex items-start gap-1.5">
+                        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B95A5]" />
+                        <span className="line-clamp-1">
+                          {unidade.endereco || 'Endereço não informado'}
+                        </span>
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[#9CA3AF]">
+                        <span className="tabular-nums-mono inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5 text-[#8B95A5]" />
+                          {unidade.horarioAbertura}–{unidade.horarioFechamento}
+                        </span>
+                        {unidade.telefone ? (
+                          <span className="tabular-nums-mono inline-flex items-center gap-1">
+                            <Phone className="h-3.5 w-3.5 text-[#8B95A5]" />
+                            {formatarTelefone(unidade.telefone)}
+                          </span>
+                        ) : null}
+                      </div>
+
+                      <p className="tabular-nums-mono text-[11px] text-[#8B95A5]">
+                        CNPJ {formatarCnpj(unidade.cnpj)}
+                      </p>
+                    </div>
                   </div>
 
-                  {/* Filiais definidas por unidade */}
-                  {temFiliais ? (
-                    <div className="bg-[#F9FAFB] p-5 sm:px-6">
-                      <p className="mb-3.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6B7280]">
-                        <GitBranch className="h-3.5 w-3.5 text-[#9CA3AF]" />
-                        Filiais por unidade ({filiais.length})
-                      </p>
-                      <div className="grid gap-3.5 md:grid-cols-2">
-                        {filiais.map((filial) => {
-                          const situacaoFilial = obterSituacaoUnidadeHoje(filial);
-                          return (
-                            <div
-                              key={filial.id}
-                              className="group flex flex-col justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-white p-4 transition hover:border-[#D1D5DB] hover:shadow-xs"
-                            >
-                              <div>
-                                <div className="flex items-start justify-between gap-2">
-                                  <div>
-                                    <p className="text-sm font-semibold text-[#111827]">
-                                      {filial.apelidoUnidade || filial.nome}
-                                    </p>
-                                    {filial.endereco ? (
-                                      <p className="mt-1 flex items-center gap-1 text-xs text-[#6B7280]">
-                                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9CA3AF]" />
-                                        {filial.endereco}
-                                      </p>
-                                    ) : null}
-                                  </div>
-                                  <span
-                                    className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${
-                                      !filial.ativa
-                                        ? 'border-rose-200 bg-rose-50 text-rose-700'
-                                        : situacaoFilial.abertaAgora
-                                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                                          : 'border-[#E5E7EB] bg-[#F9FAFB] text-[#6B7280]'
-                                    }`}
-                                  >
-                                    {situacaoFilial.rotulo}
-                                  </span>
-                                </div>
+                  <div className="mt-5 flex w-full items-center justify-between gap-3 border-t border-[#1E242C] pt-3.5 transition-colors group-hover:border-[#2C3542]">
+                    <span className="tabular-nums-mono whitespace-nowrap text-[11px] text-[#9CA3AF]">
+                      {unidade._count?.profissionais ?? 0} barbeiro(s) ·{' '}
+                      {unidade._count?.servicos ?? 0} serviço(s)
+                    </span>
 
-                                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6B7280]">
-                                  <span className="tabular-nums-mono inline-flex items-center gap-1">
-                                    <Clock className="h-3 w-3 text-[#9CA3AF]" />
-                                    {filial.horarioAbertura}–{filial.horarioFechamento}
-                                  </span>
-                                  {filial.telefone ? (
-                                    <span className="tabular-nums-mono inline-flex items-center gap-1">
-                                      <Phone className="h-3 w-3 text-[#9CA3AF]" />
-                                      {formatarTelefone(filial.telefone)}
-                                    </span>
-                                  ) : null}
-                                </div>
-                              </div>
-
-                              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F1F5F9] pt-3">
-                                <span className="tabular-nums-mono text-[11px] text-[#6B7280]">
-                                  {filial._count?.profissionais ?? 0} barbeiro(s) ·{' '}
-                                  {filial._count?.servicos ?? 0} serviço(s)
-                                </span>
-
-                                <button
-                                  type="button"
-                                  onClick={() => entrarNaUnidade(filial)}
-                                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-medium text-[#111827] transition hover:bg-[#111827] hover:text-white"
-                                >
-                                  Selecionar unidade
-                                  <ArrowRight className="h-3.5 w-3.5" />
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : null}
-                </section>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-white">
+                      Selecionar
+                      <ArrowRight className="h-3.5 w-3.5 text-[#9CA3AF] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-white" />
+                    </span>
+                  </div>
+                </button>
               );
             })}
           </div>
