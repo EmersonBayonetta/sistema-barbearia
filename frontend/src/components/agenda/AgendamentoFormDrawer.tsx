@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   AlertTriangle,
+  Building2,
   Check,
   Clock,
   Phone,
@@ -15,6 +16,7 @@ import {
   agendamentosApi,
   ApiError,
   clientesApi,
+  empresasApi,
   profissionaisApi,
   servicosApi,
 } from '../../lib/api';
@@ -60,7 +62,17 @@ export function AgendamentoFormDrawer({
   const { notify } = useToast();
   const ehEdicao = Boolean(agendamentoEdicao);
 
-  // Catálogos da unidade
+  // Seleção dinâmica de unidade / filial dentro do fluxo de agendamento
+  const [empresasDisponiveis, setEmpresasDisponiveis] = useState<Empresa[]>([empresa]);
+  const [empresaDestinoId, setEmpresaDestinoId] = useState<number>(empresa.id);
+  const [carregandoEmpresas, setCarregandoEmpresas] = useState(false);
+
+  const empresaAlvo = useMemo(
+    () => empresasDisponiveis.find((e) => e.id === empresaDestinoId) ?? empresa,
+    [empresasDisponiveis, empresaDestinoId, empresa],
+  );
+
+  // Catálogos da unidade selecionada
   const [profissionais, setProfissionais] = useState<Profissional[]>([]);
   const [servicos, setServicos] = useState<Servico[]>([]);
   const [carregandoCatalogo, setCarregandoCatalogo] = useState(false);
@@ -100,6 +112,8 @@ export function AgendamentoFormDrawer({
   useEffect(() => {
     if (!open) return;
 
+    const idInicial = agendamentoEdicao ? agendamentoEdicao.empresaId : empresa.id;
+    setEmpresaDestinoId(idInicial);
     setErroSubmit(null);
     setErroNovoCliente(null);
     setAvisoHorarioIndisponivel(null);
@@ -143,30 +157,86 @@ export function AgendamentoFormDrawer({
       setObservacoes('');
     }
 
-    const carregar = async () => {
+    let ativo = true;
+    const carregarEmpresas = async () => {
+      setCarregandoEmpresas(true);
+      try {
+        const ativas = await empresasApi.listar(true);
+        if (!ativo) return;
+        const possuiAtual = ativas.some((u) => u.id === empresa.id);
+        const todas = possuiAtual ? ativas : [empresa, ...ativas];
+        const ordenadas: Empresa[] = [];
+        const usadas = new Set<number>();
+
+        for (const m of todas.filter((u) => u.matrizId === null)) {
+          ordenadas.push(m);
+          usadas.add(m.id);
+          for (const f of todas.filter((item) => item.matrizId === m.id)) {
+            ordenadas.push(f);
+            usadas.add(f.id);
+          }
+        }
+        for (const u of todas) {
+          if (!usadas.has(u.id)) {
+            ordenadas.push(u);
+          }
+        }
+        setEmpresasDisponiveis(ordenadas);
+      } catch {
+        if (ativo) {
+          setEmpresasDisponiveis([empresa]);
+        }
+      } finally {
+        if (ativo) {
+          setCarregandoEmpresas(false);
+        }
+      }
+    };
+    void carregarEmpresas();
+
+    return () => {
+      ativo = false;
+    };
+  }, [open, empresa, agendamentoEdicao, slotInicial, dataPadrao]);
+
+  // Carrega profissionais e serviços sempre que a filial selecionada mudar
+  useEffect(() => {
+    if (!open) return;
+
+    let ativo = true;
+    const carregarCatalogo = async () => {
       setCarregandoCatalogo(true);
       try {
         const [profs, srvs] = await Promise.all([
-          profissionaisApi.listar(empresa.id, true),
-          servicosApi.listar(empresa.id, true),
+          profissionaisApi.listar(empresaAlvo.id, true),
+          servicosApi.listar(empresaAlvo.id, true),
         ]);
+        if (!ativo) return;
         setProfissionais(profs);
         setServicos(srvs);
-        if (!agendamentoEdicao && !slotInicial && profs.length > 0) {
-          setProfissionalId(profs[0].id);
+        const mantendoSlotOriginal = Boolean(slotInicial) && empresaAlvo.id === empresa.id;
+        if (!agendamentoEdicao && !mantendoSlotOriginal) {
+          setProfissionalId(profs.length > 0 ? profs[0].id : '');
         }
       } catch (err) {
+        if (!ativo) return;
         setErroSubmit(
           err instanceof ApiError
             ? err.message
             : 'Erro ao carregar profissionais e serviços.',
         );
       } finally {
-        setCarregandoCatalogo(false);
+        if (ativo) {
+          setCarregandoCatalogo(false);
+        }
       }
     };
-    void carregar();
-  }, [open, empresa.id, agendamentoEdicao, slotInicial, dataPadrao]);
+    void carregarCatalogo();
+
+    return () => {
+      ativo = false;
+    };
+  }, [open, empresaAlvo.id, empresa.id, agendamentoEdicao, slotInicial]);
 
   // Busca somente quando o usuário digitar no input (autocomplete sem lista permanente aberta)
   useEffect(() => {
@@ -182,7 +252,7 @@ export function AgendamentoFormDrawer({
       setBuscandoClientes(true);
       setSugestoesAbertas(true);
       try {
-        const lista = await clientesApi.listar(empresa.id, termo);
+        const lista = await clientesApi.listar(empresaAlvo.id, termo);
         setClientesEncontrados(lista);
       } catch {
         setClientesEncontrados([]);
@@ -191,7 +261,7 @@ export function AgendamentoFormDrawer({
       }
     }, 180);
     return () => window.clearTimeout(timer);
-  }, [open, empresa.id, buscaCliente, clienteSelecionado, mostrarNovoCliente]);
+  }, [open, empresaAlvo.id, buscaCliente, clienteSelecionado, mostrarNovoCliente]);
 
   const resumoServicos = useMemo(() => {
     const selecionados = servicos.filter((s) => servicoIds.includes(s.id));
@@ -200,32 +270,42 @@ export function AgendamentoFormDrawer({
     return { selecionados, duracao, valor };
   }, [servicos, servicoIds]);
 
-  // Consulta disponibilidade sempre que data, serviço ou profissional mudarem
+  // Consulta disponibilidade sempre que filial, data, serviço ou profissional mudarem
   useEffect(() => {
     if (!open || !dataStr) return;
+    let ativo = true;
     const carregarDisp = async () => {
       setCarregandoDisp(true);
       try {
-        const resp = await agendamentosApi.disponibilidade(empresa.id, {
+        const resp = await agendamentosApi.disponibilidade(empresaAlvo.id, {
           data: dataStr,
           servicoIds: servicoIds.length > 0 ? servicoIds : undefined,
           duracaoMinutos:
-            servicoIds.length === 0 ? empresa.intervaloMinutos : undefined,
+            servicoIds.length === 0 ? empresaAlvo.intervaloMinutos : undefined,
           profissionalId: typeof profissionalId === 'number' ? profissionalId : undefined,
           ignorarAgendamentoId: agendamentoEdicao?.id,
         });
-        setDisponibilidade(resp);
+        if (ativo) {
+          setDisponibilidade(resp);
+        }
       } catch {
-        setDisponibilidade(null);
+        if (ativo) {
+          setDisponibilidade(null);
+        }
       } finally {
-        setCarregandoDisp(false);
+        if (ativo) {
+          setCarregandoDisp(false);
+        }
       }
     };
     void carregarDisp();
+    return () => {
+      ativo = false;
+    };
   }, [
     open,
-    empresa.id,
-    empresa.intervaloMinutos,
+    empresaAlvo.id,
+    empresaAlvo.intervaloMinutos,
     dataStr,
     servicoIds,
     profissionalId,
@@ -274,7 +354,7 @@ export function AgendamentoFormDrawer({
 
     if (!slotAindaValido) {
       const horaAntiga = obterPartesBrasil(inicioIso).horaStr;
-      const duracao = resumoServicos.duracao || empresa.intervaloMinutos;
+      const duracao = resumoServicos.duracao || empresaAlvo.intervaloMinutos;
       setAvisoHorarioIndisponivel(
         `O horário ${horaAntiga} não comporta ${duracao} min dentro do turno ou está indisponível nesta data. Selecione um horário livre abaixo.`,
       );
@@ -291,7 +371,7 @@ export function AgendamentoFormDrawer({
     agendamentoEdicao,
     servicoIds,
     resumoServicos.duracao,
-    empresa.intervaloMinutos,
+    empresaAlvo.intervaloMinutos,
   ]);
 
   const abrirCadastroRapidoCliente = () => {
@@ -334,7 +414,7 @@ export function AgendamentoFormDrawer({
     setClienteConflitoTelefone(null);
 
     try {
-      const criado = await clientesApi.criar(empresa.id, {
+      const criado = await clientesApi.criar(empresaAlvo.id, {
         nome: novoClienteNome.trim(),
         sobrenome: novoClienteSobrenome.trim(),
         telefone: novoClienteTelefone.trim(),
@@ -355,7 +435,7 @@ export function AgendamentoFormDrawer({
         const digitos = novoClienteTelefone.replace(/\D/g, '');
         if (digitos.length >= 8) {
           try {
-            const existentes = await clientesApi.listar(empresa.id, digitos);
+            const existentes = await clientesApi.listar(empresaAlvo.id, digitos);
             if (existentes.length > 0) {
               setClienteConflitoTelefone(existentes[0]);
             }
@@ -371,6 +451,24 @@ export function AgendamentoFormDrawer({
     } finally {
       setSalvandoCliente(false);
     }
+  };
+
+  const handleTrocarFilial = (novoEmpresaId: number) => {
+    if (ehEdicao || novoEmpresaId === empresaDestinoId) return;
+    setEmpresaDestinoId(novoEmpresaId);
+    setClienteSelecionado(null);
+    setBuscaCliente('');
+    setClientesEncontrados([]);
+    setSugestoesAbertas(false);
+    setMostrarNovoCliente(false);
+    setErroNovoCliente(null);
+    setClienteConflitoTelefone(null);
+    setServicoIds([]);
+    setProfissionalId('');
+    setInicioIso('');
+    setDisponibilidade(null);
+    setAvisoHorarioIndisponivel(null);
+    setErroSubmit(null);
   };
 
   // Valor único e duração de 1h por serviço ou combo
@@ -402,14 +500,14 @@ export function AgendamentoFormDrawer({
     setSalvando(true);
     try {
       const resultado = agendamentoEdicao
-        ? await agendamentosApi.atualizar(empresa.id, agendamentoEdicao.id, {
+        ? await agendamentosApi.atualizar(empresaAlvo.id, agendamentoEdicao.id, {
             clienteId: clienteSelecionado.id,
             profissionalId,
             servicoIds,
             inicio: inicioIso,
             observacoes: observacoes.trim() || undefined,
           })
-        : await agendamentosApi.criar(empresa.id, {
+        : await agendamentosApi.criar(empresaAlvo.id, {
             clienteId: clienteSelecionado.id,
             profissionalId,
             servicoIds,
@@ -420,7 +518,7 @@ export function AgendamentoFormDrawer({
       notify({
         variant: 'success',
         title: ehEdicao ? 'Agendamento atualizado' : 'Agendamento confirmado',
-        description: `${formatarNomeCliente(resultado.cliente)} às ${obterPartesBrasil(resultado.inicio).horaStr} com ${resultado.profissional.nome}.`,
+        description: `${formatarNomeCliente(resultado.cliente)} às ${obterPartesBrasil(resultado.inicio).horaStr} com ${resultado.profissional.nome} · ${formatarNomeUnidade(empresaAlvo)}.`,
       });
       onSaved(resultado);
       onClose();
@@ -440,7 +538,7 @@ export function AgendamentoFormDrawer({
       open={open}
       onClose={onClose}
       title={ehEdicao ? 'Reagendar / Editar Atendimento' : 'Novo Agendamento Rápido'}
-      subtitle={`Unidade ativa: ${formatarNomeUnidade(empresa)}`}
+      subtitle={`Unidade selecionada: ${formatarNomeUnidade(empresaAlvo)}`}
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs text-[#6B7280]">
@@ -484,13 +582,64 @@ export function AgendamentoFormDrawer({
         </div>
       }
     >
-      <form id="form-agendamento-rapido" onSubmit={handleSubmit} className="space-y-6">
+      <form id="form-agendamento-rapido" onSubmit={handleSubmit} className="space-y-5">
         {erroSubmit ? (
           <div className="flex items-start gap-2.5 rounded-xl border border-[#FECDD3] bg-[#FFF1F2] px-4 py-3 text-xs font-medium text-[#9F1239]">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{erroSubmit}</span>
           </div>
         ) : null}
+
+        {/* FILIAL / UNIDADE DE ATENDIMENTO */}
+        <section className="rounded-xl border border-[#E5E7EB] bg-white p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <label
+              htmlFor="select-filial-agendamento"
+              className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6B7280]"
+            >
+              <Building2 className="h-3.5 w-3.5 text-[#6B7280]" />
+              Unidade / Filial *
+            </label>
+            {empresaAlvo.id !== empresa.id ? (
+              <span className="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
+                Agendando em outra filial
+              </span>
+            ) : (
+              <span className="text-[11px] text-[#6B7280]">Unidade em operação</span>
+            )}
+          </div>
+
+          <select
+            id="select-filial-agendamento"
+            value={empresaAlvo.id}
+            disabled={ehEdicao || carregandoEmpresas}
+            onChange={(e) => handleTrocarFilial(Number(e.target.value))}
+            className="mt-2.5 w-full rounded-lg border border-[#E5E7EB] bg-[#F8FAFC] px-3 py-2 text-sm font-medium text-[#111827] outline-none transition focus:border-[#6B7280] focus:bg-white disabled:cursor-not-allowed disabled:opacity-70"
+          >
+            {empresasDisponiveis.map((u) => (
+              <option key={u.id} value={u.id}>
+                {u.apelidoUnidade
+                  ? `${u.apelidoUnidade} (${u.matrizId === null ? 'Matriz' : 'Filial'}) — ${u.nome}`
+                  : `${u.nome} (${u.matrizId === null ? 'Matriz' : 'Filial'})`}
+              </option>
+            ))}
+          </select>
+
+          {ehEdicao ? (
+            <p className="mt-1.5 text-[11px] text-[#6B7280]">
+              Unidade fixa durante edição para preservar o isolamento multi-empresa.
+            </p>
+          ) : empresaAlvo.id !== empresa.id ? (
+            <p className="mt-1.5 text-[11px] text-amber-800">
+              Clientes, serviços, barbeiros e horários abaixo são exclusivos de{' '}
+              <strong>{formatarNomeUnidade(empresaAlvo)}</strong>.
+            </p>
+          ) : (
+            <p className="mt-1.5 text-[11px] text-[#6B7280]">
+              Permite selecionar outra filial direto no agendamento sem sair desta tela.
+            </p>
+          )}
+        </section>
 
         {/* 1. CLIENTE: Input de busca estilo autocomplete + Cadastro inline com Sobrenome obrigatório */}
         <section className="rounded-xl border border-[#E5E7EB] bg-white p-4">

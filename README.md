@@ -22,8 +22,10 @@ Produto completo de recepção, agenda estilo calendário + visão geral por tur
 │   ├── docker-compose.yml                 # Container MySQL 8.4
 │   └── routes.http                        # Coleção de requisições HTTP da API
 ├── docs/prints/                           # Capturas de tela utilizadas na apresentação
-├── APRESENTACAO_RPV_BARBEARIA.html        # Apresentação em HTML
-├── APRESENTACAO_RPV_BARBEARIA.pdf         # Apresentação em PDF
+├── APRESENTACAO_RPV_BARBEARIA.html        # Apresentação detalhada (14 slides)
+├── APRESENTACAO_RPV_BARBEARIA.pdf         # Apresentação detalhada em PDF
+├── APRESENTACAO_RPV_RESUMIDA.html         # Apresentação resumida (8 slides)
+├── APRESENTACAO_RPV_RESUMIDA.pdf          # Apresentação resumida em PDF (8 páginas)
 ├── GUIA_APRESENTACAO_E_CONFORMIDADE.md    # Guia completo de conformidade e roteiro
 ├── PLANEJAMENTO_PRODUTO_E_GAPS.md         # Planejamento de produto e gaps iniciais
 ├── RESUMO_ALTERACOES_ESTUDO.md            # Resumo direto das alterações (o quê, por quê e onde)
